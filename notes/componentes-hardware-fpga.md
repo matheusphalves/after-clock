@@ -51,83 +51,132 @@ flowchart LR
 | `reset` | Inicializa PC, estado de controle e registradores definidos pela arquitetura. |
 | `mem_ready` | Informa que a memória/periférico concluiu o acesso solicitado, se o protocolo usar espera. |
 | `mem_rdata[7:0]` | Dado retornado pela ROM, RAM ou registrador de E/S selecionado. |
+| `mar_in[7:0]` | Endereço selecionado pelo datapath para carregar o MAR, vindo de PC, operando/endereço efetivo, SP ou outra fonte definida. |
+| `mar_load` | Habilita a captura de `mar_in` pelo MAR. |
 
 | Saídas | O que fazem |
 |---|---|
-| `mem_addr[7:0]` | Endereço da leitura/escrita atual. |
+| `mem_addr[7:0]` | Endereço registrado no MAR e apresentado ao decodificador durante a leitura/escrita atual. |
 | `mem_wdata[7:0]` | Dado que será escrito. |
 | `mem_read` | Solicita uma leitura. |
 | `mem_write` | Solicita uma escrita. |
 | `halted` (opcional) | Indica execução da instrução de parada; útil para depuração. |
 
+### Registrador de endereço de memória (MAR)
+
+**Função:** guarda o endereço de uma operação de memória ou E/S e o mantém estável enquanto ela é executada. O MAR separa a seleção do endereço do ciclo de leitura/escrita.
+
+**Características:** 8 bits, carregamento síncrono. A saída `mar_addr[7:0]` conecta-se diretamente à entrada `addr[7:0]` da RAM. O mesmo endereço pode ser observado pelo decodificador para selecionar ROM, RAM ou E/S; o decodificador controla os enables, mas não fica no caminho entre MAR e entrada de endereço da RAM. PC, operando da instrução, SP ou outro endereço efetivo podem ser fontes de `mar_in`; a unidade de controle seleciona uma delas e ativa `mar_load`. O MAR não decide qual fonte escolher nem decodifica o endereço.
+
+| Entradas | O que fazem |
+|---|---|
+| `clk` | Sincroniza a captura do endereço. |
+| `reset` / `clear` | Limpa o MAR para o valor definido no reset (proposta: `0x00`); o primeiro acesso válido ocorre após carregar um endereço. |
+| `mar_load` | Quando ativo, captura `mar_in[7:0]` na borda ativa do clock. |
+| `mar_in[7:0]` | Endereço selecionado pelo mux de endereços, vindo de PC, operando/endereço efetivo, SP ou outra fonte prevista na ISA. |
+
+| Saídas | O que fazem |
+|---|---|
+| `mar_addr[7:0]` | Endereço mantido estável; conecta-se diretamente a `RAM.addr[7:0]` e também pode ser ramificado para as entradas de endereço do decodificador. |
+
+**Sequência típica:** o controlador seleciona a fonte do endereço e ativa `mar_load`; no ciclo seguinte o MAR mantém o endereço, que chega diretamente a `RAM.addr[7:0]`. O decodificador usa uma ramificação desse endereço para habilitar o dispositivo correto. Para leitura síncrona, a RAM amostra o endereço na borda e o dado é consumido no ciclo seguinte (ou quando `ready` indicar conclusão). Para escrita, o endereço permanece no MAR enquanto os sinais de escrita e o dado são apresentados à RAM.
+
 ### 2. Contador de programa (PC)
 
 **Função:** guarda o endereço da próxima instrução. No reset, recebe o endereço do vetor de boot.
 
-**Características:** 8 bits; suporta incremento, carregamento de endereço em desvios e carregamento do vetor de reset. O endereço exato do vetor depende do mapa escolhido.
+**Características:** 8 bits; suporta incremento e carregamento de endereço para desvios, chamadas/retornos (se implementados) e inicialização. O PC não precisa avaliar por conta própria se um desvio condicional deve ocorrer: a unidade de controle examina o opcode e as flags e só solicita a carga quando a condição é verdadeira. O endereço exato do vetor depende do mapa escolhido.
 
 | Entradas | O que fazem |
 |---|---|
 | `clk`, `reset` | Sincronizam e inicializam o contador. |
 | `enable` | Permite atualizar o PC. |
-| `load` e `load_value[7:0]` | Carregam endereço de desvio ou vetor. |
-| `increment` | Avança para o próximo byte de instrução/dado conforme a ISA. |
+| `pc_load` | Seleciona a carga de `load_value`; ativado pela unidade de controle para vetor de reset, desvio tomado, chamada ou retorno. |
+| `load_value[7:0]` | Endereço de destino do desvio/chamada/retorno. No reset, o PC recebe o vetor de reset definido pela arquitetura. |
+| `increment` | Avança para o próximo byte de instrução/dado conforme a ISA quando não há carga de destino. |
 
 | Saídas | O que fazem |
 |---|---|
 | `pc_value[7:0]` | Endereço atual da sequência de instruções. |
 
+**Decisão de controle:** se `pc_load` e `increment` forem solicitados no mesmo ciclo, `pc_load` deve ter prioridade. A unidade de controle gera `pc_load` apenas quando o desvio condicional é tomado; se a condição for falsa, o PC incrementa normalmente. A implementação também pode codificar essas escolhas em um único seletor, por exemplo `pc_next = target` ou `pc_next = pc + instruction_length`.
+
 ### 3. Registrador de instrução (IR) e decodificador
 
-**Função:** retém a instrução buscada e separa opcode e operandos para a unidade de controle.
+**Função:** retém a instrução buscada para a unidade de controle. Na ISA atual, cada instrução ocupa dois bytes: o IR mantém o opcode e o operando em registradores de 8 bits separados.
 
-**Características:** largura a definir pela ISA. Uma instrução pode ocupar um ou mais bytes; não fixar o formato SAP-1 de 4 bits de opcode + 4 bits de endereço sem verificar se suporta as instruções necessárias.
+**Implementação em `hw/cpu/instruction_register.vhd`:** `opcode_reg` e `operand_reg` são registradores independentes, ambos com reset síncrono ativo alto para `0x00`. Cada um tem seu próprio enable de carga. O primeiro byte da memória é capturado com `load_opcode`; o segundo byte é capturado com `load_operand`. Se os dois enables estiverem ativos na mesma borda, ambos capturam o mesmo `instruction_data`. A unidade de controle deve ativar somente o enable correspondente ao byte válido.
 
 | Entradas | O que fazem |
 |---|---|
-| `clk`, `reset` | Sincronizam/limpam o registrador quando apropriado. |
-| `load_ir` | Habilita a captura da instrução. |
-| `instruction_data` | Byte ou palavra lida da memória. |
+| `clk` | Capturas ocorrem na borda de subida. |
+| `reset` | Reset síncrono ativo em nível alto; limpa opcode e operando para `0x00`. |
+| `load_opcode` | Na borda de subida, captura `instruction_data[7:0]` como opcode. |
+| `load_operand` | Na borda de subida, captura `instruction_data[7:0]` como operando. |
+| `instruction_data[7:0]` | Byte retornado pela memória; primeiro contém o opcode, depois o operando. |
 
 | Saídas | O que fazem |
 |---|---|
-| `opcode` | Operação a executar. |
-| `operand` / `immediate` | Registrador, endereço ou valor imediato, conforme codificação. |
-| `illegal_instruction` (opcional) | Sinaliza opcode não implementado. |
+| `opcode[7:0]` | Opcode retido, conectado à decodificação da unidade de controle. |
+| `operand[7:0]` | Operando retido; pode ser imediato, endereço absoluto ou destino de salto. |
+
+**Sequência de busca:** o PC aponta para o opcode; a FSM solicita leitura, espera o dado síncrono ficar válido e pulsa `load_opcode`; incrementa o PC; solicita a leitura seguinte, espera o dado e pulsa `load_operand`; incrementa novamente. Ao iniciar a execução, o PC aponta para o primeiro byte da próxima instrução. Não há decoder separado neste módulo: a unidade de controle decodifica `opcode` e usa `operand` quando necessário.
 
 ### 4. Registradores A e B
 
-**Função:** mantêm operandos da ULA; A também pode ser o acumulador principal.
+**Função:** mantêm operandos da ULA; A também é o acumulador principal e pode fornecer seu valor ao barramento interno. B é somente o segundo operando da ULA: nesta versão ele não dirige o barramento e não tem sinal `output_enable`.
 
-**Características:** 8 bits cada. O conjunto mínimo pode começar com A e B; outros registradores só devem ser acrescentados se a ISA exigir.
+**Características:** 8 bits cada. A possui habilitação de saída (`a_out_enable`), implementada como seleção de entrada no multiplexador do barramento, não como saída tri-state interna da FPGA. B não possui habilitação de saída. Ambos têm limpeza (`clear`) síncrona, associada ao reset da CPU; não há instrução de clear independente nesta versão. Outros registradores só devem ser acrescentados se a ISA exigir.
 
 | Entradas | O que fazem |
 |---|---|
-| `clk`, `reset` | Sincronizam e inicializam os registradores. |
-| `load_a`, `load_b` | Habilitam a captura de um valor. |
-| `write_data[7:0]` | Valor vindo da memória, imediato ou resultado da ULA. |
+| `clk` | Sincroniza as atualizações dos registradores. |
+| `reset` / `clear` | Limpa A e B para zero de forma síncrona na borda ativa; o reset também inicializa os demais estados definidos da CPU. |
+| `load_a`, `load_b` | Habilitam a captura de um valor na borda ativa do clock. |
+| `a_in[7:0]` | Entrada de A; o datapath escolhe o barramento ou o resultado da ULA. |
+| `b_in[7:0]` | Entrada de B, normalmente ligada ao barramento interno. |
+| `a_out_enable` | Seleciona A como fonte do barramento interno. O controlador deve evitar selecionar outra fonte ao mesmo tempo. |
 
 | Saídas | O que fazem |
 |---|---|
-| `a_value[7:0]`, `b_value[7:0]` | Alimentam a ULA e, conforme a ISA, o caminho de escrita. |
+| `a_value[7:0]` | Alimenta a entrada A da ULA e pode ser selecionado como fonte do barramento quando `a_out_enable` estiver ativo. |
+| `b_value[7:0]` | Alimenta somente a entrada B da ULA; não é conectado como fonte do barramento nesta versão. |
+
+**Caminho de dados:** `a_out_enable` controla a seleção de A no multiplexador do barramento. A saída combinacional `a_value` também pode alimentar diretamente a ULA, independentemente de estar selecionada no barramento. A saída `b_value` conecta-se à ULA, sem caminho de saída para o barramento. `load_a` pode selecionar como entrada de A o barramento ou o resultado da ULA; essa seleção deve ser especificada no datapath/controle.
 
 ### 5. Unidade lógica e aritmética (ULA) e flags
 
 **Função:** calcula operações aritméticas/lógicas e atualiza condições usadas por desvios.
 
-**Características mínimas sugeridas:** soma, subtração e comparação por flags. Z (zero) e C (carry/borrow, com convenção documentada) bastam para um primeiro programa; N e V podem ser adicionadas se forem usadas pela ISA. Definir se flags mudam em todas as operações ou apenas nas instruções indicadas.
+**Características implementadas no módulo `hw/cpu/alu.vhd`:** operações de 8 bits com resultado combinacional e flags registradas. SUB também serve como CMP: a unidade de controle atualiza as flags, mas não ativa `load_a` quando quiser apenas comparar. XOR com a flag Z também permite testar igualdade.
+
+| `alu_op` | Operação | Uso típico |
+|---|---|---|
+| `000` | ADD: `A + B` | Soma; resultado pode ser carregado em A. |
+| `001` | SUB/CMP: `A - B` | Subtração ou comparação por flags. |
+| `010` | AND: `A and B` | Máscaras de bits. |
+| `011` | OR: `A or B` | Combinação de bits. |
+| `100` | XOR: `A xor B` | Comparação de igualdade via Z e manipulação de bits. |
+| `101` | NOT_A: `not A` | Inversão de bits. |
+| `110` | PASS_A: `A` | Encaminha A como resultado da ULA. |
+| `111` | Reservado | Resultado zero; não usar na ISA inicial. |
+
+**Flags:** Z indica resultado zero; N copia o bit 7 do resultado; C em ADD é o carry para fora do bit 7; em SUB, C=1 significa que não houve borrow (A maior ou igual a B como valores sem sinal); V indica overflow em complemento de dois. Nas operações lógicas, C e V são zero. As flags só mudam na borda de subida quando `flags_write='1'`; `clear='1'` limpa as flags e tem prioridade.
 
 | Entradas | O que fazem |
 |---|---|
-| `a_value[7:0]`, `b_value[7:0]` | Operandos. |
-| `alu_op` | Seleciona soma, subtração ou outra operação implementada. |
-| `clk` (se flags registradas) | Registra o resultado/flags na borda ativa. |
-| `flags_write` | Habilita atualização das flags. |
+| `a_value[7:0]`, `b_value[7:0]` | Operandos vindos dos registradores A e B. |
+| `alu_op[2:0]` | Seleciona uma operação da tabela acima. |
+| `clk` | Clock para atualização das flags. |
+| `clear` | Limpa as flags sincronamente, ativo em nível alto. |
+| `flags_write` | Atualiza as flags na borda ativa; se estiver inativo, elas mantêm o valor. |
+| `alu_out_enable` | Seleciona o resultado como fonte do barramento interno. |
 
 | Saídas | O que fazem |
 |---|---|
-| `result[7:0]` | Resultado da operação. |
-| `zero`, `carry`, `negative`, `overflow` | Condições de estado; implementar apenas as flags definidas pela ISA. |
+| `result[7:0]` | Resultado combinacional da operação selecionada. |
+| `bus_out[7:0]` | Resultado quando `alu_out_enable` está ativo; zero quando desativado. É seleção lógica de barramento, não tri-state. |
+| `flag_zero`, `flag_carry`, `flag_negative`, `flag_overflow` | Flags registradas para desvios condicionais e decisões do controlador. |
 
 ### 6. Stack pointer (SP)
 
@@ -191,20 +240,22 @@ flowchart LR
 
 **Função:** guarda o monitor/kernel, a aplicação carregada e os dados temporários.
 
-**Características:** meta arquitetural de 256 × 8. A FPGA pode implementar isso em Block RAM ou LUT RAM; a quantidade física disponível depende do kit. Com endereço de 8 bits, o espaço total endereçável é 256 bytes antes de reservar endereços para ROM e E/S.
+**Características:** meta arquitetural de 256 × 8. A FPGA pode implementar isso em Block RAM ou LUT RAM; a quantidade física disponível depende do kit. Com endereço de 8 bits, o espaço total endereçável é 256 bytes antes de reservar endereços para ROM e E/S. Para esta arquitetura, usar uma interface síncrona: endereço e controles são amostrados na borda do clock, e `read_data` fica válido no ciclo seguinte à leitura aceita. A unidade de controle deve incluir o estado/espera necessário antes de consumir o dado. Escrita ocorre na borda ativa quando `chip_enable` e `write_enable` estiverem ativos.
 
 | Entradas | O que fazem |
 |---|---|
-| `clk` | Sincroniza escrita e, conforme o bloco FPGA, leitura. |
-| `addr[7:0]` | Seleciona posição. |
+| `clk` | Amostra requisições e sincroniza leitura/escrita. |
+| `addr[7:0]` | Seleciona posição; conectado diretamente a `MAR.mar_addr[7:0]`. |
 | `write_data[7:0]` | Byte a armazenar. |
-| `write_enable` | Habilita escrita. |
-| `chip_enable` | Seleciona a RAM para acesso. |
+| `write_enable` | Distingue escrita de leitura; ativo significa escrita na borda ativa. |
+| `chip_enable` | Seleciona a RAM e aceita a operação; inativo mantém a RAM sem nova operação. |
 
 | Saídas | O que fazem |
 |---|---|
-| `read_data[7:0]` | Byte lido. |
-| `ready` (opcional) | Sinaliza dado válido se a leitura tiver latência explícita. |
+| `read_data[7:0]` | Byte do endereço solicitado, válido a partir do ciclo seguinte à leitura aceita. Durante escrita ou sem leitura válida, seu conteúdo não deve ser usado pela CPU. |
+| `ready` (opcional) | Se a interface expuser este sinal, indica que a leitura foi concluída e `read_data` pode ser consumido. Para uma RAM fixa de um ciclo, pode ser substituído por um estado de espera fixo na unidade de controle. |
+
+**Sequência de leitura:** a CPU coloca o endereço desejado no MAR; o controlador ativa `chip_enable` com `write_enable=0`; a RAM amostra o endereço na borda do clock; no ciclo seguinte a CPU consome `read_data` (ou espera `ready`). **Sequência de escrita:** MAR mantém o endereço, a CPU/controlador coloca o byte em `write_data` e ativa `chip_enable` e `write_enable`; a RAM grava na borda ativa. A implementação final deve manter esse comportamento compatível com o tipo de memória inferido pela ferramenta FPGA.
 
 ### 10. Decodificador de endereços / controlador de barramento
 
