@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Clock — documentação do projeto</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span class="dot"></span> After Clock <span class="muted small">documentação</span></div>
+    <nav role="tablist" aria-label="Seções">
+      <button class="tab" role="tab" id="t-inicio"  aria-controls="inicio"  data-tab="inicio">Início</button>
+      <button class="tab" role="tab" id="t-arq"     aria-controls="arq"     data-tab="arq">Arquitetura</button>
+      <button class="tab" role="tab" id="t-sim"     aria-controls="sim"     data-tab="sim">Simulador</button>
+      <button class="tab" role="tab" id="t-vhdl"    aria-controls="vhdl"    data-tab="vhdl">Componentes VHDL</button>
+      <button class="tab" role="tab" id="t-fpga"    aria-controls="fpga"    data-tab="fpga">Hardware (FPGA)</button>
+      <button class="tab" role="tab" id="t-so"      aria-controls="so"      data-tab="so">Sistema Operacional</button>
+      <button class="tab" role="tab" id="t-ref"     aria-controls="ref"     data-tab="ref">Glossário e testes</button>
+    </nav>
+    <button id="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌓 Tema</button>
+  </div>
+</header>
+
+<main>
+
+<!-- =====================================================================  INÍCIO -->
+<section id="inicio" class="panel-tab" role="tabpanel" aria-labelledby="t-inicio">
+  <div class="hero">
+    <h1>After Clock</h1>
+    <p style="font-size:1.15rem;margin:0">Um computador de <b>8 bits</b> construído do zero, em <b>VHDL</b>, para rodar numa <b>FPGA</b> —
+    com CPU, memórias, entrada/saída serial e (em breve) um pequeno sistema operacional.</p>
+    <p class="muted" style="margin-bottom:0">Inspirado no SAP-1 (Malvino &amp; Brown), estendido para ter mais memória, mais instruções, saltos condicionais e UART.</p>
+  </div>
+
+  <div class="callout"><b>Como usar esta documentação.</b> As abas foram pensadas para serem lidas nesta ordem:
+    <b>Arquitetura</b> (a ideia geral) → <b>Simulador</b> (veja a CPU funcionando, ciclo a ciclo) →
+    <b>Componentes VHDL</b> (peça por peça) → <b>Hardware</b> e <b>Sistema Operacional</b> (o que vem a seguir).
+    Os trechos marcados com <span class="chip todo">a completar</span> serão preenchidos conforme o projeto avançar.</div>
+
+  <h2>O projeto em números</h2>
+  <div class="grid c4">
+    <div class="card stat"><div class="n">8 bits</div>dados e endereços</div>
+    <div class="card stat"><div class="n">256</div>endereços de memória</div>
+    <div class="card stat"><div class="n">19</div>instruções (2 bytes cada)</div>
+    <div class="card stat"><div class="n">7 a 9</div>ciclos de clock por instrução</div>
+  </div>
+
+  <h2>O que o projeto precisa demonstrar</h2>
+  <p>O enunciado pede uma demonstração que parte da máquina desligada e mostra, em sequência:</p>
+  <div class="pipeline">
+    <div class="step"><b>1. Reset</b>a CPU começa no endereço 0x00</div>
+    <div class="step"><b>2. Bootloader</b>primeiro código, gravado na ROM</div>
+    <div class="step"><b>3. Monitor</b>prompt pela serial</div>
+    <div class="step"><b>4. Comando</b>o usuário digita uma ordem</div>
+    <div class="step"><b>5. Programa</b>é carregado na RAM e executado</div>
+    <div class="step"><b>6. Alteração</b>muda-se o código ao vivo e roda de novo</div>
+  </div>
+
+  <h2>Estado atual</h2>
+  <p class="muted">O hardware (VHDL) está completo e testado em simulação. Falta ligá-lo à placa real e escrever o software que roda nele.</p>
+  <div class="card">
+    <div class="grid c2">
+      <div>
+        <p><b>Hardware em VHDL</b> <span class="chip ok">concluído em simulação</span></p>
+        <div class="progress"><span style="width:100%"></span></div>
+        <p class="small muted">PC, MAR, IR, A, B, ULA, BUS_MUX, unidade de controle, decodificador, ROM, RAM, UART, E/S e a integração (<code>cpu_system</code>). 10 testbenches, todos passando.</p>
+      </div>
+      <div>
+        <p><b>Integração na placa</b> <span class="chip todo">a fazer</span></p>
+        <div class="progress"><span style="width:10%"></span></div>
+        <p class="small muted">Falta o <code>after_clock_hw_top.vhd</code> com os pinos reais, a inversão do reset e o <code>.qsf</code>. Depende do pinout da placa.</p>
+      </div>
+      <div>
+        <p><b>Software (bootloader + monitor)</b> <span class="chip todo">a fazer</span></p>
+        <div class="progress"><span style="width:5%"></span></div>
+        <p class="small muted">Hoje a ROM guarda um <em>autoteste</em> no lugar do bootloader.</p>
+      </div>
+      <div>
+        <p><b>Ferramentas no PC (montador)</b> <span class="chip todo">a fazer</span></p>
+        <div class="progress"><span style="width:15%"></span></div>
+        <p class="small muted">Existe um montador mínimo dentro do simulador desta página; falta um para o repositório.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Mapa do repositório</h2>
+<div class="tree">after-clock/
+├─ hw/                          ← o hardware (VHDL) e o projeto do Quartus
+│  ├─ cpu/                      ← PC, MAR, IR, A, B, ULA, BUS_MUX, unidade de controle (+ testbenches)
+│  ├─ memory/                   ← ROM, RAM, decodificador de endereços (+ testbenches)
+│  ├─ io/                       ← UART (TX/RX) e registradores de E/S (+ testbenches)
+│  ├─ cpu_system.vhd            ← o computador completo, ligando tudo
+│  ├─ tb_cpu_system.vhd         ← teste de sistema (roda o autoteste da ROM)
+│  └─ after_clock_hw_top.vhd    ← topo da FPGA (ainda vazio)
+├─ notes/                       ← especificações (ISA, mapa de memória), diagrama .drawio
+├─ sw/                          ← software do computador (ainda vazio)
+└─ docs/                        ← esta documentação (abra index.html no navegador)</div>
+</section>
+
+<!-- =====================================================================  ARQUITETURA -->
+<section id="arq" class="panel-tab" role="tabpanel" aria-labelledby="t-arq">
+  <h2 style="margin-top:.3rem">Arquitetura em alto nível</h2>
+  <div class="subnav">
+    <a href="#arq-ideia">A ideia</a><a href="#arq-bits">Bits e bytes</a><a href="#arq-blocos">Os blocos</a>
+    <a href="#arq-bus">Barramento</a><a href="#arq-ciclo">Ciclo da instrução</a><a href="#arq-isa">Instruções</a>
+    <a href="#arq-mem">Memória</a><a href="#arq-fsm">Unidade de controle</a><a href="#arq-anat">Anatomia de uma instrução</a>
+    <a href="#arq-perf">Velocidade</a>
+  </div>
+
+  <h3 id="arq-ideia">1. A ideia em uma imagem</h3>
+  <p>Todo computador, do mais simples ao seu celular, tem as mesmas partes: algo que <b>executa instruções</b> (a CPU), algo que
+  <b>guarda</b> programas e dados (a memória), algo que <b>conversa com o mundo</b> (entrada e saída) e fios que <b>ligam tudo</b> (os barramentos).</p>
+  <figure class="card">
+    <svg class="diagram" viewBox="0 0 1000 400" role="img" aria-label="Visão geral: CPU, memória, E/S e barramentos">
+      <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+      <rect x="20" y="30" width="500" height="340" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="40" y="58" font-size="18" font-weight="800" fill="var(--accent)">CPU — o “cérebro”</text>
+      <rect x="45" y="75" width="220" height="80" rx="10" fill="var(--panel)" stroke="var(--ctl)" stroke-width="2"/>
+      <text x="155" y="105" text-anchor="middle" font-weight="700" fill="var(--text)">Unidade de Controle</text>
+      <text x="155" y="127" text-anchor="middle" font-size="12.5" fill="var(--muted)">o maestro: decide o que</text>
+      <text x="155" y="143" text-anchor="middle" font-size="12.5" fill="var(--muted)">cada peça faz a cada ciclo</text>
+      <rect x="285" y="75" width="215" height="80" rx="10" fill="var(--panel)" stroke="var(--src)" stroke-width="2"/>
+      <text x="392" y="105" text-anchor="middle" font-weight="700" fill="var(--text)">ULA</text>
+      <text x="392" y="127" text-anchor="middle" font-size="12.5" fill="var(--muted)">a calculadora: soma, subtrai,</text>
+      <text x="392" y="143" text-anchor="middle" font-size="12.5" fill="var(--muted)">AND, OR, XOR, NOT</text>
+      <rect x="45" y="180" width="455" height="170" rx="10" fill="var(--panel)" stroke="var(--dst)" stroke-width="2"/>
+      <text x="272" y="205" text-anchor="middle" font-weight="700" fill="var(--text)">Registradores — pequenas gavetas dentro da CPU</text>
+      <g font-size="13" text-anchor="middle" fill="var(--text)">
+        <rect x="65" y="222" width="80" height="50" rx="8" fill="var(--panel2)" stroke="var(--border)"/><text x="105" y="244" font-weight="700">PC</text><text x="105" y="262" font-size="11" fill="var(--muted)">próxima instrução</text>
+        <rect x="155" y="222" width="80" height="50" rx="8" fill="var(--panel2)" stroke="var(--border)"/><text x="195" y="244" font-weight="700">MAR</text><text x="195" y="262" font-size="11" fill="var(--muted)">endereço atual</text>
+        <rect x="245" y="222" width="80" height="50" rx="8" fill="var(--panel2)" stroke="var(--border)"/><text x="285" y="244" font-weight="700">IR</text><text x="285" y="262" font-size="11" fill="var(--muted)">instrução atual</text>
+        <rect x="335" y="222" width="70" height="50" rx="8" fill="var(--panel2)" stroke="var(--border)"/><text x="370" y="244" font-weight="700">A</text><text x="370" y="262" font-size="11" fill="var(--muted)">acumulador</text>
+        <rect x="415" y="222" width="70" height="50" rx="8" fill="var(--panel2)" stroke="var(--border)"/><text x="450" y="244" font-weight="700">B</text><text x="450" y="262" font-size="11" fill="var(--muted)">2º operando</text>
+      </g>
+      <text x="272" y="305" text-anchor="middle" font-size="12.5" fill="var(--muted)">Cada registrador guarda 8 bits (um número de 0 a 255).</text>
+      <text x="272" y="325" text-anchor="middle" font-size="12.5" fill="var(--muted)">Mexer neles é muito mais rápido do que acessar a memória.</text>
+
+      <!-- barramentos -->
+      <g stroke-width="5" stroke-linecap="round">
+        <line x1="570" y1="60" x2="570" y2="350" stroke="var(--src)"/><line x1="610" y1="60" x2="610" y2="350" stroke="var(--addr)"/><line x1="650" y1="60" x2="650" y2="350" stroke="var(--ctl)"/>
+      </g>
+      <g font-size="12" font-weight="700" text-anchor="middle">
+        <text x="570" y="48" fill="var(--src)">dados</text><text x="610" y="48" fill="var(--addr)">endereço</text><text x="650" y="48" fill="var(--ctl)">controle</text>
+      </g>
+      <g stroke="var(--muted)" stroke-width="2" color="var(--muted)"><line x1="520" y1="120" x2="568" y2="120" marker-end="url(#ar)"/><line x1="520" y1="250" x2="568" y2="250" marker-end="url(#ar)"/></g>
+
+      <!-- memória e E/S -->
+      <rect x="700" y="30" width="270" height="170" rx="14" fill="var(--panel)" stroke="var(--border)" stroke-width="2"/>
+      <text x="720" y="58" font-size="18" font-weight="800" fill="var(--text)">Memória</text>
+      <rect x="720" y="72" width="230" height="52" rx="8" fill="var(--panel2)" stroke="var(--border)"/><text x="835" y="94" text-anchor="middle" font-weight="700" fill="var(--text)">ROM — só leitura</text><text x="835" y="113" text-anchor="middle" font-size="12" fill="var(--muted)">o programa que nasce com a máquina</text>
+      <rect x="720" y="134" width="230" height="52" rx="8" fill="var(--panel2)" stroke="var(--border)"/><text x="835" y="156" text-anchor="middle" font-weight="700" fill="var(--text)">RAM — lê e escreve</text><text x="835" y="175" text-anchor="middle" font-size="12" fill="var(--muted)">dados e programas carregados</text>
+      <rect x="700" y="220" width="270" height="150" rx="14" fill="var(--panel)" stroke="var(--border)" stroke-width="2"/>
+      <text x="720" y="248" font-size="18" font-weight="800" fill="var(--text)">Entrada e Saída</text>
+      <rect x="720" y="262" width="230" height="46" rx="8" fill="var(--panel2)" stroke="var(--border)"/><text x="835" y="282" text-anchor="middle" font-weight="700" fill="var(--text)">UART (serial)</text><text x="835" y="299" text-anchor="middle" font-size="12" fill="var(--muted)">conversa com o terminal do PC</text>
+      <rect x="720" y="316" width="230" height="46" rx="8" fill="var(--panel2)" stroke="var(--border)"/><text x="835" y="336" text-anchor="middle" font-weight="700" fill="var(--text)">GPIO</text><text x="835" y="353" text-anchor="middle" font-size="12" fill="var(--muted)">LEDs, teclas e chaves</text>
+      <g stroke="var(--muted)" stroke-width="2" color="var(--muted)"><line x1="654" y1="110" x2="698" y2="110" marker-end="url(#ar)"/><line x1="654" y1="290" x2="698" y2="290" marker-end="url(#ar)"/></g>
+    </svg>
+    <figcaption>Os três barramentos: <b style="color:var(--src)">dados</b> (o conteúdo), <b style="color:var(--addr)">endereço</b> (onde) e <b style="color:var(--ctl)">controle</b> (o que fazer).</figcaption>
+  </figure>
+  <div class="callout ok"><b>Detalhe do nosso projeto.</b> No nosso projeto o barramento de dados é <em>um só</em>, compartilhado, e quem “fala” nele é escolhido
+  por um multiplexador (BUS_MUX). O endereço sai do MAR direto para as memórias.</div>
+
+  <h3 id="arq-bits">2. Bits, bytes e hexadecimal (aquecimento)</h3>
+  <p>Tudo aqui é de <b>8 bits</b> = 1 byte: um número de <code>0</code> a <code>255</code> (ou de −128 a 127, se interpretarmos com sinal).
+  Em hexadecimal fica <code>0x00</code> a <code>0xFF</code>. Clique nos bits para ver:</p>
+  <div class="card" id="bits-widget"></div>
+
+  <h3 id="arq-blocos">3. Os blocos e para que servem</h3>
+  <div class="grid c4" id="block-cards"></div>
+
+  <h3 id="arq-bus">4. Um barramento, vários participantes</h3>
+  <p>Imagine uma sala onde só <b>uma pessoa pode falar por vez</b>, mas várias podem ouvir. Esse é o <b>DBUS</b>, o barramento de dados de 8 bits.</p>
+  <ul>
+    <li><b style="color:var(--src)">Fontes</b> (quem pode falar): PC, A, ULA, ROM, RAM, E/S e o operando do IR. O <b>BUS_MUX</b> escolhe uma por vez, segundo o sinal <code>BUS_SEL</code>.</li>
+    <li><b style="color:var(--dst)">Destinos</b> (quem pode ouvir): PC (carga de salto), MAR, IR, A, B, RAM e E/S. Cada um só guarda o dado se receber seu sinal de “carregar” (<code>load_*</code>) no momento do clock.</li>
+  </ul>
+  <div class="legend">
+    <span><i style="background:var(--src)"></i>fonte → BUS_MUX</span><span><i style="background:var(--dst)"></i>DBUS → destino</span>
+    <span><i style="background:var(--addr)"></i>endereço (MAR_ADDR)</span><span><i style="background:var(--ctl)"></i>sinais de controle</span>
+  </div>
+  <div class="callout"><b>Por que um multiplexador e não “tri-state”?</b> Em chips antigos, vários circuitos “soltavam” a linha para dar vez a outro (saída tri-state).
+  Dentro de uma FPGA isso não é recomendado: usamos um <em>mux</em> (um seletor), que é lógica comum e confiável.</div>
+
+  <h3 id="arq-ciclo">5. O ciclo busca → decodifica → executa</h3>
+  <p>Toda instrução passa pelas mesmas etapas. O PC aponta a próxima; a CPU a busca na memória; entende o que ela pede; faz.</p>
+  <div class="pipeline">
+    <div class="step"><b>Buscar (fetch)</b>lê 2 bytes da memória: opcode e operando, e avança o PC duas vezes. <em>6 ciclos</em></div>
+    <div class="step"><b>Decodificar</b>a unidade de controle olha o opcode guardado no IR para saber o que fazer.</div>
+    <div class="step"><b>Executar</b>soma, carrega, grava, salta… <em>1 a 3 ciclos</em></div>
+    <div class="step"><b>Repetir</b>volta para buscar a próxima, para sempre (até um <code>HLT</code>).</div>
+  </div>
+  <p>Os 6 ciclos da busca, um a um (veja-os no <b>Simulador</b>):</p>
+  <div class="tbl-wrap"><table>
+    <tr><th class="num">Ciclo</th><th>Estado da CU</th><th>O que acontece</th><th>Fonte no barramento</th><th>Sinais ativos</th></tr>
+    <tr><td class="num">1</td><td><code>FETCH_MAR_OP</code></td><td>O PC vai ao barramento e o MAR o captura: “quero ler este endereço”.</td><td>PC</td><td><code>pc_out_enable</code> <code>mar_load</code></td></tr>
+    <tr><td class="num">2</td><td><code>FETCH_READ_OP</code></td><td>A memória é lida (o dado só estará pronto no ciclo seguinte). O PC é incrementado.</td><td>—</td><td><code>mem_read</code> <code>pc_enable</code> <code>pc_increment</code></td></tr>
+    <tr><td class="num">3</td><td><code>FETCH_IR_OP</code></td><td>O byte lido chega ao barramento e é guardado no IR como <b>opcode</b>.</td><td>ROM / RAM</td><td><code>load_opcode</code></td></tr>
+    <tr><td class="num">4</td><td><code>FETCH_MAR_ARG</code></td><td>O PC (já avançado) vai ao MAR para ler o segundo byte.</td><td>PC</td><td><code>pc_out_enable</code> <code>mar_load</code></td></tr>
+    <tr><td class="num">5</td><td><code>FETCH_READ_ARG</code></td><td>Lê o segundo byte; PC incrementado de novo.</td><td>—</td><td><code>mem_read</code> <code>pc_enable</code> <code>pc_increment</code></td></tr>
+    <tr><td class="num">6</td><td><code>FETCH_IR_ARG</code></td><td>O byte chega e é guardado no IR como <b>operando</b>.</td><td>ROM / RAM</td><td><code>load_operand</code></td></tr>
+  </table></div>
+  <div class="callout"><b>Por que a leitura leva “2 ciclos”?</b> A memória é <em>síncrona</em>: ela captura o endereço na borda do clock e só então apresenta o dado.
+  Por isso a CU pede a leitura (ciclo 2) e só usa o dado no ciclo seguinte (ciclo 3). Isso vale para ROM, RAM e E/S.
+  Como o decodificador só fica ativo no ciclo do pedido, a CU também <em>memoriza qual memória respondeu</em> (<code>mem_src</code>) para escolher a fonte do mux no ciclo seguinte.</div>
+
+  <h3 id="arq-isa">6. O conjunto de instruções (ISA)</h3>
+  <p>Cada instrução tem <b>2 bytes</b>: o <b>opcode</b> (o que fazer) e o <b>operando</b> (um número, um endereço ou um destino de salto). Se a instrução não usa operando, ele vale <code>0x00</code> e é ignorado.
+  Exemplo: <code>LDI A,5</code> vira os bytes <code>10 05</code>.</p>
+  <div class="tbl-wrap"><table id="isa-table"></table></div>
+  <h4>As flags: o “placar” da ULA</h4>
+  <p>Depois de ADD, SUB, CMP, AND, OR, XOR e NOTA, a ULA grava quatro bits de informação sobre o resultado. Os saltos condicionais olham para elas:</p>
+  <div class="grid c4">
+    <div class="card"><b>Z — zero</b><br>o resultado foi 0. <span class="muted small">Usado por JZ/JNZ. “Igual” = <code>CMP</code> e olhar Z.</span></div>
+    <div class="card"><b>C — carry</b><br>Na soma: “vai um” para fora do bit 7. Na subtração: <b>C=1 significa que NÃO houve empréstimo</b> (A ≥ B, sem sinal).</div>
+    <div class="card"><b>N — negativo</b><br>o bit 7 do resultado vale 1 (negativo, se com sinal).</div>
+    <div class="card"><b>V — overflow</b><br>estouro em complemento de dois (ex.: 127 + 1).</div>
+  </div>
+  <div class="callout warn"><b>Limitações da ISA (de propósito).</b> Não há pilha, chamada de sub-rotina, nem endereçamento por registrador. Para copiar um bloco de memória, o montador “desenrola” o laço em pares <code>LDA</code>/<code>STA</code>. A ISA é uma primeira versão e pode evoluir depois de medirmos o tamanho dos programas.</div>
+
+  <h3 id="arq-mem">7. O mapa de memória</h3>
+  <p>A CPU enxerga 256 endereços. O <b>decodificador de endereços</b> olha o endereço no MAR e liga <em>exatamente um</em> destino (ROM, RAM ou E/S):</p>
+  <figure class="card">
+    <svg class="diagram" viewBox="0 0 1000 150" role="img" aria-label="Mapa de memória de 256 endereços">
+      <g font-size="13" text-anchor="middle">
+        <rect x="0" y="30" width="250" height="60" fill="color-mix(in srgb, var(--src) 22%, var(--panel))" stroke="var(--src)"/><text x="125" y="56" font-weight="800" fill="var(--text)">ROM 0x00–0x3F</text><text x="125" y="76" fill="var(--muted)" font-size="12">bootloader e monitor</text>
+        <rect x="250" y="30" width="250" height="60" fill="color-mix(in srgb, var(--src) 12%, var(--panel))" stroke="var(--src)"/><text x="375" y="56" font-weight="800" fill="var(--text)">ROM 0x40–0x7F</text><text x="375" y="76" fill="var(--muted)" font-size="12">imagens de aplicações</text>
+        <rect x="500" y="30" width="250" height="60" fill="color-mix(in srgb, var(--dst) 22%, var(--panel))" stroke="var(--dst)"/><text x="625" y="56" font-weight="800" fill="var(--text)">RAM 0x80–0xBF</text><text x="625" y="76" fill="var(--muted)" font-size="12">código da aplicação carregada</text>
+        <rect x="750" y="30" width="125" height="60" fill="color-mix(in srgb, var(--dst) 12%, var(--panel))" stroke="var(--dst)"/><text x="812" y="56" font-weight="800" fill="var(--text)">RAM C0–DF</text><text x="812" y="76" fill="var(--muted)" font-size="12">dados</text>
+        <rect x="875" y="30" width="16" height="60" fill="color-mix(in srgb, var(--ctl) 40%, var(--panel))" stroke="var(--ctl)"/>
+        <rect x="891" y="30" width="109" height="60" fill="var(--panel2)" stroke="var(--border)" stroke-dasharray="5 4"/><text x="945" y="64" fill="var(--muted)" font-size="12">reservado E4–FF</text>
+      </g>
+      <g font-size="11" fill="var(--muted)" text-anchor="middle"><text x="0" y="20" text-anchor="start">00</text><text x="250" y="20">40</text><text x="500" y="20">80</text><text x="750" y="20">C0</text><text x="875" y="20">E0</text><text x="1000" y="20" text-anchor="end">FF</text></g>
+      <g font-size="12" text-anchor="middle"><text x="880" y="112" fill="var(--ctl)" font-weight="700">E/S: E0 UART_DATA · E1 UART_STATUS</text><text x="880" y="130" fill="var(--ctl)" font-weight="700">E2 GPIO_IN · E3 GPIO_OUT</text></g>
+    </svg>
+    <figcaption>Proporção real dos 256 endereços. A RAM física tem 256 bytes, mas só <code>0x80–0xDF</code> é selecionada pelo decodificador.</figcaption>
+  </figure>
+  <div class="callout"><b>E/S mapeada em memória.</b> Para a CPU, a UART e os LEDs são “endereços especiais”: <code>STA 0xE3</code> acende LEDs, <code>LDA 0xE2</code> lê chaves. Não existe instrução específica de E/S.</div>
+
+  <h3 id="arq-fsm">8. A unidade de controle é uma máquina de estados</h3>
+  <p>A CU (<em>Control Unit</em>) é uma <b>FSM</b> (máquina de estados finitos): em cada ciclo ela está em <b>um</b> estado e, a partir dele, define todos os sinais de controle. O estado seguinte depende do opcode.</p>
+  <figure class="card">
+    <svg class="diagram" viewBox="0 0 1000 430" role="img" aria-label="Diagrama de estados da unidade de controle">
+      <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--muted)"/></marker></defs>
+      <g font-size="13" text-anchor="middle" fill="var(--text)">
+        <g id="fsm-st">
+        <rect x="40"  y="30" width="190" height="56" rx="10" class="fsmbox f1"/><text x="135" y="55" font-weight="700">FETCH_MAR_OP</text><text x="135" y="73" font-size="11" fill="var(--muted)">MAR ← PC</text>
+        <rect x="290" y="30" width="190" height="56" rx="10" class="fsmbox f1"/><text x="385" y="55" font-weight="700">FETCH_READ_OP</text><text x="385" y="73" font-size="11" fill="var(--muted)">lê memória; PC+1</text>
+        <rect x="540" y="30" width="190" height="56" rx="10" class="fsmbox f1"/><text x="635" y="55" font-weight="700">FETCH_IR_OP</text><text x="635" y="73" font-size="11" fill="var(--muted)">IR.opcode ← dado</text>
+        <rect x="540" y="130" width="190" height="56" rx="10" class="fsmbox f2"/><text x="635" y="155" font-weight="700">FETCH_MAR_ARG</text><text x="635" y="173" font-size="11" fill="var(--muted)">MAR ← PC</text>
+        <rect x="290" y="130" width="190" height="56" rx="10" class="fsmbox f2"/><text x="385" y="155" font-weight="700">FETCH_READ_ARG</text><text x="385" y="173" font-size="11" fill="var(--muted)">lê memória; PC+1</text>
+        <rect x="40"  y="130" width="190" height="56" rx="10" class="fsmbox f2"/><text x="135" y="155" font-weight="700">FETCH_IR_ARG</text><text x="135" y="173" font-size="11" fill="var(--muted)">IR.operando ← dado</text>
+        <rect x="40"  y="250" width="190" height="62" rx="10" class="fsmbox ex"/><text x="135" y="276" font-weight="800">EXECUTE</text><text x="135" y="295" font-size="11" fill="var(--muted)">executa conforme o opcode</text>
+        <rect x="290" y="250" width="190" height="56" rx="10" class="fsmbox mm"/><text x="385" y="275" font-weight="700">MEM_READ</text><text x="385" y="293" font-size="11" fill="var(--muted)">LDA/LDB: lê o endereço</text>
+        <rect x="540" y="250" width="190" height="56" rx="10" class="fsmbox mm"/><text x="635" y="275" font-weight="700">MEM_LOAD</text><text x="635" y="293" font-size="11" fill="var(--muted)">carrega A ou B</text>
+        <rect x="290" y="350" width="190" height="56" rx="10" class="fsmbox mm"/><text x="385" y="375" font-weight="700">MEM_STORE</text><text x="385" y="393" font-size="11" fill="var(--muted)">STA: grava A</text>
+        <rect x="40"  y="350" width="190" height="56" rx="10" class="fsmbox hl"/><text x="135" y="375" font-weight="700">HALTED</text><text x="135" y="393" font-size="11" fill="var(--muted)">HLT: só o reset sai</text>
+        </g>
+      </g>
+      <g stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#ar2)">
+        <path d="M230 58 H288"/><path d="M480 58 H538"/><path d="M635 86 V128"/><path d="M540 158 H482"/><path d="M290 158 H232"/><path d="M135 186 V248"/>
+        <path d="M230 281 H288"/><path d="M480 278 H538"/><path d="M135 312 V348" /><path d="M230 310 Q 260 330 288 372"/>
+      </g>
+      <path d="M40 281 Q 10 281 10 160 T 10 58 H38" stroke="var(--accent)" stroke-width="2.4" fill="none" stroke-dasharray="6 4" marker-end="url(#ar2)"/>
+      <g font-size="11.5" fill="var(--muted)">
+        <text x="14" y="215" transform="rotate(-90 14 215)" fill="var(--accent)" font-weight="700">volta a FETCH_MAR_OP (maioria das instruções)</text>
+        <text x="145" y="338">HLT</text><text x="240" y="268">LDA/LDB</text><text x="244" y="338">STA</text>
+        <text x="740" y="278">volta ao início</text><text x="488" y="400">volta ao início</text>
+      </g>
+      <g font-size="11.5" fill="var(--muted)"><text x="760" y="60">← ciclos 1–3: busca do opcode</text><text x="760" y="160">← ciclos 4–6: busca do operando</text></g>
+    </svg>
+    <figcaption>Os estados em azul-claro são a busca; <b>EXECUTE</b> é onde o opcode decide o caminho.</figcaption>
+  </figure>
+
+  <h3 id="arq-anat">9. Anatomia de uma instrução (gerada pelo próprio simulador)</h3>
+  <p>Escolha uma instrução e veja, ciclo a ciclo, o estado da CU, o que está no barramento e quais sinais foram ativados.</p>
+  <div class="card">
+    <label>Instrução: <select id="anat-select"></select></label>
+    <div class="tbl-wrap"><table id="anat-table" class="log"></table></div>
+    <p class="small muted" id="anat-note"></p>
+  </div>
+
+  <h3 id="arq-perf">10. Velocidade</h3>
+  <p>A placa tem um clock de <b>50 MHz</b> (50 milhões de ciclos por segundo). Uma instrução leva de 7 a 9 ciclos, então a CPU executa em torno de
+  <b>5,5 a 7 milhões de instruções por segundo</b>. É rápido demais para o olho: um laço de contagem em 8 bits pisca os LEDs mais de 20 mil vezes por segundo.
+  Para piscar em velocidade visível, o programa precisa de <em>laços de espera</em> (ou o simulador pode ser desacelerado — veja a aba Simulador).</p>
+</section>
+
+<!-- =====================================================================  SIMULADOR -->
+<section id="sim" class="panel-tab" role="tabpanel" aria-labelledby="t-sim">
+  <h2 style="margin-top:.3rem">Simulador interativo</h2>
+  <p class="muted">Este simulador (JavaScript) reproduz, <b>ciclo a ciclo</b>, o mesmo comportamento do VHDL do projeto. Os números de ciclo do autoteste foram conferidos contra a simulação do VHDL.
+  Escolha um programa, avance um ciclo de cada vez e acompanhe o dado percorrendo o barramento.</p>
+
+  <div class="sim-toolbar" id="sim-toolbar">
+    <button class="btn" id="b-reset">⟲ Reset</button>
+    <button class="btn" id="b-cycle">▸ 1 ciclo</button>
+    <button class="btn" id="b-instr">⏭ 1 instrução</button>
+    <button class="btn primary" id="b-run">▶ Executar</button>
+    <label class="small">velocidade
+      <input type="range" id="speed" min="0" max="9" value="3" aria-label="Velocidade"> <span id="speed-label" class="muted"></span></label>
+    <span class="muted small">|</span>
+    <label class="small">programa <select id="prog-select"></select></label>
+    <span class="chip" id="sim-cycles">ciclo 0</span><span class="chip" id="sim-instr">0 instruções</span><span class="chip" id="sim-halt" hidden>HALT</span>
+  </div>
+
+  <div class="sim-layout">
+    <div class="sim-main">
+      <div class="explain" id="explain"></div>
+
+      <div class="card" style="padding:.5rem">
+      <svg class="diagram sim-svg" viewBox="0 0 1100 720" id="simsvg" role="img" aria-label="Diagrama animado da CPU">
+        <!-- molduras -->
+        <rect class="grp" x="410" y="8" width="682" height="320" rx="12"/><text class="grp-t" x="424" y="26">MEMÓRIA E E/S</text>
+        <rect class="grp" x="8" y="98" width="392" height="170" rx="12"/><text class="grp-t" x="22" y="116">ENDEREÇAMENTO</text>
+        <rect class="grp" x="8" y="410" width="440" height="148" rx="12" style="display:none"/>
+
+        <!-- fios: endereço, enables, locais (desenhados antes dos blocos) -->
+        <path id="w-addr" class="wire addr" d="M295 135 V46 H935"/>
+        <path id="w-addr-rom" class="wire addr" d="M515 46 V62"/><path id="w-addr-dec" class="wire addr" d="M725 46 V62"/><path id="w-addr-ram" class="wire addr" d="M935 46 V62"/>
+        <path id="w-ce-rom" class="wire ctl" d="M640 112 H590"/><path id="w-ce-ram" class="wire ctl" d="M810 112 H860"/><path id="w-ce-io" class="wire ctl" d="M725 162 V210"/>
+        <path id="w-a-alu" class="wire loc" d="M440 485 H500"/><path id="w-b-alu" class="wire loc" d="M760 485 H690"/>
+        <path id="w-ir-cu" class="wire loc" d="M125 540 V592"/><path id="w-flags" class="wire loc" d="M595 540 V650 H440"/>
+        <text class="wlabel" x="300" y="90">MAR_ADDR</text>
+        <text class="wlabel" x="132" y="570">IR_OPCODE</text><text class="wlabel" x="500" y="643">ALU_FLAGS</text>
+
+        <!-- barramento -->
+        <rect class="bus" x="20" y="340" width="1060" height="52" rx="6"/>
+        <text class="t2" x="32" y="357">BUS_MUX → DBUS[7:0]</text>
+        <text class="busval" id="busval" x="540" y="373" text-anchor="middle">DBUS = —</text>
+
+        <!-- hastes ao barramento: fontes (azul) e destinos (verde) -->
+        <path id="w-pc-src" class="wire src" d="M60 230 V340"/><path id="w-pc-dst" class="wire dst" d="M150 340 V230"/>
+        <path id="w-mar-dst" class="wire dst" d="M295 340 V230"/>
+        <path id="w-rom-src" class="wire src" d="M515 190 V340"/>
+        <path id="w-io-src" class="wire src" d="M690 310 V340"/><path id="w-io-dst" class="wire dst" d="M780 340 V310"/>
+        <path id="w-ram-src" class="wire src" d="M900 190 V340"/><path id="w-ram-dst" class="wire dst" d="M990 340 V190"/>
+        <path id="w-ir-src" class="wire src" d="M60 392 V430"/><path id="w-ir-dst" class="wire dst" d="M190 392 V430"/>
+        <path id="w-a-src" class="wire src" d="M320 392 V430"/><path id="w-a-dst" class="wire dst" d="M410 392 V430"/>
+        <path id="w-alu-src" class="wire src" d="M595 392 V430"/>
+        <path id="w-b-dst" class="wire dst" d="M835 392 V430"/>
+
+        <!-- Linha 1: PC, MAR -->
+        <g><rect class="blk" id="b-pc" x="20" y="135" width="170" height="95" rx="8"/><text class="t1" x="32" y="157">PC</text><text class="t2" x="32" y="173">próxima instrução</text><text class="val" id="v-pc" x="32" y="210">0x00</text></g>
+        <g><rect class="blk" id="b-mar" x="210" y="135" width="170" height="95" rx="8"/><text class="t1" x="222" y="157">MAR</text><text class="t2" x="222" y="173">endereço da memória</text><text class="val" id="v-mar" x="222" y="210">0x00</text></g>
+        <!-- memória -->
+        <g><rect class="blk" id="b-rom" x="440" y="62" width="150" height="128" rx="8"/><text class="t1" x="452" y="84">ROM</text><text class="t2" x="452" y="100">128 bytes</text><text class="t2" x="452" y="128">saída registrada:</text><text class="val" id="v-rom" x="452" y="158">0x00</text></g>
+        <g><rect class="blk" id="b-dec" x="640" y="62" width="170" height="100" rx="8"/><text class="t1" x="652" y="84">DECODIFICADOR</text><text class="t2" x="652" y="100">olha o MAR e escolhe</text><text class="val2" id="v-dec" x="652" y="128">rom_ce=0 ram_ce=0</text><text class="val2" id="v-dec2" x="652" y="146">io_sel=0</text></g>
+        <g><rect class="blk" id="b-ram" x="860" y="62" width="150" height="128" rx="8"/><text class="t1" x="872" y="84">RAM</text><text class="t2" x="872" y="100">256 bytes (80–DF usados)</text><text class="t2" x="872" y="128">saída registrada:</text><text class="val" id="v-ram" x="872" y="158">0x00</text></g>
+        <g><rect class="blk" id="b-io" x="640" y="210" width="170" height="100" rx="8"/><text class="t1" x="652" y="232">E/S</text><text class="t2" x="652" y="248">UART e GPIO (E0–E3)</text><text class="t2" x="652" y="272">saída registrada:</text><text class="val" id="v-io" x="652" y="300">0x00</text></g>
+
+        <!-- Linha 2: IR, A, ULA, B -->
+        <g><rect class="blk" id="b-ir" x="20" y="430" width="210" height="110" rx="8"/><text class="t1" x="32" y="452">IR</text><text class="t2" x="32" y="468">registrador de instrução</text><text class="val" id="v-ir" x="32" y="500">00 00</text><text class="t2" id="v-dis" x="32" y="525">NOP</text></g>
+        <g><rect class="blk" id="b-a" x="290" y="430" width="150" height="110" rx="8"/><text class="t1" x="302" y="452">A</text><text class="t2" x="302" y="468">acumulador</text><text class="val" id="v-a" x="302" y="510">0x00</text></g>
+        <g><rect class="blk" id="b-alu" x="500" y="430" width="190" height="110" rx="8"/><text class="t1" x="512" y="452">ULA</text><text class="t2" id="v-aluop" x="512" y="468">A + B</text><text class="val" id="v-alures" x="512" y="500">0x00</text>
+          <g class="flagpills" id="flagpills"></g></g>
+        <g><rect class="blk" id="b-b" x="760" y="430" width="150" height="110" rx="8"/><text class="t1" x="772" y="452">B</text><text class="t2" x="772" y="468">2º operando</text><text class="val" id="v-b" x="772" y="510">0x00</text></g>
+
+        <!-- CU -->
+        <g><rect class="blk" id="b-cu" x="20" y="592" width="420" height="116" rx="8"/><text class="t1" x="32" y="614">UNIDADE DE CONTROLE (FSM)</text><text class="val" id="v-state" x="32" y="650" style="font-size:19px">FETCH_MAR_OP</text><text class="t2" id="v-cu2" x="32" y="676">opcode no IR: NOP</text><text class="t2" id="v-cu3" x="32" y="694">mem_src: —</text></g>
+        <g id="fsmpills"></g>
+      </svg>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--src)"></i>fonte falando no barramento</span><span><i style="background:var(--dst)"></i>destino guardando o dado</span>
+        <span><i style="background:var(--addr)"></i>endereço</span><span><i style="background:var(--ctl)"></i>seleção / controle</span>
+        <span class="muted">Borda verde = registrador carrega neste ciclo · azul = fonte do barramento · amarela = selecionado pelo decodificador</span>
+      </div>
+
+      <div class="card"><b>Sinais de controle neste ciclo</b> <span class="muted small">(saídas da unidade de controle)</span>
+        <div class="signals" id="signals" style="margin-top:.4rem"></div></div>
+
+      <div class="card"><b>Últimos ciclos</b>
+        <div class="log tbl-wrap"><table id="cyclelog"></table></div></div>
+    </div>
+
+    <div class="sim-side">
+      <div class="card">
+        <b>Programa</b> <span class="muted small" id="prog-desc"></span>
+        <div class="dis" id="dis" style="margin-top:.4rem"></div>
+        <details><summary>Editar o assembly</summary>
+          <textarea id="asm-src" spellcheck="false"></textarea>
+          <button class="btn" id="b-asm">Montar e carregar na ROM</button>
+          <div class="err" id="asm-err"></div>
+          <p class="small muted">Sintaxe: <code>rotulo:</code> · <code>LDI A,5</code> · <code>STA 0xE3</code> · <code>JNZ rotulo</code> · comentários com <code>;</code> · caractere como <code>'A'</code>. Máximo de 128 bytes (a ROM).</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <b>Memória</b>
+        <div class="filter"><button class="on" data-mem="rom">ROM 0x00–0x7F</button><button data-mem="ram">RAM 0x80–0xDF</button></div>
+        <div id="memview"></div>
+        <p class="small muted">Destaque amarelo = onde o PC está · borda roxa = MAR · verde = acabou de ser escrita. A RAM <b>não é apagada</b> pelo reset (igual ao hardware).</p>
+      </div>
+
+      <div class="card">
+        <b>Entrada e saída</b>
+        <p class="small" style="margin:.4rem 0 .2rem">LEDs (GPIO_OUT, endereço 0xE3) <span class="muted" id="led-val"></span></p>
+        <div class="leds" id="leds"></div>
+        <p class="small" style="margin:.7rem 0 .2rem">Chaves (GPIO_IN, endereço 0xE2) — clique para alternar</p>
+        <div class="switches" id="switches"></div>
+        <p class="small" style="margin:.7rem 0 .2rem">Terminal da UART (TX, saída do computador) <span class="muted" id="uart-state"></span></p>
+        <div class="console" id="console"></div>
+        <div style="display:flex;gap:.4rem;margin-top:.4rem"><input type="text" id="uart-in" placeholder="digite e envie para a UART (RX)" style="flex:1"><button class="btn" id="b-send">Enviar</button></div>
+        <p class="small muted">No hardware real a UART leva 5208 ciclos por bit (9600 baud); aqui um caractere leva 80 ciclos para você enxergar o <code>TX_READY</code> caindo e voltando.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================  COMPONENTES VHDL -->
+<section id="vhdl" class="panel-tab" role="tabpanel" aria-labelledby="t-vhdl">
+  <h2 style="margin-top:.3rem">Componentes em VHDL</h2>
+  <p class="muted">Cada cartão descreve um arquivo de <code>hw/</code>: para que serve, suas portas, como funciona por dentro, um trecho do código real e como é testado.</p>
+
+  <details open>
+    <summary>Primeiro: VHDL em 5 minutos (para ler os cartões abaixo)</summary>
+    <div class="grid c2">
+      <div>
+        <p><b>VHDL não é um programa que roda — é a descrição de um circuito.</b> O Quartus lê o texto e monta portas lógicas e flip-flops dentro da FPGA. Tudo acontece <em>ao mesmo tempo</em>, como num circuito de verdade.</p>
+        <ul>
+          <li><code>entity</code> = a <b>caixa</b>: nome e portas (<code>in</code>/<code>out</code>), como os pinos de um chip.</li>
+          <li><code>architecture</code> = o <b>interior</b> da caixa: o que ela faz.</li>
+          <li><code>signal</code> = um <b>fio</b> (ou registrador) interno.</li>
+          <li><code>generic</code> = um <b>parâmetro</b> fixado na montagem (ex.: velocidade da UART).</li>
+          <li><code>package</code> = uma <b>biblioteca</b> de constantes compartilhadas (ex.: os opcodes).</li>
+          <li><code>std_logic_vector(7 downto 0)</code> = um <b>barramento de 8 fios</b>.</li>
+        </ul>
+      </div>
+      <div>
+        <p><b>Dois tipos de lógica:</b></p>
+        <ul>
+          <li><b>Combinacional</b>: a saída é função direta das entradas, sem memória (ex.: decodificador, mux). Escreve-se com <code>&lt;=</code> fora de processo ou em <code>process</code> sem clock.</li>
+          <li><b>Sequencial</b>: guarda valor e só muda na <b>borda de subida do clock</b>: <code>if rising_edge(clk) then …</code>. Isso vira flip-flops (registradores, contadores, FSM).</li>
+        </ul>
+        <p><b>Regra de ouro:</b> dentro de um <code>process</code>, a atribuição <code>x &lt;= valor</code> só vale <em>depois</em> da borda do clock. Todos os registradores do circuito mudam juntos, no mesmo instante.</p>
+        <p>Neste projeto o <b>reset é síncrono</b> e <b>ativo em ‘1’</b>: só tem efeito na borda do clock.</p>
+      </div>
+    </div>
+  </details>
+
+  <div class="callout"><b>Padrão de nomes.</b> Cada módulo expõe <code>bus_out</code> (o que ele põe no barramento), que é zero se o respectivo <code>*_out_enable</code> estiver desligado.
+  No <code>cpu_system</code> esses sinais ganham nomes como <code>pc_bus_out</code>, <code>a_bus_out</code>, <code>alu_bus_out</code>.</div>
+
+  <div class="filter" id="comp-filter"></div>
+  <div id="components"></div>
+</section>
+
+<!-- =====================================================================  HARDWARE FPGA -->
+<section id="fpga" class="panel-tab" role="tabpanel" aria-labelledby="t-fpga">
+  <h2 style="margin-top:.3rem">Hardware: a placa FPGA</h2>
+  <div class="callout todo"><b>Em construção.</b> Esta seção usa o que já sabemos da placa (fotos e manual do vendedor). O <b>pinout</b> (quais pinos da FPGA ligam em clock, LEDs, teclas e RS232) ainda não foi fornecido e será preenchido depois.</div>
+
+  <h3>O que é uma FPGA?</h3>
+  <p>FPGA significa <em>Field-Programmable Gate Array</em>: um chip cheio de pequenos blocos lógicos e de conexões que podem ser <b>reconfiguradas</b>. Em vez de rodar um programa, você <b>descreve um circuito</b> (em VHDL) e a FPGA <b>vira</b> esse circuito. Nosso computador não é um programa dentro de um microcontrolador: é um circuito de verdade, dentro da FPGA.</p>
+  <div class="pipeline">
+    <div class="step"><b>VHDL</b>os arquivos de <code>hw/</code></div>
+    <div class="step"><b>Síntese</b>o Quartus transforma em portas lógicas e flip-flops</div>
+    <div class="step"><b>Place &amp; Route</b>escolhe onde cada peça fica no chip e como se ligam</div>
+    <div class="step"><b>Bitstream</b>arquivo de configuração (<code>.sof</code> / <code>.pof</code>)</div>
+    <div class="step"><b>Programador</b>o USB Blaster envia o bitstream à placa</div>
+  </div>
+
+  <h3>A placa que vamos usar</h3>
+  <div class="grid c2">
+    <div class="card">
+      <b>Resumo</b>
+      <table>
+        <tr><th>FPGA</th><td>Altera (Intel) <b>Cyclone IV E EP4CE6E22C8N</b> — o mesmo dispositivo já configurado no <code>.qsf</code></td></tr>
+        <tr><th>Serigrafia</th><td>RZ-EasyFPGA A2.2 (marca OMDAZZ)</td></tr>
+        <tr><th>Clock</th><td>oscilador ativo de <b>50 MHz</b></td></tr>
+        <tr><th>Alimentação</th><td>USB (chave pressionada) ou fonte de 5 V (chave levantada)</td></tr>
+        <tr><th>Programação</th><td>JTAG (volátil) e AS (grava na flash M25P16)</td></tr>
+        <tr><th>Kit</th><td>placa + USB Blaster + cabo flat + cabo USB (foto do manual)</td></tr>
+      </table>
+      <p class="small muted">Capacidade da família EP4CE6 (datasheet da Intel, conferir): cerca de 6 mil elementos lógicos e ~270 Kbit de memória interna.
+      O nosso computador completo usou, na síntese: <b>176 registradores</b> e <b>3.072 bits de memória</b> (a RAM de 256×8 e a ROM de 128×8) — uma fração pequena do chip.</p>
+    </div>
+    <div class="card">
+      <b>Recursos que a placa oferece</b>
+      <table>
+        <tr><th>Recurso</th><th>Uso no projeto</th></tr>
+        <tr><td>Tecla RESET</td><td>reset da CPU (polaridade a confirmar)</td></tr>
+        <tr><td>4 LEDs</td><td>saída <code>GPIO_OUT</code> (4 bits baixos); marcadores do autoteste</td></tr>
+        <tr><td>4 teclas + chave DIP</td><td>entrada <code>GPIO_IN</code></td></tr>
+        <tr><td>RS232 (DB9) com chip SP3232</td><td><b>UART</b> do monitor/terminal</td></tr>
+        <tr><td>Display de 7 segmentos (4 dígitos)</td><td>saída visual extra (futuro)</td></tr>
+        <tr><td>Flash M25P16 + conector AS</td><td>guardar a configuração mesmo desligada</td></tr>
+        <tr><td>VGA, PS2, buzzer, IR, LM75A, SDRAM, EEPROM, LCD</td><td>não usados por enquanto</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>Como o nosso computador se liga à placa</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Porta do <code>cpu_system</code></th><th>Recurso da placa</th><th>Pino da FPGA</th><th>Observação</th></tr>
+    <tr><td><code>clk</code></td><td>oscilador de 50 MHz</td><td><span class="chip todo">a preencher</span></td><td>a UART usa <code>CLKS_PER_BIT = 5208</code> (50 MHz ÷ 9600)</td></tr>
+    <tr><td><code>reset</code> (ativo em ‘1’)</td><td>tecla RESET</td><td><span class="chip todo">a preencher</span></td><td>teclas costumam ser ativas em ‘0’: será preciso inverter no topo</td></tr>
+    <tr><td><code>gpio_out[7:0]</code></td><td>4 LEDs (+ outros)</td><td><span class="chip todo">a preencher</span></td><td>só 4 bits ligam em LEDs físicos</td></tr>
+    <tr><td><code>gpio_in[7:0]</code></td><td>4 teclas + 4 chaves DIP</td><td><span class="chip todo">a preencher</span></td><td>entradas passam por sincronizador de 2 estágios</td></tr>
+    <tr><td><code>uart_rx</code> / <code>uart_tx</code></td><td>RS232 via SP3232</td><td><span class="chip todo">a preencher</span></td><td>lado da FPGA é TTL 3,3 V; o SP3232 faz a conversão para RS-232</td></tr>
+  </table></div>
+
+  <h3>Programando a placa</h3>
+  <div class="grid c2">
+    <div class="card"><b>JTAG → arquivo <code>.sof</code></b> <span class="chip">volátil</span>
+      <p class="small">Carrega o circuito na memória de configuração da FPGA. Ótimo para testar, mas <b>some ao desligar</b>.</p></div>
+    <div class="card"><b>AS (Active Serial) → arquivo <code>.pof</code></b> <span class="chip ok">persistente</span>
+      <p class="small">Grava na flash M25P16. Ao ligar, a FPGA se configura sozinha. O manual do vendedor usa o modo <em>Active Serial Programming</em> com o dispositivo <b>EPCS4</b> no Quartus Programmer. É o que a demonstração precisa (a máquina “nasce” ao ligar).</p></div>
+  </div>
+  <div class="callout warn"><b>Cuidado.</b> O manual avisa: <b>não conecte nem desconecte os cabos JTAG/AS com a placa energizada</b> — isso pode danificar a FPGA. Desligue antes.</div>
+
+  <h3>Ferramentas</h3>
+  <ul>
+    <li><b>Quartus Prime Lite 25.1</b> (instalado em <code>~/altera_lite</code>): síntese, place &amp; route e Programmer. O manual do vendedor cita o Quartus 11.0, mas o Lite atual suporta a família Cyclone IV E.</li>
+    <li><b>Questa (Intel FPGA Edition)</b>, no mesmo diretório: usado em todas as simulações do projeto.</li>
+    <li><b>USB Blaster</b> no Linux: normalmente precisa de uma regra <code>udev</code> para o usuário acessar o dispositivo <span class="chip todo">a verificar com a placa</span>.</li>
+  </ul>
+
+  <h3>Próximos passos nesta seção <span class="chip todo">a completar</span></h3>
+  <ol>
+    <li>Pinout real (clock, reset, LEDs, teclas, UART) a partir dos exemplos do vendedor.</li>
+    <li>Arquivo topo <code>after_clock_hw_top.vhd</code> ligando <code>cpu_system</code> aos pinos.</li>
+    <li>Primeira configuração: o autoteste deve acender os LEDs em sequência (01, 02, 03, 04) e terminar em <code>0xA5</code>.</li>
+    <li>Medir a frequência máxima de operação (análise de tempo do Quartus).</li>
+    <li>Gravar na flash (AS) e conferir que o computador “nasce” ao ligar.</li>
+  </ol>
+</section>
+
+<!-- =====================================================================  SISTEMA OPERACIONAL -->
+<section id="so" class="panel-tab" role="tabpanel" aria-labelledby="t-so">
+  <h2 style="margin-top:.3rem">Sistema operacional</h2>
+  <div class="callout todo"><b>Em construção.</b> Nada desta seção está implementado ainda. Aqui fica o <em>plano</em> e a visão básica; vamos completar conforme formos escrevendo o código.</div>
+
+  <h3>O que é o “SO” de um computador assim?</h3>
+  <p>Num computador de 8 bits o “sistema operacional” é pequeno: um <b>bootloader</b> que acorda a máquina e um <b>monitor</b> — um programinha que fala com você pela serial, recebe comandos e carrega outros programas. É <b>monotarefa</b>: roda um programa de cada vez.</p>
+
+  <h3>O fluxo de boot planejado</h3>
+  <div class="pipeline">
+    <div class="step"><b>1. Reset</b>PC = 0x00 → primeira instrução na ROM</div>
+    <div class="step"><b>2. Bootloader</b>inicializa a E/S (LEDs, UART)</div>
+    <div class="step"><b>3. Monitor</b>imprime um prompt pela UART e espera comandos</div>
+    <div class="step"><b>4. Comando</b>ex.: <code>R</code> para executar uma aplicação</div>
+    <div class="step"><b>5. Carga</b>copia a imagem da ROM (0x40–0x7F) para a RAM (0x80–0xBF)</div>
+    <div class="step"><b>6. Execução</b><code>JMP 0x80</code>; a aplicação termina com um salto de volta ao monitor</div>
+  </div>
+
+  <h3>Onde cada coisa mora na memória</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Região</th><th>Conteúdo previsto</th><th>Situação</th></tr>
+    <tr><td><code>0x00–0x3F</code> ROM</td><td>vetor de reset, bootloader e monitor</td><td><span class="chip todo">hoje: autoteste da CPU</span></td></tr>
+    <tr><td><code>0x40–0x7F</code> ROM</td><td>imagens de aplicações (para copiar à RAM)</td><td><span class="chip todo">a fazer</span></td></tr>
+    <tr><td><code>0x80–0xBF</code> RAM</td><td>código da aplicação em execução (até 32 instruções)</td><td><span class="chip todo">a fazer</span></td></tr>
+    <tr><td><code>0xC0–0xDF</code> RAM</td><td>dados e buffers (ex.: variáveis do monitor)</td><td><span class="chip todo">a fazer</span></td></tr>
+    <tr><td><code>0xE0–0xE3</code> E/S</td><td>UART e GPIO, usados pelo monitor e pelas aplicações</td><td><span class="chip ok">hardware pronto</span></td></tr>
+  </table></div>
+
+  <h3>Componentes do software</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Componente</th><th>Para quê</th><th>Situação</th></tr>
+    <tr><td><b>Bootloader</b></td><td>primeiro código a rodar; prepara a E/S e entrega o controle ao monitor</td><td><span class="chip todo">a fazer</span></td></tr>
+    <tr><td><b>Rotinas de serial</b> (getc/putc)</td><td>ler e enviar um caractere pela UART consultando <code>UART_STATUS</code> (polling)</td><td><span class="chip todo">a fazer</span> (a ideia já aparece nos exemplos “OLA” e “Eco” do simulador)</td></tr>
+    <tr><td><b>Monitor</b></td><td>prompt, leitura de comandos de uma tecla, execução de aplicações</td><td><span class="chip todo">a fazer</span></td></tr>
+    <tr><td><b>Carregador</b></td><td>copia a imagem da ROM para a RAM e salta para ela</td><td><span class="chip todo">a fazer</span></td></tr>
+    <tr><td><b>Aplicação-vitrine</b></td><td>programa curto que lê uma entrada e mostra um resultado</td><td><span class="chip todo">a fazer</span></td></tr>
+    <tr><td><b>Montador (no PC)</b></td><td>transforma assembly em bytes; gera a imagem da ROM</td><td><span class="chip todo">protótipo no simulador</span></td></tr>
+  </table></div>
+
+  <h3>Como a ISA influencia o desenho</h3>
+  <ul>
+    <li><b>Sem pilha nem sub-rotinas:</b> o monitor será escrito como um laço grande, com trechos repetidos. O montador poderá oferecer <em>macros</em> para evitar copiar código à mão.</li>
+    <li><b>Sem endereçamento indireto:</b> para copiar N bytes da ROM para a RAM, o montador expande em N pares <code>LDA origem+i</code> / <code>STA destino+i</code> (diretiva <code>.COPY</code> prevista).</li>
+    <li><b>Programas pequenos:</b> 64 bytes de região de código = no máximo 32 instruções. O monitor e as aplicações precisam ser enxutos.</li>
+    <li><b>Polling:</b> sem interrupções, o programa precisa perguntar à UART se há dado (<code>RX_VALID</code>) ou se pode enviar (<code>TX_READY</code>).</li>
+  </ul>
+
+  <h3>Comandos do monitor (rascunho) <span class="chip todo">a completar</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Tecla</th><th>Ação prevista</th></tr>
+    <tr><td><kbd>R</kbd></td><td>carregar a aplicação e executá-la</td></tr>
+    <tr><td><kbd>?</kbd></td><td>listar os comandos (opcional, se couber na ROM)</td></tr>
+  </table></div>
+  <p class="muted small">Carregar binários pela serial (em vez de copiar da ROM) e a pilha de chamadas ficam como extensões futuras.</p>
+</section>
+
+<!-- =====================================================================  GLOSSÁRIO -->
+<section id="ref" class="panel-tab" role="tabpanel" aria-labelledby="t-ref">
+  <h2 style="margin-top:.3rem">Glossário e testes</h2>
+  <div class="grid c2">
+    <div>
+      <h3>Glossário</h3>
+      <dl class="gloss">
+        <dt>Acumulador (A)</dt><dd>registrador principal: recebe o resultado da maioria das operações.</dd>
+        <dt>Assembly</dt><dd>texto legível das instruções (<code>LDI A,5</code>); o montador converte em bytes.</dd>
+        <dt>Barramento</dt><dd>conjunto de fios compartilhados que leva dados, endereços ou sinais de controle.</dd>
+        <dt>Bitstream</dt><dd>arquivo que configura a FPGA para ser o circuito desejado.</dd>
+        <dt>Borda de subida</dt><dd>o instante em que o clock passa de 0 para 1; é quando os registradores atualizam.</dd>
+        <dt>Clock</dt><dd>pulso periódico que marca o ritmo de todo o circuito (50 MHz na placa).</dd>
+        <dt>Decodificador</dt><dd>circuito que, olhando um endereço, escolhe qual memória/periférico responde.</dd>
+        <dt>Flag</dt><dd>bit que registra uma propriedade do último resultado (Z, C, N, V).</dd>
+        <dt>FSM</dt><dd>máquina de estados finitos: a unidade de controle é uma.</dd>
+        <dt>GPIO</dt><dd>pinos de entrada/saída de uso geral (aqui: LEDs, teclas, chaves).</dd>
+        <dt>HDL</dt><dd>linguagem de descrição de hardware (VHDL, Verilog).</dd>
+        <dt>ISA</dt><dd>conjunto de instruções: o “vocabulário” que a CPU entende.</dd>
+        <dt>Latência</dt><dd>atraso entre pedir e receber (nas nossas memórias: 1 ciclo).</dd>
+        <dt>Multiplexador (mux)</dt><dd>seletor que escolhe uma entre várias fontes.</dd>
+        <dt>Opcode / operando</dt><dd>o “verbo” e o “objeto” de uma instrução.</dd>
+        <dt>Polling</dt><dd>perguntar repetidamente se algo aconteceu, sem interrupções.</dd>
+        <dt>Síncrono</dt><dd>que só muda na borda do clock.</dd>
+        <dt>Testbench</dt><dd>circuito de teste que aplica entradas ao projeto e confere as saídas, só na simulação.</dd>
+        <dt>UART</dt><dd>circuito de comunicação serial assíncrona (aqui: 8N1 a 9600 baud).</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Como rodar os testes</h3>
+      <p>Os testbenches ficam ao lado de cada módulo (<code>tb_*.vhd</code>). Eles usam <code>assert … severity failure</code>: se algo estiver errado, a simulação para com uma mensagem.</p>
+      <pre><code># uma vez por terminal
+export PATH=~/altera_lite/25.1std/questa_fse/bin:$PATH
+cd hw && vlib work
+
+# compilar (ordem importa: pacotes primeiro)
+vcom -2008 cpu/bus_sel_pkg.vhd cpu/isa_pkg.vhd cpu/*.vhd \
+           memory/*.vhd io/*.vhd cpu_system.vhd tb_cpu_system.vhd
+
+# rodar um teste
+vsim -c -do "run -all; quit -f" tb_cpu_system</code></pre>
+      <div class="tbl-wrap"><table>
+        <tr><th>Testbench</th><th>O que verifica</th></tr>
+        <tr><td><code>tb_program_counter</code></td><td>reset, incremento, carga, prioridade, wrap-around</td></tr>
+        <tr><td><code>tb_memory_address_register</code></td><td>reset, carga, retenção</td></tr>
+        <tr><td><code>tb_alu</code></td><td>operações, flags Z/C/N/V, bus_out, clear</td></tr>
+        <tr><td><code>tb_bus_mux</code></td><td>as 8 seleções, sem vazamento entre fontes</td></tr>
+        <tr><td><code>tb_address_decoder</code></td><td>todos os 256 endereços × 4 combinações de pedido</td></tr>
+        <tr><td><code>tb_rom_128x8</code></td><td>conteúdo, latência de 1 ciclo, retenção, espelhamento</td></tr>
+        <tr><td><code>tb_uart</code></td><td>loopback TX→RX, formato do quadro, ruído, erro de framing</td></tr>
+        <tr><td><code>tb_io_peripherals</code></td><td>registradores, flags, escrita ignorada, consumo do byte</td></tr>
+        <tr><td><code>tb_cpu_system</code></td><td>roda o autoteste da ROM no computador inteiro</td></tr>
+      </table></div>
+      <p>O simulador desta página também tem teste automatizado (Node.js), que compara com os ciclos medidos no VHDL:</p>
+      <pre><code>node docs/test/cpu-sim.test.js</code></pre>
+      <div class="callout ok"><b>Teste de mutação.</b> Para ter certeza de que os testes realmente pegam erros, durante o desenvolvimento
+      injetamos defeitos propositais (ex.: <code>JZ</code> olhando a flag errada) e conferimos que o autoteste falha. Esse processo achou um bug real na ULA (o carry da subtração estava invertido).</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="js/cpu-sim.js"></script>
+<script src="js/programs.js"></script>
+<script src="js/components-data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sim-ui.js"></script>
+</body>
+</html>
