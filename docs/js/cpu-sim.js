@@ -139,6 +139,7 @@
     constructor(opts) {
       opts = opts || {};
       this.txCycles = opts.txCycles || 80;       // ciclos por caractere na UART simulada
+      this.rxGap = opts.rxGap || 2 * this.txCycles; // intervalo entre caracteres vindos do terminal (digitar é mais lento que o baud)
       this.rom = new Uint8Array(128);
       this.ram = new Uint8Array(256);
       this.romData = 0;                          // saída registrada da ROM
@@ -243,7 +244,7 @@
       if (s.rxCnt > 0) s.rxCnt--;
       let rxDone = false;
       if (s.rxQueue.length && s.rxCnt === 0) {
-        rxDone = true; n.rxByte = s.rxQueue.shift(); n.rxValid = 1; s.rxCnt = s.txCycles;
+        rxDone = true; n.rxByte = s.rxQueue.shift(); n.rxValid = 1; s.rxCnt = s.rxGap;
         events.push(`UART RX recebeu ${hex2(n.rxByte)}`);
       }
       if (writeEn && ioAddr === 3) { n.gpioOut = dbus; events.push(`GPIO_OUT ← ${hex2(dbus)} (LEDs)`); dest.push('io'); }

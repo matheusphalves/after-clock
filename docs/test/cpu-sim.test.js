@@ -152,4 +152,151 @@ test('montador: erros úteis', () => {
   assert.strictEqual(AC.assemble("LDI A,'K'").bytes[1], 0x4b);
 });
 
+// ------------------------------------------------------------------ programas de exemplo
+const prog = id => P.list.find(p => p.id === id);
+function loadProg(id, opts) {
+  const p = prog(id);
+  const asm = AC.assemble(p.code);
+  assert.deepStrictEqual(asm.errors, [], id + ': ' + JSON.stringify(asm.errors));
+  const cpu = new AC.Computer(opts || { txCycles: 300 });
+  cpu.loadRom(asm.bytes);
+  cpu.gpioIn = p.gpioIn;
+  cpu.reset();
+  return cpu;
+}
+// executa e devolve a sequência de valores distintos que apareceram nos LEDs
+function ledChanges(cpu, maxCycles) {
+  const seq = [];
+  let last = cpu.gpioOut;
+  while (!cpu.halted && cpu.cycle < maxCycles) {
+    cpu.step();
+    if (cpu.gpioOut !== last) { seq.push(cpu.gpioOut); last = cpu.gpioOut; }
+  }
+  return seq;
+}
+const run = (cpu, n) => { for (let i = 0; i < n; i++) cpu.step(); };
+
+test('todos os programas de exemplo montam e cabem na ROM', () => {
+  const ids = new Set();
+  P.list.forEach(p => {
+    assert.ok(!ids.has(p.id), 'id repetido: ' + p.id); ids.add(p.id);
+    assert.ok(p.group && p.title && p.desc, p.id + ': faltam campos');
+    const a = AC.assemble(p.code);
+    assert.deepStrictEqual(a.errors, [], p.id);
+    assert.ok(a.size <= 128, p.id);
+  });
+  assert.ok(P.list.length >= 18);
+});
+
+test('pisca-pisca: LEDs alternam 0xFF e 0x00', () => {
+  const seq = ledChanges(loadProg('pisca'), 30000);
+  assert.deepStrictEqual(seq.slice(0, 6), [0xff, 0x00, 0xff, 0x00, 0xff, 0x00]);
+});
+
+test('corredor: um LED percorre os bits 0..7 e recomeça', () => {
+  const seq = ledChanges(loadProg('corredor'), 50000);
+  assert.deepStrictEqual(seq.slice(0, 10), [1, 2, 4, 8, 16, 32, 64, 128, 1, 2]);
+});
+
+test('contador binário: 1, 2, 3, 4…', () => {
+  assert.deepStrictEqual(ledChanges(loadProg('binario'), 30000).slice(0, 5), [1, 2, 3, 4, 5]);
+});
+
+test('contador de apertos: conta só as vezes em que a chave 0 é ligada', () => {
+  const cpu = loadProg('apertos');
+  run(cpu, 300);
+  for (let k = 0; k < 3; k++) { cpu.gpioIn = 1; run(cpu, 300); cpu.gpioIn = 0; run(cpu, 300); }
+  assert.strictEqual(cpu.gpioOut, 3);
+  cpu.gpioIn = 0x02; run(cpu, 300); cpu.gpioIn = 0; run(cpu, 300);   // outra chave: não conta
+  assert.strictEqual(cpu.gpioOut, 3);
+});
+
+test('roleta: gira com a chave 0 ligada (x ← 5x+1) e congela ao desligar', () => {
+  const cpu = loadProg('roleta');
+  const seq = ledChanges(cpu, 3000);
+  let x = 7, esperado = [];
+  for (let i = 0; i < seq.length; i++) { x = (5 * x + 1) & 255; esperado.push(x); }
+  assert.ok(seq.length > 5);
+  assert.deepStrictEqual(seq, esperado);
+  cpu.gpioIn = 0;
+  run(cpu, 200);                       // deixa o sincronizador e o laço assentarem
+  const v = cpu.gpioOut;
+  run(cpu, 2000);
+  assert.strictEqual(cpu.gpioOut, v, 'deveria ficar parada');
+});
+
+test('multiplicação por somas: 7 × 6 = 42', () => {
+  const cpu = loadProg('multiplica');
+  run(cpu, 5000);
+  assert.ok(cpu.halted);
+  assert.strictEqual(cpu.gpioOut, 42);
+});
+
+test('Fibonacci: 1 2 3 5 8 13 21 34 55 89 144 233 e depois 0xFF', () => {
+  const cpu = loadProg('fibonacci');
+  const seq = ledChanges(cpu, 200000);
+  assert.deepStrictEqual(seq, [1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 255]);
+  assert.ok(cpu.halted);
+});
+
+test('quadrados perfeitos: 1, 4, 9 … 225', () => {
+  const cpu = loadProg('quadrados');
+  const seq = ledChanges(cpu, 200000);
+  assert.deepStrictEqual(seq, Array.from({ length: 15 }, (_, i) => (i + 1) * (i + 1)));
+  assert.ok(cpu.halted);
+});
+
+test('UART: alfabeto A–Z e quebra de linha', () => {
+  const cpu = loadProg('alfabeto');
+  while (!cpu.halted && cpu.cycle < 100000) cpu.step();
+  assert.ok(cpu.halted);
+  run(cpu, 1000);
+  assert.strictEqual(cpu.console, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ\n');
+});
+
+test('UART: eco em maiúsculas converte só a-z', () => {
+  const cpu = loadProg('maiusculas');
+  for (const ch of 'ola, Mundo {z`a@Z9!') cpu.sendSerialByte(ch.charCodeAt(0));
+  run(cpu, 20 * 800);
+  assert.strictEqual(cpu.console, 'OLA, MUNDO {Z`A@Z9!');
+});
+
+test('UART: vários caracteres digitados de uma vez chegam todos, na ordem', () => {
+  const cpu = loadProg('eco-uart');
+  for (const ch of 'abcdef') cpu.sendSerialByte(ch.charCodeAt(0));
+  run(cpu, 8 * 450);
+  assert.strictEqual(cpu.console, 'abcdef');
+});
+
+test('UART: contador de teclas', () => {
+  const cpu = loadProg('teclas');
+  for (const ch of 'hello') cpu.sendSerialByte(ch.charCodeAt(0));
+  run(cpu, 6 * 450);
+  assert.strictEqual(cpu.gpioOut, 5);
+});
+
+test('UART: somador de dígitos (3 e 4 → 7; 9 e 0 → 9)', () => {
+  let cpu = loadProg('soma-digitos');
+  cpu.sendSerialByte(0x33); cpu.sendSerialByte(0x34);
+  run(cpu, 3000);
+  assert.strictEqual(cpu.console, '7');
+  cpu = loadProg('soma-digitos');
+  cpu.sendSerialByte(0x39); cpu.sendSerialByte(0x30);
+  run(cpu, 3000);
+  assert.strictEqual(cpu.console, '9');
+});
+
+test('foguete: LEDs 5,4,3,2,1 e depois 0xFF; UART escreve GO', () => {
+  const cpu = loadProg('foguete');
+  const seq = ledChanges(cpu, 200000);
+  assert.deepStrictEqual(seq, [5, 4, 3, 2, 1, 255]);
+  run(cpu, 1500);
+  assert.strictEqual(cpu.console, 'GO');
+});
+
+test('montador: apóstrofo em comentário não atrapalha e \';\' pode ser literal', () => {
+  assert.deepStrictEqual(AC.assemble("NOP ; o x' dele").errors, []);
+  assert.strictEqual(AC.assemble("LDI A,';'").bytes[1], 59);
+});
+
 console.log(`\n${passed} testes passaram` + (process.exitCode ? ' (HÁ FALHAS)' : ''));

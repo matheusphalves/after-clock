@@ -395,24 +395,14 @@ end if;`
     );`
   },
   {
-    id: 'top', group: 'Sistema', name: 'after_clock_hw_top — topo da FPGA', file: 'hw/after_clock_hw_top.vhd', test: '—',
-    role: 'O arquivo que o Quartus usa como “raiz” do projeto: ligará o <code>cpu_system</code> aos pinos físicos da placa.',
+    id: 'top', group: 'Sistema', name: 'after_clock_hw_top — topo da FPGA', file: 'hw/after_clock_hw_top.vhd', test: 'tb_top (v2)',
+    role: 'O arquivo que o Quartus usa como “raiz” do projeto. <b>Hoje ele liga a CPU v2</b> (<code>cpu_system_v2</code>) aos recursos da placa.',
     analogy: 'A tomada na parede: é onde o computador se conecta ao mundo real.',
-    status: 'todo',
-    ports: [['clk', 'in', 1, 'hoje: só estes dois pinos existem'], ['reset', 'in', 1, 'a lógica ainda não foi escrita']],
-    how: `<div class="callout todo"><b>A completar.</b> Hoje este arquivo está vazio (só declara <code>clk</code> e <code>reset</code>). Falta:</div>
-          <ul><li>instanciar o <code>cpu_system</code> com <code>CLKS_PER_BIT = 5208</code>;</li><li>inverter o reset se a tecla da placa for ativa em ‘0’;</li><li>declarar as portas <code>uart_rx/tx</code>, <code>gpio_in</code> e <code>gpio_out</code> (e escolher quais bits vão aos 4 LEDs);</li>
-          <li>listar todos os arquivos no <code>.qsf</code> e atribuir os pinos (vê a aba <b>Hardware</b>).</li></ul>`,
-    code: `entity after_clock_hw_top is
-    port (
-        clk   : in std_logic;
-        reset : in std_logic
-    );
-end entity after_clock_hw_top;
-
-architecture rtl of after_clock_hw_top is
-begin
-    -- A lógica do projeto será adicionada aqui.
-end architecture rtl;`
+    ports: [],
+    how: `<div class="callout">O topo atual instancia a <b>v2</b>, não o <code>cpu_system</code> da v1. Veja o cartão <code>after_clock_hw_top</code> na versão <b>v2</b> (botão no topo desta aba) com portas, reset e o que ainda falta (pinos).</div>
+          <p>A v1 continua testável no simulador e nos testbenches, mas não tem topo próprio: era o plano B, e seria preciso um topo mínimo (clock, reset, UART e GPIO) para usá-la na placa.</p>`,
+    code: `-- topo atual (v2): instancia o computador completo
+u_sys : entity work.cpu_system_v2
+    port map (clk => clk, reset => reset, ...);`
   }
 ];

@@ -16,6 +16,16 @@
     localStorage.setItem('ac-theme', root.dataset.theme);
   });
 
+  // ---------------------------------------------------------------- versão da CPU (v1 / v2)
+  let cpuVer = localStorage.getItem('ac-ver') === 'v1' ? 'v1' : 'v2';
+  function setVersion(v) {
+    cpuVer = v;
+    localStorage.setItem('ac-ver', v);
+    $$('.ver').forEach(el => { el.hidden = el.dataset.ver !== v; });
+    $$('.vtoggle button').forEach(b => { b.classList.toggle('on', b.dataset.ver === v); b.setAttribute('aria-pressed', String(b.dataset.ver === v)); });
+  }
+  $$('.vtoggle button').forEach(b => b.addEventListener('click', () => setVersion(b.dataset.ver)));
+
   // ---------------------------------------------------------------- abas
   const tabs = $$('button.tab');
   const panels = $$('section.panel-tab');
@@ -33,6 +43,8 @@
     const el = document.getElementById(h);
     if (el) {
       const panel = el.closest('section.panel-tab');
+      const ver = el.closest('.ver');
+      if (ver && ver.hidden) setVersion(ver.dataset.ver);
       if (panel) activate(panel.id);
       setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
     } else activate('inicio');
@@ -188,16 +200,16 @@
   })();
 
   // ---------------------------------------------------------------- componentes VHDL
-  (function components() {
-    const data = window.COMPONENTS;
+  function components(data, fhSel, hostSel) {
     const groups = ['Todos'].concat(Array.from(new Set(data.map(c => c.group))));
-    const fh = $('#comp-filter');
+    const fh = $(fhSel);
     let current = 'Todos';
     fh.innerHTML = groups.map(g => `<button data-g="${g}" class="${g === 'Todos' ? 'on' : ''}">${g}</button>`).join('') +
       '<span class="muted small" style="align-self:center;margin-left:.5rem">ir para:</span>' +
       data.map(c => `<a class="chip" style="text-decoration:none" href="#comp-${c.id}">${c.id}</a>`).join('');
 
     function symbol(c) {
+      if (!c.ports.length) return '';
       const ins = c.ports.filter(p => p[1] === 'in'), outs = c.ports.filter(p => p[1] === 'out');
       const rows = Math.max(ins.length, outs.length);
       const h = 44 + rows * 20;
@@ -211,7 +223,7 @@
       return g + '</svg>';
     }
 
-    const host = $('#components');
+    const host = $(hostSel);
     host.innerHTML = data.map(c => `
       <article class="card comp" id="comp-${c.id}" data-group="${c.group}">
         <div class="comp-head">
@@ -247,8 +259,23 @@
       $$('button', fh).forEach(x => x.classList.toggle('on', x === b));
       $$('.comp', host).forEach(a => { a.style.display = (current === 'Todos' || a.dataset.group === current) ? '' : 'none'; });
     });
+  }
+
+  components(window.COMPONENTS, '#comp-filter', '#components');
+  components(window.COMPONENTS_V2, '#comp-filter-v2', '#components-v2');
+
+  // ---------------------------------------------------------------- tabelas da v2 (geradas de v2-data.js)
+  (function v2tables() {
+    const V = window.V2;
+    const flagsTxt = f => f ? f : '<span class="muted">—</span>';
+    $('#isa2-table').innerHTML = '<tr><th>Opcode</th><th>Instrução</th><th class="num">Bytes</th><th>Efeito</th><th>Flags</th><th class="num">Ciclos</th></tr>' +
+      V.isa.map(([op, m, n, ef, fl, cy]) => `<tr><td><code>${op}</code></td><td><code>${esc(m)}</code></td><td class="num">${n}</td><td>${esc(ef)}</td><td>${flagsTxt(fl)}</td><td class="num">${cy}</td></tr>`).join('');
+    const ioHtml = '<tr><th>Endereço</th><th>Registrador</th><th>Leitura</th><th>Escrita</th></tr>' +
+      V.io.map(([ad, nm, rd, wr]) => `<tr><td><code>${ad}</code></td><td><code>${nm}</code></td><td>${esc(rd)}</td><td>${esc(wr)}</td></tr>`).join('');
+    ['#io2-arch-table', '#io2-table'].forEach(sel => { const t = $(sel); if (t) t.innerHTML = ioHtml; });
   })();
 
+  setVersion(cpuVer);
   window.AC_UTIL = { esc, highlight };
   route();
 })();
