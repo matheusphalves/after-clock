@@ -1,5 +1,16 @@
 # Projeto mínimo: computador SAP-1 estendido em FPGA
 
+> **Atualização (outubro/2026).** Este documento é o planejamento inicial. O projeto avançou:
+> - A **CPU v1** (dados e endereços de 8 bits) está implementada e testada (`hw/cpu`, `hw/memory`, `hw/io`) e
+>   permanece como **plano B**.
+> - A **CPU v2** (dados de 8 bits, **endereços de 16 bits**, pilha, ponteiro HL, ROM 4 KB, RAM 8 KB, vídeo VGA de texto,
+>   PS/2, áudio e painel frontal) está implementada e testada em `hw/v2`. A especificação está em
+>   [`isa-v2.md`](isa-v2.md) e o diagrama na primeira página de `C1AOP - Desenho arquitetural - revisado.drawio`.
+> - A proposta do projeto (13 campos) está em [`proposta-garagem.md`](proposta-garagem.md).
+>
+> As seções abaixo mantêm o raciocínio original; onde falam em endereços de 8 bits, 256 bytes de RAM ou "SP"
+> como item futuro, vale a v2.
+
 ## Leitura do enunciado
 
 O piso da atividade pede CPU em operação, ROM com bootloader, RAM, saída visível e um programa carregado e executado pelo próprio código. A demonstração deve começar com a máquina desligada, mostrar de onde vem a primeira instrução, o bootloader, o sistema operacional, um comando, um programa carregado e uma alteração ao vivo.
@@ -84,6 +95,8 @@ flowchart TB
 6. A aplicação retorna ao monitor. Alterar uma linha do programa, regenerar a imagem e demonstrar a mudança ao vivo.
 
 ## Mapa de memória inicial
+
+> Mapa da **v1** (8 bits). O mapa de 16 bits da v2 (ROM 4 KB, RAM 8 KB, VRAM, E/S em `0xF000`) está em [`isa-v2.md`](isa-v2.md).
 
 Este mapa é uma proposta de trabalho, não uma decisão fechada. ROM e RAM devem ser selecionadas pelo decodificador; não podem dirigir simultaneamente o barramento. O mapa final depende do tamanho do firmware, da ISA e dos periféricos.
 

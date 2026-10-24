@@ -2,6 +2,51 @@
 
 Este documento descreve os blocos necessários para o protótipo mínimo: uma CPU própria inspirada no SAP-1, boot a partir de ROM, execução de um programa na RAM e interação por terminal serial. A descrição é independente do fabricante do kit. Pinos, tensões, frequência de clock, periféricos já disponíveis e ferramenta HDL devem ser preenchidos após escolher a placa.
 
+## Estado da implementação
+
+Todos os blocos abaixo já existem em VHDL, com testbench. A v1 (8 bits) é o plano B; a v2 (16 bits) é a
+arquitetura adotada (ver [`isa-v2.md`](isa-v2.md)). Rodar tudo: `hw/run_tests.sh`.
+
+| Bloco (seção) | v1 (`hw/cpu`, `hw/memory`, `hw/io`) | v2 (`hw/v2`) | Situação |
+|---|---|---|---|
+| 1. CPU top-level | `cpu_system.vhd` | `cpu_system_v2.vhd` | pronto |
+| MAR | `memory_address_register.vhd` | `cpu/memory_address_register16.vhd` | pronto |
+| 2. PC | `program_counter.vhd` | `cpu/program_counter16.vhd` | pronto |
+| 3. IR | `instruction_register.vhd` | `cpu/instruction_register3.vhd` | pronto |
+| 4. Registradores A e B | `register_a.vhd`, `register_b.vhd` | os mesmos | pronto |
+| 5. ULA e flags | `alu.vhd` | `cpu/alu_v2.vhd` (+ SHL, SHR) | pronto |
+| 6. SP | — | `cpu/stack_pointer.vhd` | pronto (v2) |
+| (novo) HL, mux de endereço | — | `cpu/register_hl.vhd`, `cpu/addr_mux.vhd` | pronto (v2) |
+| 7. Unidade de controle | `control_unit.vhd` (+ `isa_pkg.vhd`) | `cpu/control_unit_v2.vhd` (+ `isa_v2_pkg.vhd`) | pronto |
+| BUS_MUX | `bus_mux.vhd` (+ `bus_sel_pkg.vhd`) | `cpu/bus_mux_v2.vhd` (+ `bus_sel_v2_pkg.vhd`) | pronto |
+| 8. ROM de boot | `rom_128x8.vhd` | `memory/rom_4kx8.vhd` (imagem em `rom_image_pkg.vhd`, gerada pelo montador) | pronto; conteúdo = autoteste |
+| 9. RAM | `ram_256x8.vhd` | `memory/ram_8kx8.vhd` | pronto |
+| (novo) RAM de vídeo | — | `memory/vram_2kx8.vhd` (dupla porta) | pronto (v2) |
+| 10. Decodificador | `address_decoder.vhd` | `memory/address_decoder_v2.vhd` | pronto |
+| 11. UART | `uart_tx.vhd`, `uart_rx.vhd` | os mesmos | pronto |
+| 12–13. Registradores de E/S e GPIO | `io_peripherals.vhd` | `io/io_peripherals_v2.vhd` (+ PS/2, áudio, vídeo) | pronto |
+| (novo) Teclado PS/2 | — | `io/ps2_rx.vhd` | pronto (v2) |
+| (novo) Vídeo VGA de texto | — | `video/video_text.vhd`, `video/font_rom_8x8.vhd` | pronto (v2) |
+| 14. Clock e habilitação | — | `cpu/step_control.vhd` (passo a passo por *clock-enable*) | pronto (v2) |
+| 15. Reset e sincronização | — | `after_clock_hw_top.vhd` (reset de energização + sincronizador) | pronto |
+| 16. Top-level FPGA | — | `after_clock_hw_top.vhd`, `.qsf`, `.sdc` | pronto, **faltam os pinos** |
+| 17. Placa de expansão | — | — | **a fazer** (painel frontal e áudio) |
+
+Bootloader, monitor e programa-vitrine são **software** e ainda não foram escritos; hoje a ROM guarda um autoteste
+(`sw/selftest/selftest_v2.asm`). O montador está em `sw/tools/asm.py`.
+
+### Componentes acrescentados na v2
+
+- **Gerador de vídeo de texto** (`video_text`): 640×480 a 60 Hz, 40×30 caracteres de 16×16 pixels (fonte 8×8
+  ampliada), clock de pixel de 25 MHz gerado por *clock-enable* (um único domínio de clock). Lê a porta B da VRAM
+  e a fonte `font_rom_8x8`. Saídas: `hsync`, `vsync`, `rgb[2:0]` e `vblank`.
+- **Receptor PS/2** (`ps2_rx`): sincroniza e filtra o clock do teclado, amostra na borda de descida, confere start,
+  paridade ímpar e stop, e descarta quadros parciais por *timeout*. Entrega o scancode bruto.
+- **Painel frontal** (`step_control`): chave RUN, modo por ciclo ou por instrução, botão com debounce. Congela a CPU
+  pela entrada `ce` da unidade de controle, sem gatear o clock. Os LEDs mostram MAR (16 bits), DBUS (8 bits), estado da
+  FSM e HALT.
+- **Áudio**: registrador `AUDIO` de 8 bits ligado aos pinos `audio[7:0]`, para um DAC R-2R na placa de expansão.
+
 ## Visão geral
 
 O hardware será descrito em HDL (Verilog ou VHDL) e sintetizado para a FPGA. A CPU e seus periféricos internos usam lógica síncrona: registradores mudam de estado em uma borda do clock, enquanto a lógica combinacional calcula valores entre bordas.
@@ -32,7 +77,7 @@ flowchart LR
 - `clk`: clock de referência fornecido pelo kit FPGA.
 - `reset`: reset lógico sincronizado para a CPU; a entrada física pode ser ativa em nível alto ou baixo, conforme a placa.
 - Barramento de dados: 8 bits (`data[7:0]`).
-- Endereço: 8 bits (`addr[7:0]`), permitindo 256 endereços na arquitetura lógica.
+- Endereço: 8 bits na v1 (`addr[7:0]`, 256 endereços) e **16 bits na v2** (`addr[15:0]`, 64 KB).
 - Controle de memória: `valid`, `write_enable`, `ready` e/ou sinais equivalentes, conforme o protocolo escolhido.
 - Em HDL sintetizável, usar multiplexadores e sinais de habilitação para compartilhar barramentos internos; não depender de saídas tri-state internas da FPGA.
 - Para entradas assíncronas externas, sincronizar com `clk`. Botões também precisam de debounce.

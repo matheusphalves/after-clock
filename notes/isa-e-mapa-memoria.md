@@ -1,5 +1,9 @@
 # ISA e mapa de memória — proposta mínima
 
+> **Este documento descreve a ISA v1** (instruções fixas de 2 bytes, endereços de 8 bits), implementada em `hw/cpu`,
+> `hw/memory` e `hw/io` e mantida como plano B. A **ISA v2** (instruções de 1 a 3 bytes, endereços de 16 bits,
+> pilha, ponteiro HL, deslocamentos) está em [`isa-v2.md`](isa-v2.md).
+
 Este documento fixa uma primeira especificação para integrar os módulos HDL existentes e construir o protótipo FPGA. A CPU mantém dados e endereços de 8 bits. O mapa abaixo é unificado: cada endereço seleciona ROM, RAM ou E/S. A proposta é pequena de propósito; carga de programas pela serial, pilha e sub-rotinas ficam para uma revisão posterior.
 
 ## Objetivo do conjunto mínimo
