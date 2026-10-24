@@ -1,0 +1,129 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "pc_value[0]",
+					"strict" : false
+				},
+				{
+					"name" : "pc_value[1]",
+					"strict" : false
+				},
+				{
+					"name" : "pc_value[2]",
+					"strict" : false
+				},
+				{
+					"name" : "pc_value[3]",
+					"strict" : false
+				},
+				{
+					"name" : "pc_value[4]",
+					"strict" : false
+				},
+				{
+					"name" : "pc_value[5]",
+					"strict" : false
+				},
+				{
+					"name" : "pc_value[6]",
+					"strict" : false
+				},
+				{
+					"name" : "pc_value[7]",
+					"strict" : false
+				},
+				{
+					"name" : "bus_out[0]",
+					"strict" : false
+				},
+				{
+					"name" : "bus_out[1]",
+					"strict" : false
+				},
+				{
+					"name" : "bus_out[2]",
+					"strict" : false
+				},
+				{
+					"name" : "bus_out[3]",
+					"strict" : false
+				},
+				{
+					"name" : "bus_out[4]",
+					"strict" : false
+				},
+				{
+					"name" : "bus_out[5]",
+					"strict" : false
+				},
+				{
+					"name" : "bus_out[6]",
+					"strict" : false
+				},
+				{
+					"name" : "bus_out[7]",
+					"strict" : false
+				},
+				{
+					"name" : "pc_out_enable",
+					"strict" : false
+				},
+				{
+					"name" : "clk",
+					"strict" : false
+				},
+				{
+					"name" : "load_value[0]",
+					"strict" : false
+				},
+				{
+					"name" : "reset",
+					"strict" : false
+				},
+				{
+					"name" : "pc_load",
+					"strict" : false
+				},
+				{
+					"name" : "increment",
+					"strict" : false
+				},
+				{
+					"name" : "enable",
+					"strict" : false
+				},
+				{
+					"name" : "load_value[1]",
+					"strict" : false
+				},
+				{
+					"name" : "load_value[2]",
+					"strict" : false
+				},
+				{
+					"name" : "load_value[3]",
+					"strict" : false
+				},
+				{
+					"name" : "load_value[4]",
+					"strict" : false
+				},
+				{
+					"name" : "load_value[5]",
+					"strict" : false
+				},
+				{
+					"name" : "load_value[6]",
+					"strict" : false
+				},
+				{
+					"name" : "load_value[7]",
+					"strict" : false
+				}
+			]
+		}
+	]
+}
