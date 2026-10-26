@@ -1,0 +1,110 @@
+% Proposta — Projeto Garagem: do bit ao jogo
+% Compilação no Overleaf: pdfLaTeX, com a classe abntex2.
+% Conteúdo organizado exclusivamente pelos campos da proposta do professor.
+\documentclass[10pt,article,oneside,a4paper,brazil]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[brazil]{babel}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% Margens ABNT NBR 14724: 3 cm superior/esquerda e 2 cm inferior/direita.
+\geometry{a4paper,left=3cm,right=2cm,top=3cm,bottom=2cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=*}
+\hypersetup{hidelinks}
+
+% Títulos compactos dos campos, para manter o PDF em no máximo duas páginas.
+\newcommand{\campo}[1]{\par\vspace{3pt}\noindent\textbf{#1}\par\vspace{1pt}}
+\newcommand{\codigo}[1]{\texttt{#1}}
+
+% Página numerada no rodapé.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}}
+
+\begin{document}
+
+\begin{center}
+  {\large\bfseries PROPOSTA --- PROJETO GARAGEM: DO BIT AO JOGO}\par
+  \vspace{2pt}
+  {\normalsize \textbf{After Clock} --- Matheus Phelipe Alves Pinto (individual)}
+\end{center}
+\vspace{-2pt}
+
+\campo{1. Nome da máquina e do aluno}
+\textbf{After Clock} — microcomputador de garagem de 8 bits. Autor: \textbf{Matheus Phelipe Alves Pinto}, individual.
+
+\campo{2. Ideia em uma frase}
+Um micro dos anos 1980 projetado do zero em FPGA, com CPU própria em VHDL, painel frontal estilo Altair que mostra o ciclo de máquina ao vivo e monitor no terminal serial do notebook; ele recebe programas pela serial e executa um \textit{Snake} escrito e alterado pelo próprio aluno.
+
+\campo{3. Plataforma e justificativa}
+Será usado o kit didático com FPGA Cyclone IV E EP4CE6E22C8N, clock de 50 MHz, RS232, LEDs, teclas e flash de configuração. A CPU de 8 bits, descrita em VHDL, evolui do SAP-1 de Malvino e Brown. A escolha dá continuidade ao conteúdo estudado, permite uma arquitetura própria orientada ao sistema operacional e ao jogo, aproveita a serial do kit e possibilita simulação completa antes do hardware. Solicita-se aprovação escrita para CPU própria em HDL no kit FPGA.
+
+\campo{4. Como será implementada}
+A fase 1 usará a RS232: o notebook fará o papel de teclado e tela. A fase 2, com VGA de texto e teclado PS/2, será apenas uma tentativa após o checkpoint, sem garantia de entrega; o objetivo principal não depende dela. O computador terá PC, MAR, IR, A, B, HL, SP, ULA e unidade de controle FSM, com dados de 8 bits, endereços de 16 bits, clock único de 50 MHz e sem barramento interno \textit{three-state}.
+
+\begin{center}\footnotesize
+\fbox{\parbox{0.91\linewidth}{\centering
+\textbf{FPGA:} CPU 8 bits $\rightarrow$ ROM 4 KiB $\rightarrow$ RAM 8 KiB $\rightarrow$ E/S (UART, GPIO, áudio)\\
+RS232 $\leftrightarrow$ terminal do notebook; cabeçalhos $\leftrightarrow$ painel frontal e áudio}}
+\end{center}
+\vspace{-3pt}
+
+A memória será ROM em \codigo{0x0000--0x0FFF}, RAM em \codigo{0x4000--0x5FFF} e E/S em \codigo{0xF000--0xF007}. A decodificação compara os bits altos do endereço e habilita somente um alvo por vez. A CPU v2 já está implementada: 16 testbenches passam no Questa, há autoteste da ROM do reset ao \codigo{HLT}, e a síntese usa 14\% dos elementos lógicos e 53\% da memória do EP4CE6. A CPU v1, com endereços de 8 bits, é o plano B. Faltam bootloader, monitor, jogo, pinagem e PCB.
+
+\campo{5. Bootloader}
+Ficará na ROM interna da FPGA, gravada na flash do kit em modo AS, para a máquina iniciar sozinha. Ao sair do reset, com PC em \codigo{0x0000}, inicializará a pilha, a UART e o GPIO, escreverá um banner e chamará o monitor. Um protocolo com endereço, tamanho, dados e checksum carregará a imagem na RAM. Como fallback, uma imagem fixa da ROM será copiada para a RAM e executada.
+
+\campo{6. Sistema operacional}
+Será um monitor monotarefa escrito em Assembly da CPU, usando montador próprio em Python. Seus comandos serão \codigo{L} (carregar), \codigo{G} (executar), \codigo{D} (despejar memória), \codigo{M} (alterar memória) e \codigo{?} (ajuda). Uma tabela fixa na ROM oferecerá as chamadas \codigo{putc}, \codigo{getc}, \codigo{puts}, \codigo{gotoxy} (sequências ANSI), \codigo{tone} e \codigo{delay}.
+
+\campo{7. O que vai rodar}
+O programa-vitrine será um \textit{Snake} em modo texto no terminal do notebook, controlado por setas ou WASD e com efeitos sonoros. O diferencial é executar em uma CPU criada pelo aluno: durante a demonstração, uma linha do jogo, como a velocidade ou o caractere da cobra, será alterada, remontada e reenviada pela serial em segundos, enquanto o painel mostra o ciclo de busca e execução.
+
+\campo{8. Entrada e saída}
+Na fase 1, teclado e tela serão o terminal do notebook pela RS232. A fase 2, com PS/2 e VGA do kit, é somente uma tentativa, sem garantia de entrega, e não compromete o objetivo principal. O som será produzido por DAC R-2R na PCB de expansão, pois o kit só possui buzzer de 1 bit. O painel frontal terá LEDs de endereço, dados e estado, além de chaves RUN/STEP/RESET.
+
+\campo{9. Placa de circuito impresso}
+A placa de expansão, ligada aos cabeçalhos do kit, conterá painel com 29 LEDs (16 de endereço, 8 de dados, 4 de estado e HALT), resistores, chaves, reset, DAC R-2R, amplificador pequeno e alto-falante. Terá lógica de 3,3 V, alimentação de 5 V, sem rede elétrica; será projetada no KiCad, em duas camadas, com componentes \textit{through-hole}. O protótipo em protoboard virá antes da fabricação por empresa ainda a definir.
+
+\campo{10. Lista de componentes e custo}
+Estimativas a validar: kit FPGA EP4CE6 com USB Blaster (já comprado; [loja/valor pago]); adaptador USB--RS232 e eventual null-modem (R\$ 30--60); PCB, fabricação e envio (R\$ 50--200); LEDs, resistores, chaves, DAC, amplificador, conectores e protoboards (R\$ 100--200).
+
+\campo{11. Cronograma}
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.22\linewidth}p{0.70\linewidth}@{}}
+\textbf{Data} & \textbf{Ação} \\
+\hline
+Até 29/10 & Enviar proposta, organizar o Git e solicitar aprovação da CPU. \\
+30/10--08/11 & Desenvolver montador, bootloader, monitor e carregador em simulação; concluir esquemático. \\
+09--19/11 & Receber kit, fechar pinagem, testar autoteste/LEDs/serial e encomendar a PCB, se possível até 16/11. \\
+20/11--09/12 & Integrar monitor na placa, Snake, painel em protoboard e som. \\
+10/12 & Checkpoint com protótipo funcionando. \\
+14/12 & Mostra Garagem. \\
+17/12, 18h & Entregar artigo e documentação. \\
+\end{tabular}
+\end{center}
+\vspace{-3pt}
+A fase 2 (VGA/PS/2) será apenas uma tentativa após o checkpoint, sem garantia de entrega, caso haja folga no cronograma.
+
+\campo{12. Riscos e plano B}
+Se o kit atrasar, apresentar defeito ou não tiver pinout, o software avançará em simulação, com esquemático solicitado ao vendedor, placa emprestada ou vídeo. Se a v2 falhar no hardware, será usada a v1, já testada, com terminal serial e jogo menor. Se a PCB atrasar, será apresentada a protoboard. Perdas na serial serão tratadas conferindo o RX, usando teclas simples ou acrescentando FIFO; falha de carga terá imagem fixa na ROM. Haverá segundo notebook e alternativa de regra \codigo{udev} ou outro computador para o USB Blaster.
+
+\campo{13. Como vou testar}
+Na simulação: 16 testbenches VHDL, testes de mutação (15 defeitos na unidade de controle, todos detectados), síntese no Quartus com Fmax aproximada de 65 MHz e testbench UART para monitor e carregador. No hardware: autoteste com marcadores nos LEDs, eco serial, análise temporal, inspeção de continuidade da PCB e, se disponível, Signal Tap. As instruções levam de 5 a 16 ciclos a 50 MHz; commits regulares e README permitirão reproduzir os resultados.
+
+\end{document}

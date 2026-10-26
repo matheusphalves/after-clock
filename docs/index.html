@@ -43,7 +43,10 @@
   <div class="callout"><b>Duas versões da CPU.</b> O projeto tem a <b>CPU v1</b> (8 bits de endereço, 19 instruções de 2 bytes; completa e testada, é o <em>plano B</em>)
     e a <b>CPU v2</b> (a adotada: endereços de 16 bits, pilha, ponteiro HL, ROM de 4&nbsp;KB, RAM de 8&nbsp;KB, vídeo VGA de texto, PS/2, áudio e painel frontal).
     As abas <b>Arquitetura</b>, <b>Componentes VHDL</b> e <b>Sistema Operacional</b> têm um botão para alternar entre as duas. O <b>Simulador</b> executa só a v1
-    (o simulador da v2 ainda não existe); a especificação completa da v2 está em <code>notes/isa-v2.md</code>.</div>
+    (o simulador da v2 ainda não existe); a especificação completa da v2 está em <code>notes/isa-v2.md</code>.
+    Para estudar a arquitetura com exercícios, veja <code>notes/guia-de-estudos.md</code>.</div>
+
+  <div class="callout"><b>Duas fases.</b> A <b>fase 1</b> (objetivo) usa o <b>terminal serial do notebook</b> como tela e teclado: monitor, carregador e o jogo Snake rodam por ali, com o painel frontal mostrando o ciclo de máquina. A <b>fase 2</b> (opcional, se sobrar tempo) liga o vídeo VGA de texto e o teclado PS/2, que já existem em VHDL e passam nos testes de simulação.</div>
 
   <h2>O projeto em números <span class="muted small" style="font-weight:400">(CPU v2)</span></h2>
   <div class="grid c4">

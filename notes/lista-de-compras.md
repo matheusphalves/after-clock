@@ -18,9 +18,7 @@
 
 | Item | Qtd | Observação |
 |---|---|---|
-| Teclado PS/2 de verdade | 1 | Teclado USB com adaptador passivo nem sempre funciona. Usado serve. |
-| Monitor com entrada VGA | 1 | Se só tiver HDMI, precisa de conversor VGA→HDMI **ativo** (cabo passivo não serve) e de um cabo VGA. |
-| Adaptador USB–RS232 (DB9) | 1 | Ver a seção 6. |
+| Adaptador USB–RS232 (DB9) | 1 | Ver a seção 6. É a “tela e teclado” da fase 1: o terminal do notebook. |
 | Adaptador DB9 null-modem | 1 | Plano B barato, caso TX/RX venham trocados (ver seção 6). |
 | Multímetro | 1 | Se ainda não tiver. |
 
@@ -43,7 +41,16 @@
 | Potenciômetro de 10 kΩ | 1 | volume |
 | Capacitores: 10 µF, 100 µF, 100 nF | alguns | desacoplamento e acoplamento do áudio |
 
-## 4. Opcional, mas muito útil
+## 4. Fase 2 (opcional): VGA e teclado próprios
+
+Decisão de 26/10: a fase 1 usa o terminal serial do notebook como tela e teclado. Só compre isto se sobrar tempo depois do checkpoint de 10/12.
+
+| Item | Qtd | Observação |
+|---|---|---|
+| Teclado PS/2 de verdade | 1 | Teclado USB com adaptador passivo nem sempre funciona. Usado serve. |
+| Monitor com entrada VGA | 1 | Se só tiver HDMI, precisa de conversor VGA→HDMI **ativo** (cabo passivo não serve) e de um cabo VGA. |
+
+## 4b. Opcional, mas muito útil
 
 - [ ] Analisador lógico USB de 8 canais (clone do Saleae), com PulseView/sigrok no Linux. Ajuda a depurar PS/2, UART e sincronismos do VGA em uma placa nova.
 
@@ -72,6 +79,6 @@
 
 ## 8. Perguntas abertas
 
-- [ ] O kit já foi comprado? Qual opção do anúncio?
+- [x] O kit já foi comprado (entrega prevista 09 a 19/11). [ ] Registrar loja, opção do anúncio e valor pago (campo 10 da proposta).
 - [ ] Já se tem monitor VGA, teclado PS/2, multímetro e protoboard?
 - [ ] Já se tem ferro de solda e solda? (necessário para a fase da PCB)

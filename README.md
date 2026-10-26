@@ -1,8 +1,9 @@
 # After Clock
 
 Um computador de **8 bits** construído do zero em **VHDL** para uma FPGA Cyclone IV (EP4CE6E22C8N, 50 MHz), com CPU
-própria inspirada no SAP-1, memórias, E/S serial, teclado PS/2, vídeo VGA de texto e um painel frontal para depurar
-o ciclo de máquina ao vivo. Projeto Garagem (IFSP): do bit ao jogo.
+própria inspirada no SAP-1, memórias, E/S serial e um painel frontal para depurar o ciclo de máquina ao vivo. A
+**fase 1** usa o terminal serial do notebook como tela e teclado; a **fase 2** (opcional) liga o vídeo VGA de texto e o
+teclado PS/2, já descritos em VHDL. Projeto Garagem (IFSP): do bit ao jogo.
 
 ## Estado
 
@@ -12,7 +13,8 @@ o ciclo de máquina ao vivo. Projeto Garagem (IFSP): do bit ao jogo.
 | **CPU v1** (8 bits, 256 endereços) | implementada e testada; **plano B** (`hw/cpu`, `hw/memory`, `hw/io`) |
 | Síntese (EP4CE6) | 868 elementos lógicos (14%), 147 Kbit de memória (53%), Fmax ≈ 65 MHz |
 | Montador (`sw/tools/asm.py`) | pronto; 8 testes |
-| Bootloader, monitor e programa-vitrine | **a fazer** (hoje a ROM guarda um autoteste) |
+| Bootloader, monitor e programa-vitrine (Snake no terminal serial) | **a fazer** (hoje a ROM guarda um autoteste) |
+| VGA de texto e teclado PS/2 | implementados e simulados; **fase 2**, fora do caminho crítico |
 | Pinos da placa e PCB de expansão | **a fazer** (dependem do pinout da placa) |
 
 ## Estrutura
@@ -56,6 +58,8 @@ máquina executa ao ligar.
 - [`notes/isa-v2.md`](notes/isa-v2.md): ISA, mapa de memória e registradores de E/S da CPU v2.
 - [`notes/componentes-hardware-fpga.md`](notes/componentes-hardware-fpga.md): cada bloco e seu estado de implementação.
 - [`notes/proposta-garagem.md`](notes/proposta-garagem.md): proposta do projeto (13 campos).
+- [`notes/guia-de-estudos.md`](notes/guia-de-estudos.md): roteiro para dominar a arquitetura, com exercícios resolvidos.
+- [`notes/lista-de-compras.md`](notes/lista-de-compras.md): o que comprar e quando.
 - `notes/C1AOP - Desenho arquitetural - revisado.drawio`: diagramas (a primeira página é a v2).
 
 ## Créditos
