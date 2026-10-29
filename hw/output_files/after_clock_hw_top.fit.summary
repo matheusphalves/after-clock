@@ -1,16 +1,16 @@
-Fitter Status : Successful - Mon Oct 19 19:28:18 2026
+Fitter Status : Successful - Thu Oct 29 17:56:52 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : after_clock_hw_top
-Top-level Entity Name : program_counter
+Top-level Entity Name : after_clock_hw_top
 Family : Cyclone IV E
 Device : EP4CE6E22C8
 Timing Models : Final
-Total logic elements : 17 / 6,272 ( < 1 % )
-    Total combinational functions : 17 / 6,272 ( < 1 % )
-    Dedicated logic registers : 8 / 6,272 ( < 1 % )
-Total registers : 8
-Total pins : 30 / 92 ( 33 % )
+Total logic elements : 868 / 6,272 ( 14 % )
+    Total combinational functions : 824 / 6,272 ( 13 % )
+    Dedicated logic registers : 394 / 6,272 ( 6 % )
+Total registers : 394
+Total pins : 67 / 92 ( 73 % )
 Total virtual pins : 0
-Total memory bits : 0 / 276,480 ( 0 % )
+Total memory bits : 147,456 / 276,480 ( 53 % )
 Embedded Multiplier 9-bit elements : 0 / 30 ( 0 % )
 Total PLLs : 0 / 2 ( 0 % )

@@ -1,0 +1,43 @@
+# ---- Quartus (gerados a cada compilação; o projeto é .qpf/.qsf/.sdc + os .vhd)
+db/
+incremental_db/
+output_files/*
+# resumos de síntese e de tempo: evidência para o artigo
+!output_files/*.summary
+simulation/
+*.qws
+*.bak
+*.rpt
+*.smsg
+*.jdi
+*.sld
+*.pin
+*.done
+
+# ---- Gravação na placa (regenerável a partir do VHDL)
+*.sof
+*.pof
+*.jic
+*.rbf
+
+# ---- Questa / ModelSim
+work/
+transcript
+vsim.wlf
+*.wlf
+modelsim.ini
+
+# ---- Python
+__pycache__/
+*.pyc
+
+# ---- Saídas temporárias do montador e das lições
+*.lst
+*.hex
+
+# ---- Editor e sistema
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
