@@ -60,6 +60,8 @@ máquina executa ao ligar.
 - [`notes/proposta-garagem.md`](notes/proposta-garagem.md): proposta do projeto (13 campos).
 - [`notes/guia-de-estudos.md`](notes/guia-de-estudos.md): roteiro para dominar a arquitetura, com exercícios resolvidos.
 - [`notes/lista-de-compras.md`](notes/lista-de-compras.md): o que comprar e quando.
+- [`notes/licoes-arquitetura-v2.md`](notes/licoes-arquitetura-v2.md): 8 lições para entender a CPU v2 vendo cada ciclo (`sw/licoes/`, rastreio com `run_asm.sh -t`).
+- [`notes/bootloader-licoes.md`](notes/bootloader-licoes.md): lições para escrever o bootloader e o monitor, com a bancada `sw/tools/run_asm.sh`.
 - `notes/C1AOP - Desenho arquitetural - revisado.drawio`: diagramas (a primeira página é a v2).
 
 ## Créditos
