@@ -54,13 +54,14 @@ Monitor monotarefa, **escrito em assembly da minha CPU**, com montador próprio 
 ## 9. Placa de circuito impresso
 **Placa de expansão** ligada aos cabeçalhos do kit, com: painel frontal (29 LEDs com resistores: 16 de endereço, 8 de dados, 4 de estado e 1 de HALT; chave RUN/STEP; reset) e estágio de áudio (DAC R-2R e amplificador pequeno com alto-falante). Lógica de 3,3 V, alimentação de 5 V apenas; sem rede elétrica. Ferramenta: **KiCad** (esquemático e layout, 2 camadas, componentes *through-hole*). Produção: encomendada a um fabricante [a definir]. O protótipo em protoboard vem antes, para o checkpoint.
 
-## 10. Lista de componentes e custo (estimativas a validar)
+## 10. Lista de componentes e custo (estimativas a validar; preços de lojas nacionais pesquisados em 26/10/2026, sem frete)
 | Item | Onde | Custo estimado |
 |---|---|---|
-| Kit FPGA EP4CE6 com USB Blaster (já comprado; entrega prevista 09 a 19/11) | [loja] | [valor pago] |
-| Adaptador USB–RS232 (e adaptador null-modem, se necessário) | nacional | [R$ 30 a 60] |
+| Kit FPGA EP4CE6 com USB Blaster (já comprado; entrega prevista 09 a 19/11) | AliExpress | R$ 300 |
+| Adaptador USB–RS232 com DB9 (null-modem só se necessário) | nacional | cerca de R$ 55 |
 | PCB de expansão (fabricação e envio) | [fabricante] | [R$ 50 a 200] |
-| LEDs, resistores, chaves, DAC R-2R, amplificador, conectores, protoboards | nacional | [R$ 100 a 200] |
+| 2 protoboards, jumpers, 29 LEDs e resistores, chaves, botões, DAC R-2R, módulo PAM8403, alto-falante | nacional | R$ 120 a 200 |
+| **Total estimado** | | **R$ 525 a 755** |
 
 ## 11. Cronograma
 | Data | Marco |

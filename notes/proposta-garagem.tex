@@ -46,10 +46,10 @@
 \vspace{-2pt}
 
 \campo{1. Nome da máquina e do aluno}
-\textbf{After Clock} — microcomputador de garagem de 8 bits. Autor: \textbf{Matheus Phelipe Alves Pinto}, individual.
+\textbf{After Clock} — microcomputador de garagem de 8 bits.
 
 \campo{2. Ideia em uma frase}
-Um micro dos anos 1980 projetado do zero em FPGA, com CPU própria em VHDL, painel frontal estilo Altair que mostra o ciclo de máquina ao vivo e monitor no terminal serial do notebook; ele recebe programas pela serial e executa um \textit{Snake} escrito e alterado pelo próprio aluno.
+Um micro dos anos 1980 projetado do zero em FPGA, com CPU própria em VHDL, painel frontal estilo Altair que mostra o ciclo de máquina ao vivo e monitor no terminal serial do notebook; ele recebe programas pela serial e executa um \textit{Snake/Breakout} escrito e alterado pelo próprio aluno.
 
 \campo{3. Plataforma e justificativa}
 Será usado o kit didático com FPGA Cyclone IV E EP4CE6E22C8N, clock de 50 MHz, RS232, LEDs, teclas e flash de configuração. A CPU de 8 bits, descrita em VHDL, evolui do SAP-1 de Malvino e Brown. A escolha dá continuidade ao conteúdo estudado, permite uma arquitetura própria orientada ao sistema operacional e ao jogo, aproveita a serial do kit e possibilita simulação completa antes do hardware. Solicita-se aprovação escrita para CPU própria em HDL no kit FPGA.
@@ -73,7 +73,7 @@ Ficará na ROM interna da FPGA, gravada na flash do kit em modo AS, para a máqu
 Será um monitor monotarefa escrito em Assembly da CPU, usando montador próprio em Python. Seus comandos serão \codigo{L} (carregar), \codigo{G} (executar), \codigo{D} (despejar memória), \codigo{M} (alterar memória) e \codigo{?} (ajuda). Uma tabela fixa na ROM oferecerá as chamadas \codigo{putc}, \codigo{getc}, \codigo{puts}, \codigo{gotoxy} (sequências ANSI), \codigo{tone} e \codigo{delay}.
 
 \campo{7. O que vai rodar}
-O programa-vitrine será um \textit{Snake} em modo texto no terminal do notebook, controlado por setas ou WASD e com efeitos sonoros. O diferencial é executar em uma CPU criada pelo aluno: durante a demonstração, uma linha do jogo, como a velocidade ou o caractere da cobra, será alterada, remontada e reenviada pela serial em segundos, enquanto o painel mostra o ciclo de busca e execução.
+O programa-vitrine será um \textit{Snake/Breakout} em modo texto no terminal do notebook, controlado por setas ou WASD e com efeitos sonoros. O diferencial é executar em uma CPU criada pelo aluno: durante a demonstração, uma linha do jogo, como a velocidade ou o caractere da cobra, será alterada, remontada e reenviada pela serial em segundos, enquanto o painel mostra o ciclo de busca e execução.
 
 \campo{8. Entrada e saída}
 Na fase 1, teclado e tela serão o terminal do notebook pela RS232. A fase 2, com PS/2 e VGA do kit, é somente uma tentativa, sem garantia de entrega, e não compromete o objetivo principal. O som será produzido por DAC R-2R na PCB de expansão, pois o kit só possui buzzer de 1 bit. O painel frontal terá LEDs de endereço, dados e estado, além de chaves RUN/STEP/RESET.
@@ -82,7 +82,20 @@ Na fase 1, teclado e tela serão o terminal do notebook pela RS232. A fase 2, co
 A placa de expansão, ligada aos cabeçalhos do kit, conterá painel com 29 LEDs (16 de endereço, 8 de dados, 4 de estado e HALT), resistores, chaves, reset, DAC R-2R, amplificador pequeno e alto-falante. Terá lógica de 3,3 V, alimentação de 5 V, sem rede elétrica; será projetada no KiCad, em duas camadas, com componentes \textit{through-hole}. O protótipo em protoboard virá antes da fabricação por empresa ainda a definir.
 
 \campo{10. Lista de componentes e custo}
-Estimativas a validar: kit FPGA EP4CE6 com USB Blaster (já comprado; [loja/valor pago]); adaptador USB--RS232 e eventual null-modem (R\$ 30--60); PCB, fabricação e envio (R\$ 50--200); LEDs, resistores, chaves, DAC, amplificador, conectores e protoboards (R\$ 100--200).
+Estimativas a validar, com preços de lojas nacionais pesquisados em 26/10/2026, sem frete.
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.52\linewidth}p{0.17\linewidth}p{0.23\linewidth}@{}}
+\textbf{Item} & \textbf{Onde} & \textbf{Custo estimado} \\
+\hline
+Kit FPGA EP4CE6 com USB Blaster (já comprado) & AliExpress & R\$ 300 \\
+Adaptador USB--RS232 com DB9 (null-modem só se necessário) & Nacional & cerca de R\$ 55 \\
+PCB de expansão: fabricação e envio & A definir & R\$ 50--200 (a orçar) \\
+Painel e áudio: 2 protoboards, jumpers, 29 LEDs e resistores, chaves, botões, DAC R-2R, módulo PAM8403 e alto-falante & Nacional & R\$ 120--200 \\
+\hline
+\textbf{Total estimado} & & \textbf{R\$ 525--755} \\
+\end{tabular}
+\end{center}
+\vspace{-3pt}
 
 \campo{11. Cronograma}
 \begin{center}\footnotesize
@@ -92,7 +105,7 @@ Estimativas a validar: kit FPGA EP4CE6 com USB Blaster (já comprado; [loja/valo
 Até 29/10 & Enviar proposta, organizar o Git e solicitar aprovação da CPU. \\
 30/10--08/11 & Desenvolver montador, bootloader, monitor e carregador em simulação; concluir esquemático. \\
 09--19/11 & Receber kit, fechar pinagem, testar autoteste/LEDs/serial e encomendar a PCB, se possível até 16/11. \\
-20/11--09/12 & Integrar monitor na placa, Snake, painel em protoboard e som. \\
+20/11--09/12 & Integrar monitor na placa, Snake/Breakout, painel em protoboard e som. \\
 10/12 & Checkpoint com protótipo funcionando. \\
 14/12 & Mostra Garagem. \\
 17/12, 18h & Entregar artigo e documentação. \\
