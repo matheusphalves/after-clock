@@ -68,14 +68,12 @@
 Um micro dos anos 1980 projetado do zero em FPGA, com CPU própria em VHDL, painel frontal estilo Altair que mostra o ciclo de máquina ao vivo e monitor no terminal serial do notebook; ele recebe programas pela serial e executa um \textit{Snake/Breakout} escrito e alterado pelo próprio aluno.
 
 \campo{3. Plataforma e justificativa}
-Será usado o kit didático com FPGA Cyclone IV E EP4CE6E22C8N, clock de 50 MHz, RS232, LEDs, teclas e flash de configuração. A CPU de 8 bits, descrita em VHDL, evolui do SAP-1 de Malvino e Brown. A escolha dá continuidade ao conteúdo estudado, permite uma arquitetura própria orientada ao sistema operacional e ao jogo, aproveita a serial do kit e possibilita simulação completa antes do hardware. Solicita-se aprovação escrita para CPU própria em HDL no kit FPGA.
+Será usado o kit didático com FPGA Cyclone IV E EP4CE6E22C8N, clock de 50 MHz, RS232, LEDs, teclas e flash de configuração. A CPU de 8 bits, descrita em VHDL, evolui do SAP-1 de Malvino e Brown. A escolha dá continuidade ao conteúdo estudado, permite uma arquitetura própria orientada ao sistema operacional e ao jogo, aproveita a serial do kit e possibilita simulação completa antes do hardware.
 
 \campo{4. Como será implementada}
 A fase 1 usará a RS232: o notebook fará o papel de teclado e tela. A fase 2, com VGA de texto e teclado PS/2, será apenas uma tentativa após o checkpoint, sem garantia de entrega; o objetivo principal não depende dela. O computador terá PC, MAR, IR, A, B, HL, SP, ULA e unidade de controle FSM, com dados de 8 bits, endereços de 16 bits, clock único de 50 MHz e sem barramento interno \textit{three-state}.
 
-A memória será ROM em \codigo{0x0000--0x0FFF}, RAM em \codigo{0x4000--0x5FFF} e E/S em \codigo{0xF000--0xF007}. A decodificação compara os bits altos do endereço e habilita somente um alvo por vez. A CPU v2 já está implementada: 16 testbenches passam no Questa, há autoteste da ROM do reset ao \codigo{HLT}, e a síntese usa 14\% dos elementos lógicos e 53\% da memória do EP4CE6. A CPU v1, com endereços de 8 bits, é o plano B. Faltam bootloader, monitor, jogo, pinagem e PCB.
-
-O código-fonte, os testes e a evolução do projeto estão disponíveis no repositório: \url{https://github.com/matheusphalves/after-clock}.
+A memória será ROM em \codigo{0x0000--0x0FFF}, RAM em \codigo{0x4000--0x5FFF} e E/S em \codigo{0xF000--0xF007}. A decodificação compara os bits altos do endereço e habilita somente um alvo por vez. A CPU v2 já está implementada: 16 testbenches passam no Questa, há autoteste da ROM do reset ao \codigo{HLT}, e a síntese usa 14\% dos elementos lógicos e 53\% da memória do EP4CE6. A CPU v1, com endereços de 8 bits, é o plano B. Faltam bootloader, monitor, jogo, pinagem e PCB. Os artefatos criados estão disponíveis no repositório: \url{https://github.com/matheusphalves/after-clock}.
 
 \campo{5. Bootloader}
 Ficará na ROM interna da FPGA, gravada na flash do kit em modo AS, para a máquina iniciar sozinha. Ao sair do reset, com PC em \codigo{0x0000}, inicializará a pilha, a UART e o GPIO, escreverá um banner e chamará o monitor. Um protocolo com endereço, tamanho, dados e checksum carregará a imagem na RAM. Como fallback, uma imagem fixa da ROM será copiada para a RAM e executada.
@@ -117,8 +115,8 @@ Estimativas a validar, com preços de lojas nacionais pesquisados em 26/10/2026,
     \begin{tabular}{@{}p{0.22\linewidth}p{0.70\linewidth}@{}}
         \textbf{Data} & \textbf{Ação} \\
         \hline
-        Até 29/10 & Enviar proposta, organizar o Git e solicitar aprovação da CPU. \\
-        30/10--08/11 & Desenvolver montador, bootloader, monitor e carregador em simulação; concluir esquemático. \\
+        Até 05/11 & Enviar proposta, organizar o Git e solicitar aprovação da CPU. \\
+        30/10--09/11 & Desenvolver montador, bootloader, monitor e carregador em simulação; concluir esquemático. \\
         09--19/11 & Receber kit, fechar pinagem, testar autoteste/LEDs/serial e encomendar a PCB, se possível até 16/11. \\
         20/11--09/12 & Integrar monitor na placa, Snake/Breakout, painel em protoboard e som. \\
         10/12 & Checkpoint com protótipo funcionando. \\
@@ -128,8 +126,6 @@ Estimativas a validar, com preços de lojas nacionais pesquisados em 26/10/2026,
 \end{center}
 
 \vspace{-3pt}
-
-A fase 2 (VGA/PS/2) será apenas uma tentativa após o checkpoint, sem garantia de entrega, caso haja folga no cronograma.
 
 \campo{12. Riscos e plano B}
 Se o kit atrasar, apresentar defeito ou não tiver pinout, o software avançará em simulação, com esquemático solicitado ao vendedor, placa emprestada ou vídeo. Se a v2 falhar no hardware, será usada a v1, já testada, com terminal serial e jogo menor. Se a PCB atrasar, será apresentada a protoboard. Perdas na serial serão tratadas conferindo o RX, usando teclas simples ou acrescentando FIFO; falha de carga terá imagem fixa na ROM. Haverá segundo notebook e alternativa de regra \codigo{udev} ou outro computador para o USB Blaster.
