@@ -1,0 +1,3766 @@
+(kicad_pcb
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(general
+		(thickness 1.6)
+		(legacy_teardrops no)
+	)
+	(paper "A4")
+	(layers
+		(0 "F.Cu" signal)
+		(2 "B.Cu" signal)
+		(5 "F.SilkS" user "f.Silkscreen")
+		(7 "B.SilkS" user "b.Silkscreen")
+		(25 "Edge.Cuts" user)
+		(27 "Margin" user)
+		(31 "F.CrtYd" user "F.Courtyard")
+		(29 "B.CrtYd" user "B.Courtyard")
+	)
+	(setup
+		(pad_to_mask_clearance 0)
+		(allow_soldermask_bridges_in_footprints no)
+		(tenting
+			(front yes)
+			(back yes)
+		)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(capping no)
+		(filling no)
+		(pcbplotparams
+			(layerselection 0x00000000_00000000_55555555_5755f5ff)
+			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
+			(disableapertmacros no)
+			(usegerberextensions no)
+			(usegerberattributes yes)
+			(usegerberadvancedattributes yes)
+			(creategerberjobfile yes)
+			(dashed_line_dash_ratio 12)
+			(dashed_line_gap_ratio 3)
+			(svgprecision 4)
+			(plotframeref no)
+			(mode 1)
+			(useauxorigin no)
+			(pdf_front_fp_property_popups yes)
+			(pdf_back_fp_property_popups yes)
+			(pdf_metadata yes)
+			(pdf_single_document no)
+			(dxfpolygonmode yes)
+			(dxfimperialunits yes)
+			(dxfusepcbnewfont yes)
+			(psnegative no)
+			(psa4output no)
+			(plot_black_and_white yes)
+			(sketchpadsonfab no)
+			(plotpadnumbers no)
+			(hidednponfab no)
+			(sketchdnponfab yes)
+			(crossoutdnponfab yes)
+			(subtractmaskfromsilk no)
+			(outputformat 1)
+			(mirror no)
+			(drillshape 1)
+			(scaleselection 1)
+			(outputdirectory "")
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "0316e272-a3fc-4960-bc16-722ec4040279")
+		(at 140 40)
+		(property "Reference" "D11"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "52c43cc1-5cfd-401b-9783-1528d79d1f5f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "306a5f88-cb13-4b12-847a-9ad64f7341ff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8a1553a-3d50-44f9-9ae6-21d68240ef5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79ef6f07-74fd-454e-94c3-a2c12d4cf422")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "9d7a511f-79f0-4561-adc7-7cde22676bb7")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "a7a17ff8-1987-4f17-88a7-08a63129cc3b")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "a3137dd3-d798-422d-a098-6696b4d689f4")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE1")
+			(uuid "7389f3ba-c328-42eb-b1c7-ea36cd08fd37")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "109ccd35-cf21-407a-a7ef-29c841b0a149")
+		(at 87.3 67)
+		(property "Reference" "R6"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "eface2f5-fa92-4c47-8ee6-0a1b2a8c68ad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0a4549d7-063d-41b6-a99b-1fdb4cf622f4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f7cf357c-4769-43ef-9881-c406e43423e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "faa036ba-c3dd-4346-8d5f-739344e25bcb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "6600b3fc-77ef-4f2c-98d7-55f20090db04")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D2")
+			(uuid "eb952372-e7eb-447c-9750-6f9acc25f965")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D2")
+			(uuid "cd53d30f-992b-4108-b3ae-3a82afd88a66")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "1664cbc7-86fe-495e-9b41-036a15f3d445")
+		(at 100 67)
+		(property "Reference" "D6"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "2c3ee351-8506-4061-9db5-5b3a73f4044a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ff22298-e52b-43b8-95ed-a9f14add513c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca20f5da-f4e5-44a0-8867-cffd1ed2dc8c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "25c5c64c-96ac-49ef-91f8-6bedce2569a4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "1a33dcde-1a0c-4498-9cf5-e44d56006c47")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "acc088d5-6aa3-43f2-b4cd-50b94b9027fa")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "dc28d613-31d9-43e2-ac82-2bb0e48cf259")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D2")
+			(uuid "cbfcb853-a2d8-4898-a617-3fb4b33e87bb")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "1dca172e-8a03-48d1-b5d5-bb8ab216d275")
+		(at 140 58)
+		(property "Reference" "D13"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "9eb9db61-7175-4b6e-a6c9-844f7c2e5d50")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "68478e20-e059-4e58-990f-cf175b39d3f3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c8eeb7a-815e-4485-92c5-05c814883364")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dfffced1-a41c-4f9f-b79e-f60ac73bbcae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "5c9c7f8c-3c2b-434c-bc11-ae7f05e6816b")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "44e39891-7bc5-4240-a3fa-fc8e38dd55e4")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "980de261-7977-4354-b25f-c0db954ddf03")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_HALT")
+			(uuid "40e076aa-8418-4505-bdac-ff88b7f38b38")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "1e9b6f4f-4f32-44cf-8317-c7c2c14b41ec")
+		(at 100 31)
+		(property "Reference" "D2"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "a1872555-d58f-4206-91c7-cb2ef9fd4290")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8da256f2-e9fe-4486-9683-86dca347a884")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c73d113-56ff-48f2-91ff-3bd2f3980d6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "224d06c0-ee38-4bf3-87f0-d031466e0e94")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "a71c66cf-4483-4549-9c6a-7a6a6c88dccc")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "8b234fe0-0da5-469c-98c1-63f3dc56cc80")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "37330166-7879-4afd-9dba-5b523adee938")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D6")
+			(uuid "05d37f02-10eb-40a9-84f3-edecf9e3227a")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "334a73eb-5d23-4f89-9cca-9d34617215a2")
+		(at 87.3 85)
+		(property "Reference" "R8"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "378a1c83-1793-4d8e-80c6-76d28e4b3817")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1b9ead56-eb61-4996-97b7-13a37a86b4b1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3dac4c47-e13d-4924-a1f5-757859518dd6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87a26e68-8dff-4795-a10b-9af5d2174490")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "03c7494c-4caa-47a4-841c-ac6b9b911f54")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D0")
+			(uuid "d2832dc0-c80f-41fe-b80a-7e73025803c9")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D0")
+			(uuid "8e794147-7d7c-4d04-ad09-ff7b835cfebf")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "4667593b-080e-4ada-8b7d-f0dee75e6cf9")
+		(at 140 31)
+		(property "Reference" "D10"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "48f68db1-a796-41c2-b1f7-8f479850df17")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "549a9bba-ea81-4776-aa56-522b893e07b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e0adead2-4c33-4f5a-a53d-0aaaed7c7839")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80ddffaa-bf9e-4810-ac1f-46880d5e698c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "d6f33f8a-45ac-43fd-befb-90da235a24e6")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "fedeb436-9dca-4643-952d-ffdb15a87b1b")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "8646497e-9d3b-4aca-9251-35f36ecb7100")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE2")
+			(uuid "bbb130a0-a65b-4f7e-b90b-feb64ec7fe9c")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "4be3413a-1ae3-4709-bfbb-86c7403f30f1")
+		(at 127.3 40)
+		(property "Reference" "R11"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "7812ea1c-94d7-43b7-899c-b7b8f5f65dc2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f9f8292-2b48-4400-8783-67538e2db774")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "643a64cc-f6e8-433f-8e61-321c7bcef124")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "98fce6ec-c10b-4523-9441-55af8d479634")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "10d079b5-37a9-409a-aa3d-0bb0d24c61de")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE1")
+			(uuid "b4650108-3c4e-4434-a291-42fa76cf7ac4")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE1")
+			(uuid "6f038fd9-42fa-4ae5-bac1-33639d7f179f")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "4ed694a3-5460-460f-9933-c98206032503")
+		(at 127.3 22)
+		(property "Reference" "R9"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "b3f58f7d-280d-4122-bbce-ae0fa9a0b119")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "730ee1d4-aba9-482f-9f99-24a8c53c912d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8042b8ea-c2d2-4382-a14e-b4a10cfe112d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "435b5264-8f32-4c51-b5f4-aa3fa9ba8bd6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "df032661-d9a4-4a97-8838-220d5a082361")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE3")
+			(uuid "8aa50f93-1254-408e-8c8a-205c35904593")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE3")
+			(uuid "b921b3ab-7789-4b1f-a71b-0ef1a4e4d2fb")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "52446e8a-6292-471d-8914-45109883e4ef")
+		(at 100 40)
+		(property "Reference" "D3"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "9b7212e8-87fc-4d34-9341-e4096fc26875")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff0fb959-2d8a-4f4a-8fd3-57126370d1e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae5fbdc7-8209-437d-aa59-c3f2e44a7550")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "abfdf05d-8194-41f3-a8d5-911e24e93fe6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "089f193d-b491-4bcc-8a58-08d5d46543e3")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "c358c972-235e-4e31-bf8d-941054b2ea54")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "9feaf1de-7442-4b46-9450-af8dcc8432c2")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D5")
+			(uuid "f52a6e36-6a0e-4a89-ac9e-d3be3fb9feca")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "55f600c0-21f3-4cfe-a0e5-da40609d6d5c")
+		(at 127.3 58)
+		(property "Reference" "R13"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "06fe45e0-4df5-4bae-85fa-cba08f3000d6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1b12a5f0-cedf-4c22-95cf-d44e78f94466")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ab10c63-61a0-4a08-8d0b-54893d2884a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "04868d9e-b090-4c99-b70f-b79538490f78")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "34567940-aaef-4cbc-99f7-11fd2c199fac")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_HALT")
+			(uuid "008cbd08-5f20-4680-9e6d-a0af1a76b6d4")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_HALT")
+			(uuid "1bf9f3d3-b7fe-453f-ab58-8d0e5cddaaa6")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "STEP"
+		(layer "F.Cu")
+		(uuid "5685a979-ec08-4451-8243-8f3fc36b8d57")
+		(at 125 82)
+		(property "Reference" "SW1"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "9ff02a0d-0de9-4d16-84cf-9cba589f9407")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "STEP"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "72b88728-0e6a-423e-9127-b167719bb3b2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e9bbfbfc-ac7e-41e0-a3cb-c576913a1288")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dec3c003-92b5-4a31-b3bb-93232e9f8767")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3 -3)
+			(end 3 3)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "29021581-2886-4fa0-b683-5c67b046c082")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STEP_N")
+			(uuid "0c296f6f-22dc-406f-aa4a-d02aed6c6b8c")
+		)
+		(pad "2" thru_hole circle
+			(at 2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "b6f15af4-9137-4c1f-8cbf-76ac91d3a075")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "607c1aa2-9bb5-4488-b55d-6061f89f28b5")
+		(at 87.3 49)
+		(property "Reference" "R4"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "6f77858e-3f9a-4419-9ab9-81866b3c4683")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7632c40-6c77-4d6b-ba99-bcc3d0a40ca7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ffca72eb-47f9-43a0-a529-b109b9c8240a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8eaff47a-7f85-4155-b000-f2bc5b64c760")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "29c6baf3-e449-43e6-a018-9b60fdbb5b12")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D4")
+			(uuid "063c29ec-5e18-4596-b5cf-04b1ea4a3ee1")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D4")
+			(uuid "80db87fd-4e87-448f-be70-9646d5899e45")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "68659c25-cef8-40b5-9af7-12755ea32c87")
+		(at 100 58)
+		(property "Reference" "D5"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "c3be6b81-135f-411d-b762-1aa9647a8c99")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3230e7fb-6675-4a37-a8db-af1ed4d3e8bf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c403b064-d679-4561-a33d-d6dc14cfbcb7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "10518221-d723-4d4a-9215-dae5708843f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "c1662018-e026-4e70-b704-05218f893618")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "8513fd1f-ee95-45c1-9327-6cff683c822d")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "4d1aed87-5a1e-47ad-9c0e-178decdc466f")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D3")
+			(uuid "48b56c2c-9595-4c2c-b19e-5f99ae865f58")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "6958c67e-1fac-49bd-9b9b-1a850eb1bc39")
+		(at 127.3 31)
+		(property "Reference" "R10"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "b2bdbe16-ed65-4c54-8b8c-dcf0858d4b7b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f4f3f6c-7916-42ba-b0fe-12c0aee075e8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d53f1155-31b8-4b1f-a236-90ddd5117489")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "efc09119-bd1d-4a70-8c8a-55a9cb098b3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "aadbaa1c-5c51-4208-b1ab-1e69e51f7a58")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE2")
+			(uuid "9fe82020-06be-43c4-850f-bfed5b890018")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE2")
+			(uuid "4905c37a-30d4-4943-878a-f2e60e491b84")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "6cace287-ee40-4377-8ec6-e0bc01ce18c2")
+		(at 87.3 40)
+		(property "Reference" "R3"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "94207988-9a37-4f28-a6c3-dcb00229e0d5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b5212a6-d771-465b-a52a-d5c367fc3d9e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1871b15-ed52-44b5-993e-72dc8458978f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f011713e-caae-413f-a17a-fac9d78042f3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "6b4ae170-429a-4ea6-8167-2c175e439ad0")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D5")
+			(uuid "9b1f0dad-744f-41a9-ade6-3a9f8961a353")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D5")
+			(uuid "76dcdf0e-f2eb-40e3-abf2-216852e3097b")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "RUN/STEP"
+		(layer "F.Cu")
+		(uuid "6d68eea9-57f0-45b3-be68-72fef585917c")
+		(at 153 92)
+		(property "Reference" "SW3"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "2571336a-1022-43b2-bec4-a3432f1474d8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "RUN/STEP"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e930c87-03d7-4f84-87d3-6c9d4f96eb19")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ad3c657-0b5e-41a1-9d50-212dfbb6162b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0cbd4353-4e6e-49af-b56e-c11e8707a5be")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3 -3)
+			(end 3 3)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "7dbd63f7-6bdf-40c5-95a5-86261e16a096")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_RUN_SW")
+			(uuid "a2bfa23d-1519-401b-8ee4-f0a5233fe722")
+		)
+		(pad "2" thru_hole circle
+			(at 2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "224d88d6-962f-4403-9bff-ebc3e09ab110")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "76bd158e-24bd-44b4-bf25-b36a038fef36")
+		(at 127.3 49)
+		(property "Reference" "R12"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "06dfac8d-b4aa-4087-a55a-8b4f4a616424")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b670d71-88ba-4160-895e-208ea6e8d93f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96f7e95b-b220-4e3d-9b20-6b941de7c64a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "24cb2c52-9652-4b9d-9e3b-8d3d7701751b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "5da62930-98c4-4cee-ad37-db160dfa56ae")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE0")
+			(uuid "a7250f58-fab9-4dd2-8827-f6bc6324bd6d")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE0")
+			(uuid "f995508b-5db8-4bb1-bf5f-6b8efa11f176")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "76d8266c-a548-46da-ab26-5fa9ff2d33a3")
+		(at 100 76)
+		(property "Reference" "D7"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "f0539500-5d75-4e26-99ac-6c04c41d31c2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec71455a-9182-4ba2-a7e0-5c070f4f36b0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "72301ad5-f695-4d1c-8fa8-b0e9d676df61")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "698d15f1-0099-4803-ba74-409178101f5e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "f367b36b-bdf3-4ac8-94c4-2e8a8c09ba64")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "5f409af8-87de-49dd-856f-df5c082d9b16")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "400bedfa-7e30-46ec-89b6-5be35318b987")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D1")
+			(uuid "ee5180ce-b758-4067-9c24-2684b7b56843")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "7ff0f2a4-3fdd-49ab-9764-9df96931b9d4")
+		(at 87.3 76)
+		(property "Reference" "R7"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "888f9600-3218-4bf8-9169-4c7e0e2a5b56")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f64cd378-42dd-442d-8095-9b5ed019162c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1643dd4-f1ee-443e-9fd3-85b57120e62a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6177c598-4392-4b74-b277-04134152b786")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "a3727cb9-ff58-4d3c-acd0-024404dd0131")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D1")
+			(uuid "110089db-7492-44bf-b106-d1163e2a5762")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D1")
+			(uuid "49e158be-69f6-4bc9-9d6a-3702b56dff0c")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "87f5786f-69e7-4288-bf80-8d9182758429")
+		(at 140 22)
+		(property "Reference" "D9"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "f1aa9ce7-7f7c-4ca5-a6fa-629e30a4e212")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8daaf93-0916-4cd9-9906-7013bfdbe12d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eff1b1f2-1b7e-4cb7-a8c3-df8649ba6f77")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2d53e7e-a94c-42af-bd7f-de43acf174e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "d3b8d4d1-092d-4843-aca3-f24445b23b76")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "0fcd3c8b-f2b3-4b21-bcd9-772083818bec")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "20c27072-a405-4655-bf1b-9262a7a839e0")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE3")
+			(uuid "6e05d4a0-42e1-4c9e-bb7a-97061e55ea6d")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "91fa103a-ce39-4a17-bd28-79253f039911")
+		(at 100 22)
+		(property "Reference" "D1"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "1224bb93-910d-474e-b04e-f7fe496aae05")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a92d783d-45cb-4046-8893-060c879c0601")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "794387dd-8119-429a-92de-50075aa781e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "888f7e25-d9d0-4e5e-9763-2afa78fab4a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "7957e61d-c8c5-440f-9683-133670bdac86")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "9650f59f-ec10-466f-aa46-21f4a8fe210c")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "c3bba1a5-dfdf-45e0-8eea-81374a586a8a")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D7")
+			(uuid "39c00d3e-07b0-4c54-baee-20d35624656d")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "92aa48ca-d76e-4710-b7d8-2f04a588679f")
+		(at 87.3 31)
+		(property "Reference" "R2"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "041159fc-a02b-4dcb-9a37-1c6df978e2a4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "317bb399-c51f-4868-a704-fd2262ff1c36")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0833299a-16b3-4eaf-b51b-a40b78b3a375")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a002a006-3a08-4099-954c-a7ab00628fa5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "1ee60817-c007-4f0f-a026-012e28157360")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D6")
+			(uuid "9f1da122-931e-4fa7-898e-77d754d6b044")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D6")
+			(uuid "b5ba32bd-b452-4737-b553-9c7b6e6a886d")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "RESET"
+		(layer "F.Cu")
+		(uuid "9513ec13-d674-4898-9f24-7b7e90eec66d")
+		(at 142 82)
+		(property "Reference" "SW2"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "27c92133-7ff8-4bc2-80ee-08d3fbd2b49a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "RESET"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb76cdbd-c7e6-4c8f-9805-5cbabd34307e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94458cbc-2e8d-4bd1-918b-9c25185876e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7939c26f-1f25-4e19-88d7-233eb974c15d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3 -3)
+			(end 3 3)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "43555634-35f8-46d9-a70b-0e16efe176a9")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_RESET_N")
+			(uuid "aa2777a5-745d-4d35-a57c-259bb0ae3cca")
+		)
+		(pad "2" thru_hole circle
+			(at 2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "7aeb01d8-b22d-4b47-b289-1d117ac77c52")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "PinSocket_2x19_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "9578ca38-4da5-40d3-a1ee-7d685142fb8a")
+		(at 58.23 29.5)
+		(property "Reference" "J1"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "ca5276d2-9892-477e-871a-9c2b15ebebbe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "PinSocket_2x19_P2.54mm_Vertical"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f551766f-21a5-47ac-989b-6bf3544041cb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20bb3ec0-99cb-4138-8b6d-7b20e68b64ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0a0e4f4b-371e-4110-b1e1-a02c30e49d56")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "e3c636d7-98be-42a4-85a9-5f6e79dfcb6e")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_HALT")
+			(uuid "5b566523-f202-451a-b806-5d8e5ba2cb47")
+		)
+		(pad "3" thru_hole circle
+			(at -1.27 2.54)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "08be62b1-39e6-44aa-8c2b-2f143868dc90")
+		)
+		(pad "4" thru_hole circle
+			(at 1.27 2.54)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "e5fc709e-36c5-401c-ab6a-8c9bbbcca0e1")
+		)
+		(pad "5" thru_hole circle
+			(at -1.27 5.08)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "4f71a1bb-4edc-489f-8c8b-9ab0f0e0473c")
+		)
+		(pad "6" thru_hole circle
+			(at 1.27 5.08)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "fb12e03e-68c4-4e4a-a1b0-45b6afd89030")
+		)
+		(pad "7" thru_hole circle
+			(at -1.27 7.62)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "9f3b2cc5-e229-443a-938a-d41c511211c9")
+		)
+		(pad "8" thru_hole circle
+			(at 1.27 7.62)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "5a14556d-8a5f-4de8-8a34-1416dc741c3e")
+		)
+		(pad "9" thru_hole circle
+			(at -1.27 10.16)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "04cc9cbe-6e13-4267-835e-94a21f3a848a")
+		)
+		(pad "10" thru_hole circle
+			(at 1.27 10.16)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "48fe8b12-7a14-40d2-94a2-a6e691dcabbb")
+		)
+		(pad "11" thru_hole circle
+			(at -1.27 12.7)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "2a840c3a-6c5e-4ac6-9b28-0ae6fe44b5d6")
+		)
+		(pad "12" thru_hole circle
+			(at 1.27 12.7)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "de9fd827-f93e-48e8-af68-50e0dbd9a990")
+		)
+		(pad "13" thru_hole circle
+			(at -1.27 15.24)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "673ed2a7-0014-4e01-9be5-525a36580c46")
+		)
+		(pad "14" thru_hole circle
+			(at 1.27 15.24)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "89a19933-f174-49ee-b012-adbeb2fec213")
+		)
+		(pad "15" thru_hole circle
+			(at -1.27 17.78)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "45561259-d6a3-48c9-956a-642fc748a8a6")
+		)
+		(pad "16" thru_hole circle
+			(at 1.27 17.78)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "f4f7721c-e30c-4dba-9487-333da4c50976")
+		)
+		(pad "17" thru_hole circle
+			(at -1.27 20.32)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "9129a96d-567c-4a94-bc6c-e03bc54ccb05")
+		)
+		(pad "18" thru_hole circle
+			(at 1.27 20.32)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "1e315443-1b49-4dee-8171-bc946faefefd")
+		)
+		(pad "19" thru_hole circle
+			(at -1.27 22.86)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "386b7fa8-7dd4-42d5-ab74-c67db0634ae8")
+		)
+		(pad "20" thru_hole circle
+			(at 1.27 22.86)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "21187b1e-80a8-4942-91b7-df7788e67166")
+		)
+		(pad "21" thru_hole circle
+			(at -1.27 25.4)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D7")
+			(uuid "80b2319e-2594-411b-8057-c1ed30fbf521")
+		)
+		(pad "22" thru_hole circle
+			(at 1.27 25.4)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D6")
+			(uuid "51a0ca93-15bd-4d31-bd2d-46bf106c4c0f")
+		)
+		(pad "23" thru_hole circle
+			(at -1.27 27.94)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D5")
+			(uuid "86230ac8-0171-488b-9f69-6b0318a6ecfd")
+		)
+		(pad "24" thru_hole circle
+			(at 1.27 27.94)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D4")
+			(uuid "2c1c4c39-045b-4117-a6ac-c9754ca941d2")
+		)
+		(pad "25" thru_hole circle
+			(at -1.27 30.48)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D3")
+			(uuid "db77dad6-6c6d-4c76-b773-1f57f3ecec22")
+		)
+		(pad "26" thru_hole circle
+			(at 1.27 30.48)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D2")
+			(uuid "279c7c13-336a-4a06-b1d7-8e0c4c2eb2bb")
+		)
+		(pad "27" thru_hole circle
+			(at -1.27 33.02)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D1")
+			(uuid "c95353ea-5d69-4ed0-87c8-369320c23c68")
+		)
+		(pad "28" thru_hole circle
+			(at 1.27 33.02)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D0")
+			(uuid "a4e837f6-5c59-4416-899f-ffa27d3dc947")
+		)
+		(pad "29" thru_hole circle
+			(at -1.27 35.56)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE3")
+			(uuid "52217540-f66c-4d99-a492-146afbe91402")
+		)
+		(pad "30" thru_hole circle
+			(at 1.27 35.56)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE2")
+			(uuid "2bf19801-91b5-4f6f-b9d4-9d82c188329b")
+		)
+		(pad "31" thru_hole circle
+			(at -1.27 38.1)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE1")
+			(uuid "c48a4764-2e03-491e-86b1-c75948d62c2f")
+		)
+		(pad "32" thru_hole circle
+			(at 1.27 38.1)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "28b4a456-32e6-4d6a-8445-37b59b1e9280")
+		)
+		(pad "33" thru_hole circle
+			(at -1.27 40.64)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "8afd9bde-564b-4c60-bac4-3d1a274ce132")
+		)
+		(pad "34" thru_hole circle
+			(at 1.27 40.64)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "efd602c4-7c35-4dbf-973a-26dc52afac16")
+		)
+		(pad "35" thru_hole circle
+			(at -1.27 43.18)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "ec8ec7be-784c-4452-93fc-8f138e29541d")
+		)
+		(pad "36" thru_hole circle
+			(at 1.27 43.18)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "a67a48b3-f2f0-4e3b-9bc9-94692dfcdacb")
+		)
+		(pad "37" thru_hole circle
+			(at -1.27 45.72)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "140492c2-9fbb-41a3-b170-71bbe6e8686f")
+		)
+		(pad "38" thru_hole circle
+			(at 1.27 45.72)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "b4926b2d-ef20-4632-9f2b-a2a87a461cd6")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_2x19_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "PinSocket_2x22_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "aa4e1947-a9e4-4ac5-9266-e14d5124bffb")
+		(at 67.73 29.38)
+		(property "Reference" "J2"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "88a19486-1d5b-47c2-b93a-d60e8c5a2250")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "PinSocket_2x22_P2.54mm_Vertical"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3cf906d1-9f75-4dae-9599-7fe36f9db86a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "10a0eddb-c7c2-4a28-8a0b-7c6c1434a37b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fe1a1825-d4e4-4704-84c0-7dba82457e1a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "140f21f1-52f1-4b38-9cd5-a72bea01d7d0")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "eba01fa4-7706-41fe-a674-d5a0f383c8ae")
+		)
+		(pad "3" thru_hole circle
+			(at -1.27 2.54)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "858fe741-df05-4210-90f9-1924d8a25594")
+		)
+		(pad "4" thru_hole circle
+			(at 1.27 2.54)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "a39a539c-2137-4103-a08c-38a3ef6a781c")
+		)
+		(pad "5" thru_hole circle
+			(at -1.27 5.08)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "dd9a1d87-b7e1-4f77-831e-7100c17aaa52")
+		)
+		(pad "6" thru_hole circle
+			(at 1.27 5.08)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "130ffbe1-5478-464d-b0e4-c06dd35938ed")
+		)
+		(pad "7" thru_hole circle
+			(at -1.27 7.62)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE0")
+			(uuid "9d4bab1f-dd56-4b5f-897c-ef90a1744ec8")
+		)
+		(pad "8" thru_hole circle
+			(at 1.27 7.62)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_RUN_SW")
+			(uuid "ac17490e-d2ae-45c1-81f4-7d4a3874185c")
+		)
+		(pad "9" thru_hole circle
+			(at -1.27 10.16)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_RESET_N")
+			(uuid "0a292ca4-e8a7-4d77-806d-fd4ea42ae3d8")
+		)
+		(pad "10" thru_hole circle
+			(at 1.27 10.16)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STEP_N")
+			(uuid "b8a5ee88-0b3a-48b2-9c04-336affbcfef8")
+		)
+		(pad "11" thru_hole circle
+			(at -1.27 12.7)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "11ae5cac-94a6-446b-9dc4-b8f1a6c0c695")
+		)
+		(pad "12" thru_hole circle
+			(at 1.27 12.7)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "ee07dc03-4905-4001-9909-d025e8c8f478")
+		)
+		(pad "13" thru_hole circle
+			(at -1.27 15.24)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "638cfa5e-6625-404f-887b-be63080e7cc5")
+		)
+		(pad "14" thru_hole circle
+			(at 1.27 15.24)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "6746253e-14e3-4c3b-84b4-9e9d0bed2d4f")
+		)
+		(pad "15" thru_hole circle
+			(at -1.27 17.78)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "8c223796-035c-4d77-8e1d-ae71b9ae4d1e")
+		)
+		(pad "16" thru_hole circle
+			(at 1.27 17.78)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "8ed2c578-a7af-432b-92e4-01fdd3d97905")
+		)
+		(pad "17" thru_hole circle
+			(at -1.27 20.32)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "efcc7e1c-cc65-4d77-af26-6db7f1fc0493")
+		)
+		(pad "18" thru_hole circle
+			(at 1.27 20.32)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "2c99bf80-40fd-462b-990f-2f478f82a0f0")
+		)
+		(pad "19" thru_hole circle
+			(at -1.27 22.86)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "6975dc5a-aece-4f7d-a00b-88157c2006cf")
+		)
+		(pad "20" thru_hole circle
+			(at 1.27 22.86)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "b6cb3804-6f75-4d30-94c4-1b119b0a799b")
+		)
+		(pad "21" thru_hole circle
+			(at -1.27 25.4)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "5168fef5-bca6-497b-a990-25923242f097")
+		)
+		(pad "22" thru_hole circle
+			(at 1.27 25.4)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "d58048d3-ccda-4895-9751-ca45f76bdd8f")
+		)
+		(pad "23" thru_hole circle
+			(at -1.27 27.94)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "8f46b48e-52d2-483a-9ca2-3fa1bb4504ce")
+		)
+		(pad "24" thru_hole circle
+			(at 1.27 27.94)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "8ae4e8bc-cea6-44cc-9ef7-fd616b76ca19")
+		)
+		(pad "25" thru_hole circle
+			(at -1.27 30.48)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "ecb01e0e-738f-4790-8d90-4e2fad785939")
+		)
+		(pad "26" thru_hole circle
+			(at 1.27 30.48)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "0134a8f5-bb86-45a0-a42f-7436d71db521")
+		)
+		(pad "27" thru_hole circle
+			(at -1.27 33.02)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "92e3b4e4-b240-49ed-9f82-7cedab2e9213")
+		)
+		(pad "28" thru_hole circle
+			(at 1.27 33.02)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "acce6a54-3b27-4517-90e4-926eaf309371")
+		)
+		(pad "29" thru_hole circle
+			(at -1.27 35.56)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "7cb450a6-2a6f-4c75-972a-2211f31a995c")
+		)
+		(pad "30" thru_hole circle
+			(at 1.27 35.56)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "c09dd896-d453-42cd-a71a-d77737ad9dcc")
+		)
+		(pad "31" thru_hole circle
+			(at -1.27 38.1)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "1a4c6a4d-2448-4616-9655-a365d42498b2")
+		)
+		(pad "32" thru_hole circle
+			(at 1.27 38.1)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "53b2e291-552b-47c1-8709-4baee25a541f")
+		)
+		(pad "33" thru_hole circle
+			(at -1.27 40.64)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "a676b75d-8f02-4181-8560-3436fcec8381")
+		)
+		(pad "34" thru_hole circle
+			(at 1.27 40.64)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "df65adc4-f4fa-4891-85ab-1aaea5a72df8")
+		)
+		(pad "35" thru_hole circle
+			(at -1.27 43.18)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "fcceeb98-f146-486c-a733-44e9b37a582f")
+		)
+		(pad "36" thru_hole circle
+			(at 1.27 43.18)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "7eb46c5a-5c21-4179-8cdf-ac67dab29805")
+		)
+		(pad "37" thru_hole circle
+			(at -1.27 45.72)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "9620d4e6-c3f5-46cd-8144-7c8f193b1138")
+		)
+		(pad "38" thru_hole circle
+			(at 1.27 45.72)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "99b826b0-bccc-4d27-865b-52dc2541046b")
+		)
+		(pad "39" thru_hole circle
+			(at -1.27 48.26)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "65f956c4-1939-49f2-a416-a2a1a68194cf")
+		)
+		(pad "40" thru_hole circle
+			(at 1.27 48.26)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "09d39233-5ab5-4578-8031-a0fc19336108")
+		)
+		(pad "41" thru_hole circle
+			(at -1.27 50.8)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "62e693cd-bd4e-4501-9566-79f8cc548409")
+		)
+		(pad "42" thru_hole circle
+			(at 1.27 50.8)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "44b578bc-7f9e-4673-957f-f31381554b0d")
+		)
+		(pad "43" thru_hole circle
+			(at -1.27 53.34)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "cb4f8e65-5134-4ceb-a14e-98cbc178d9e1")
+		)
+		(pad "44" thru_hole circle
+			(at 1.27 53.34)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "8f26e3ce-644d-4a05-a15b-b75e6d46f952")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_2x22_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "b579d61c-0dee-4855-a94b-8116f9d20fa9")
+		(at 140 49)
+		(property "Reference" "D12"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "841f4feb-2474-46e0-9cc6-a253291cb282")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91214f5a-accf-4850-a6e5-cf168b14e2cf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1e82cc7-28b7-48c7-94e6-7e859fd66072")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f63b3e6e-3490-468a-aeca-fb638d408a04")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "19f34f1d-a7c5-47d9-9048-256334127b5b")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "3d32d3c2-fa07-4c5a-b377-4ead2cc73d86")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "7f41f2f8-0830-49dc-a539-69fabc6e248a")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_STATE0")
+			(uuid "f4c8dbd4-14ce-4cd0-bef9-0ae5438f7ad1")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "c8c76499-d944-41f3-8954-0f6127a36f85")
+		(at 100 85)
+		(property "Reference" "D8"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "5987614e-11e4-4a62-aae8-fe8a9de2cc31")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79f83225-605d-48ca-8921-a6798e7554b5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "10e3bc40-737f-4395-9059-f178f278a3c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dcbd89ab-90a2-48cb-a9d4-ee83c20d042e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "26a3100e-23f1-45ea-97da-9f05d058786d")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "bee70b33-aa93-40e2-8f34-00a604e030ef")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "e229c40e-8213-4503-8d66-63754675a9a3")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D0")
+			(uuid "8ac02398-1d55-4adf-a660-7f221b16c5cf")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "ce0c57aa-c158-4ae1-a98b-f8b7e2e14caf")
+		(at 87.3 58)
+		(property "Reference" "R5"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "2edb26cf-5fed-4753-a444-4416c8ee20af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6a2ddc0-4348-4c22-a2ef-9d12c39b7260")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9e45d46e-11dd-47d6-bcd1-7622868b3a4b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f390384-e0a8-48cf-baf0-291e792faba9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "40e46163-826d-4245-a5bf-b9b8057a18bd")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D3")
+			(uuid "4d52b2d5-c691-4fbd-b4d3-5892e42682da")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D3")
+			(uuid "391e00d7-638d-4a94-b3ad-92dc91100865")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_D5.0mm"
+		(layer "F.Cu")
+		(uuid "d259ae41-cbbc-4f81-ba49-987c70218495")
+		(at 100 49)
+		(property "Reference" "D4"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "7f2874fb-3395-4a81-a738-c8b266281aea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED_D5.0mm"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "afdc40b2-9fbe-4a9a-a1ae-2c57a237c864")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "836d22e0-7ad4-4816-bbde-73154918fc5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0696e24c-453a-4990-9815-0e54d5ace747")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1 -1)
+			(end -1 1)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "257f904f-2f08-4753-b3f1-b41d01a5001f")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.5 0)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "493d908e-768e-436f-b65b-9824fedb5b83")
+		)
+		(pad "1" thru_hole rect
+			(at -1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "d651a020-5f27-4fa9-8b2d-60de6cdd6387")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D4")
+			(uuid "a3b600e5-8565-444c-ab56-25811f48b73e")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "R_Axial_DIN0207"
+		(layer "F.Cu")
+		(uuid "e2f80678-21a3-4401-ad7a-f7f856bc8845")
+		(at 87.3 22)
+		(property "Reference" "R1"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "cb45cc89-cfc3-4a74-9fe3-3d0d9454ecc6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "R_Axial_DIN0207"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e7d5a5e-f077-4e44-8ae4-3cc89c90c1dd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6dbc7670-f0e3-4c4d-9f53-ec0eb22736d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0d66297-58ac-44a5-b3e6-0551818f0621")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3.2 -1.25)
+			(end 3.2 1.25)
+			(stroke
+				(width 0.25)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "05f1b6ba-8853-4f2e-85b0-0296b01aa090")
+		)
+		(pad "1" thru_hole rect
+			(at -5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D7")
+			(uuid "e19b7a26-d01c-4706-8642-77a715588d8e")
+		)
+		(pad "2" thru_hole circle
+			(at 5.08 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PANEL_D7")
+			(uuid "c476daa0-a6a9-48ea-a8a2-f3d17ce644cc")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(gr_line
+		(start 50 5)
+		(end 160 5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "14a7111c-ef79-46e8-b3c4-999f5499c35d")
+	)
+	(gr_line
+		(start 50 100)
+		(end 50 5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "38ef7d71-4137-4a54-bc5f-58f67536273b")
+	)
+	(gr_line
+		(start 160 5)
+		(end 160 100)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "32023dee-3caa-47f8-a1fa-a6d37964a55e")
+	)
+	(gr_line
+		(start 160 100)
+		(end 50 100)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "b2bf70c4-fe25-40c5-906a-b36842927a14")
+	)
+	(gr_text "STEP   RESET   RUN/STEP"
+		(at 132 78 0)
+		(layer "F.SilkS")
+		(uuid "ff20b3ed-0013-4199-a873-2227b33a5d0b")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "PAINEL FRONTAL  -  3V3"
+		(at 85 97 0)
+		(layer "F.SilkS")
+		(uuid "b4532dfc-86bd-490d-8165-9ad1e1aee89d")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "P1 / P2 - SOQUETES FEMEA 2.54 mm"
+		(at 53 51 90)
+		(layer "F.SilkS")
+		(uuid "8d826ac8-c0b6-47ed-b8b9-406efbee5eed")
+		(effects
+			(font
+				(size 1.3 1.3)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "DATA D7..D0"
+		(at 100 15 0)
+		(layer "F.SilkS")
+		(uuid "b2e445ef-fcdb-4917-b965-8ed4d041d8a1")
+		(effects
+			(font
+				(size 1.4 1.4)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "STATE / HALT"
+		(at 140 15 0)
+		(layer "F.SilkS")
+		(uuid "9b1bc972-cd82-4c47-b738-8a6c02642e65")
+		(effects
+			(font
+				(size 1.4 1.4)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "AFTER CLOCK"
+		(at 85 10 0)
+		(layer "F.SilkS")
+		(uuid "9368d380-2b90-44d4-be34-fa45eff05676")
+		(effects
+			(font
+				(size 2.5 2.5)
+				(thickness 0.25)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

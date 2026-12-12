@@ -4,15 +4,16 @@ use ieee.std_logic_1164.all;
 -- Topo da FPGA: liga o computador (cpu_system_v2) aos recursos da placa EP4CE6E22C8N.
 -- Os NOMES dos pinos físicos ainda precisam ser atribuídos no .qsf (depende do pinout da placa).
 --
--- Polaridades (confirmar no manual/esquemático da placa):
---   reset_n e key_n são ativos em '0'  (teclas costumam ligar o pino ao GND).
---   LED_ACTIVE_LOW indica se o LED acende com '0' (muitas placas ligam o LED entre 3,3 V e o pino).
+-- Polaridades (confirmadas no esquemático da placa, 05/11/2026):
+--   reset_n e key_n são ativos em '0' (pull-up de 10k, botão para o GND).
+--   Os LEDs têm o ânodo em 3,3 V: acendem com '0' (LED_ACTIVE_LOW = true).
+--   As 4 chaves DIP dividem os MESMOS 4 pinos das teclas (88 a 91): ver notes/pinagem-placa.md.
 entity after_clock_hw_top is
     generic (
         CLKS_PER_BIT    : positive := 5208;   -- UART: 50 MHz / 9600 baud
         PS2_TIMEOUT     : positive := 100000;
         DEBOUNCE_CYCLES : positive := 500000; -- 10 ms a 50 MHz
-        LED_ACTIVE_LOW  : boolean  := false   -- [confirmar na placa]
+        LED_ACTIVE_LOW  : boolean  := true    -- esquemático: ânodo em 3,3 V, o LED acende com nível BAIXO
     );
     port (
         clk        : in  std_logic;                       -- oscilador de 50 MHz

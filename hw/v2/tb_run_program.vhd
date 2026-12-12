@@ -18,6 +18,13 @@ entity tb_run_program is
         RX_FILE    : string   := "";        -- arquivo com o que será "digitado" (vazio = nada)
         RX_DELAY   : natural  := 4000;      -- ciclos de clock antes do primeiro caractere
         RX_GAP     : natural  := 30;        -- bits de silêncio entre caracteres (0 = sem pausa)
+        RX_LINE_GAP: natural  := 0;         -- ciclos de clock de pausa depois de cada linha (tempo para o programa responder)
+        RX_WAIT_PROMPT : boolean := false;  -- só envia a próxima linha depois que a CPU mostrar de novo um prompt (termina em espaço)
+        TX_LOG     : string   := "";        -- se não vazio: grava "ciclo byte" (hexa) para cada byte enviado pela UART
+        KEYS       : string   := "";        -- teclas digitadas DEPOIS do arquivo (sem Enter); '.' = nenhuma nesse intervalo
+        KEY_DELAY  : natural  := 20000;     -- ciclos de clock entre o fim do arquivo e a primeira tecla
+        KEY_GAP    : natural  := 40000;     -- ciclos de clock entre uma tecla e a seguinte
+        QUIET      : natural  := 100000;    -- com RX_FILE: termina quando tudo foi digitado e a CPU ficou QUIET ciclos sem enviar nada
         MAX_CYCLES : natural  := 3000000;
         TRACE_FROM : natural  := 1;         -- primeiro ciclo a rastrear
         TRACE_TO   : natural  := 0          -- último ciclo a rastrear (0 = sem rastreio)
@@ -77,7 +84,10 @@ architecture simulation of tb_run_program is
 
     signal cycles   : natural := 0;
     signal tx_count : natural := 0;
+    signal last_tx  : std_logic_vector(7 downto 0) := (others => '0');
     signal done     : boolean := false;
+    signal typed_all : boolean := false;    -- o arquivo RX_FILE inteiro já foi digitado
+    signal idle_stop : boolean := false;    -- ...e a CPU ficou em silêncio: a sessão acabou
 begin
     clk <= not clk after CLK_PERIOD / 2;
 
@@ -104,7 +114,10 @@ begin
         variable ln   : line;
         variable bol  : boolean := true;    -- início de linha
         variable code : natural;
+        file lf : text;
+        variable ll : line;
     begin
+        if TX_LOG'length > 0 then file_open(lf, TX_LOG, write_mode); end if;
         loop
             wait until uart_tx = '0' or done;
             exit when done;
@@ -117,7 +130,12 @@ begin
             wait for BIT_T;
             assert uart_tx = '1' report "stop bit invalido na UART" severity failure;
             tx_count <= tx_count + 1;
+            last_tx  <= cap;
             code := to_integer(unsigned(cap));
+            if TX_LOG'length > 0 then
+                write(ll, integer'image(cycles) & " " & to_hstring(cap));
+                writeline(lf, ll);
+            end if;
             if code = 10 then                       -- LF: termina a linha
                 if bol then write(ln, string'("TX> ")); end if;
                 writeline(output, ln);
@@ -134,16 +152,17 @@ begin
             end if;
         end loop;
         if not bol then writeline(output, ln); end if;
+        if TX_LOG'length > 0 then file_close(lf); end if;
         wait;
     end process;
 
-    -- "Digita" o conteúdo de RX_FILE: cada linha vira os seus caracteres seguidos de CR (Enter).
+    -- "Digita" o conteúdo de RX_FILE (cada linha + CR) e depois as teclas de KEYS (sem CR).
     rx_typist : process
         file f : text;
         variable st : file_open_status;
         variable l  : line;
 
-        procedure send_byte(b : natural) is
+        procedure send_raw(b : natural) is
             variable v : std_logic_vector(7 downto 0) := std_logic_vector(to_unsigned(b, 8));
         begin
             uart_rx <= '0'; wait for BIT_T;
@@ -151,20 +170,59 @@ begin
                 uart_rx <= v(i); wait for BIT_T;
             end loop;
             uart_rx <= '1'; wait for BIT_T;
+        end procedure;
+
+        procedure send_byte(b : natural) is
+        begin
+            send_raw(b);
             wait for RX_GAP * BIT_T;
         end procedure;
+
+        variable n0 : natural;
     begin
-        if RX_FILE'length = 0 then wait; end if;
-        file_open(st, f, RX_FILE, read_mode);
-        assert st = open_ok report "nao consegui abrir RX_FILE: " & RX_FILE severity failure;
-        wait for RX_DELAY * CLK_PERIOD;
-        while not endfile(f) loop
-            readline(f, l);
-            for i in l'range loop
-                send_byte(character'pos(l(i)));
+        if RX_FILE'length > 0 then
+            file_open(st, f, RX_FILE, read_mode);
+            assert st = open_ok report "nao consegui abrir RX_FILE: " & RX_FILE severity failure;
+            wait for RX_DELAY * CLK_PERIOD;
+            while not endfile(f) loop
+                readline(f, l);
+                for i in l'range loop
+                    send_byte(character'pos(l(i)));
+                end loop;
+                send_byte(13);
+                n0 := tx_count;
+                if RX_WAIT_PROMPT and not endfile(f) then
+                    loop                              -- espera o eco (CR LF) e o prompt novo ("> " ou ": ")
+                        wait for 40 * CLK_PERIOD;
+                        exit when tx_count >= n0 + 3 and last_tx = x"20";
+                    end loop;
+                    wait for 100 * CLK_PERIOD;
+                end if;
+                wait for RX_LINE_GAP * CLK_PERIOD;
             end loop;
-            send_byte(13);
+        end if;
+        if KEYS'length > 0 then
+            wait for KEY_DELAY * CLK_PERIOD;
+            for i in KEYS'range loop
+                if KEYS(i) /= '.' then send_raw(character'pos(KEYS(i))); end if;
+                wait for KEY_GAP * CLK_PERIOD;
+            end loop;
+        end if;
+        if RX_FILE'length > 0 or KEYS'length > 0 then typed_all <= true; end if;
+        wait;
+    end process;
+
+    -- Fim de sessão: depois de digitar tudo, espera a CPU ficar QUIET ciclos sem enviar nenhum byte.
+    idle_watch : process
+        variable seen : natural;
+    begin
+        wait until typed_all;
+        loop
+            seen := tx_count;
+            wait for QUIET * CLK_PERIOD;
+            exit when tx_count = seen;
         end loop;
+        idle_stop <= true;
         wait;
     end process;
 
@@ -236,9 +294,14 @@ begin
         reset <= '1';
         wait for 5 * CLK_PERIOD;
         reset <= '0';
-        wait until panel_halt = '1' for MAX_CYCLES * CLK_PERIOD;
+        wait until panel_halt = '1' or idle_stop for MAX_CYCLES * CLK_PERIOD;
         c := cycles;
-        if panel_halt = '1' then
+        if idle_stop then
+            done <= true;
+            wait for 1 ns;
+            write(l, string'("[sessao terminou: tudo digitado e a CPU em silencio apos ") & integer'image(c) &
+                     " ciclos de clock = " & integer'image(c / 50000) & " ms a 50 MHz]");
+        elsif panel_halt = '1' then
             wait for 40 * BIT_T;                    -- deixa a UART terminar o último caractere
             done <= true;
             wait for 1 ns;

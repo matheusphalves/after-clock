@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Thu Nov 12 11:59:48 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : after_clock_kit
+Top-level Entity Name : after_clock_kit_top
+Family : Cyclone IV E
+Total logic elements : 778
+    Total combinational functions : 690
+    Dedicated logic registers : 324
+Total registers : 324
+Total pins : 29
+Total virtual pins : 0
+Total memory bits : 114,688
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

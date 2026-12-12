@@ -95,33 +95,58 @@ set_global_assignment -name VHDL_FILE v2/io/io_peripherals_v2.vhd
 set_global_assignment -name VHDL_FILE v2/cpu_system_v2.vhd
 set_global_assignment -name VHDL_FILE after_clock_hw_top.vhd
 
-# ---- Atribuição de pinos: PREENCHER com o pinout da placa (EP4CE6E22C8N).
-# Fonte: exemplos do vendedor (.qsf dos projetos de demonstração) ou o esquemático.
-# Descomente e troque PIN_XX conforme a placa. Enquanto isso, o Quartus escolhe pinos sozinho
-# (a compilação funciona, mas não dá para ligar nada na placa).
-#
-# set_location_assignment PIN_XX -to clk              ;# oscilador de 50 MHz
-# set_location_assignment PIN_XX -to reset_n          ;# tecla RESET (ativa em 0?)
-# set_location_assignment PIN_XX -to uart_rx          ;# RS232 via SP3232
-# set_location_assignment PIN_XX -to uart_tx
-# set_location_assignment PIN_XX -to key_n[0]         ;# 4 teclas
-# set_location_assignment PIN_XX -to key_n[1]
-# set_location_assignment PIN_XX -to key_n[2]
-# set_location_assignment PIN_XX -to key_n[3]
-# set_location_assignment PIN_XX -to dip[0]           ;# 4 chaves DIP
-# set_location_assignment PIN_XX -to dip[1]
-# set_location_assignment PIN_XX -to dip[2]
-# set_location_assignment PIN_XX -to dip[3]
-# set_location_assignment PIN_XX -to led[0]           ;# 4 LEDs
-# set_location_assignment PIN_XX -to led[1]
-# set_location_assignment PIN_XX -to led[2]
-# set_location_assignment PIN_XX -to led[3]
-# set_location_assignment PIN_XX -to ps2_clk          ;# teclado PS/2
-# set_location_assignment PIN_XX -to ps2_data
-# set_location_assignment PIN_XX -to vga_hs           ;# VGA
-# set_location_assignment PIN_XX -to vga_vs
-# set_location_assignment PIN_XX -to vga_r
-# set_location_assignment PIN_XX -to vga_g
-# set_location_assignment PIN_XX -to vga_b
-# Placa de expansão (cabeçalhos): gpio_hi[3:0], audio[7:0], run_sw, instr_sw, step_btn_n,
-# led_addr[15:0], led_data[7:0], led_state[3:0], led_halt.
+# ---- Atribuição de pinos da placa RZ-EasyFPGA A2.2 / OMDAZZ (EP4CE6E22C8N, encapsulamento de 144 pinos).
+# CONFIRMADOS em 05/11/2026 por: (1) esquemático do fabricante, (2) serigrafia das fotos da placa e
+# (3) dois repositórios de terceiros que concordam entre si (ver notes/pinagem-placa.md).
+# Polaridades lidas do esquemático: RESET e teclas = nível baixo quando apertadas (pull-up de 10k);
+# LEDs = acendem com nível BAIXO (ânodo em 3,3 V) -> generic LED_ACTIVE_LOW = true no topo.
+# oscilador de 50 MHz
+set_location_assignment PIN_23  -to clk
+# tecla RESET (ativa em 0)
+set_location_assignment PIN_25  -to reset_n
+# MAX3232 T1IN -> DB9 pino 2
+set_location_assignment PIN_114 -to uart_tx
+# MAX3232 R1OUT <- DB9 pino 3
+set_location_assignment PIN_115 -to uart_rx
+# S1 (no esquemático a posição 1 da DIP está na mesma rede KEY1; a confirmar na sua placa)
+set_location_assignment PIN_88  -to key_n[0]
+# S2
+set_location_assignment PIN_89  -to key_n[1]
+# S3
+set_location_assignment PIN_90  -to key_n[2]
+# S4
+set_location_assignment PIN_91  -to key_n[3]
+# LED1 da serigrafia: no esquemático o diodo 1 vai, por fio cruzado, à rede LED4 = pino 87
+set_location_assignment PIN_87  -to led[0]
+# LED2
+set_location_assignment PIN_86  -to led[1]
+# LED3
+set_location_assignment PIN_85  -to led[2]
+# LED4
+set_location_assignment PIN_84  -to led[3]
+# fase 2: VGA (1 bit por cor, resistor de 1k)
+set_location_assignment PIN_101 -to vga_hs
+set_location_assignment PIN_103 -to vga_vs
+set_location_assignment PIN_106 -to vga_r
+set_location_assignment PIN_105 -to vga_g
+set_location_assignment PIN_104 -to vga_b
+# fase 2: PS/2 (origem do pull-up a confirmar: 3,3 V ou 5 V)
+set_location_assignment PIN_119 -to ps2_clk
+set_location_assignment PIN_120 -to ps2_data
+
+# SEGURANÇA: pino não usado fica como ENTRADA em alta impedância. O padrão do Quartus para este chip é
+# "saída em nível baixo", que brigaria com a SDRAM, o display e o soquete de LCD ligados a esses pinos.
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+
+# O pino 101 (HSYNC do VGA na placa) é o nCEO, pino de configuração que o Quartus reserva por padrão.
+# A FPGA é o único chip da cadeia de configuração, então o nCEO pode virar I/O comum (a configuração
+# AS/JTAG continua funcionando). Sem esta linha o ajuste de pinos falha com "multiple pins at Pin_101".
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+
+# AINDA SEM PINO (decisões pendentes, ver notes/pinagem-placa.md):
+#   dip[3:0]       no esquemático as 4 chaves DIP usam os MESMOS 4 pinos das teclas (rede KEY1..KEY4). A sua placa é outra
+#                  revisão (resistores com outros números), então isso ainda precisa de confirmação
+#   run_sw, instr_sw, step_btn_n, led_addr[15:0], led_data[7:0], led_state[3:0], led_halt, gpio_hi[3:0], audio[7:0]
+#                  -> placa de expansão; candidatos: barramento da SDRAM (cabeçalho P2) com a SDRAM desabilitada
+
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"

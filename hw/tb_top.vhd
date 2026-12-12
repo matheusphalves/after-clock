@@ -15,7 +15,9 @@ architecture simulation of tb_top is
     signal uart_tx : std_logic;
     signal key_n : std_logic_vector(3 downto 0) := "1011";   -- tecla 2 pressionada (nível 0)
     signal dip   : std_logic_vector(3 downto 0) := "0010";
-    signal led, gpio_hi : std_logic_vector(3 downto 0);
+    constant LED_AL : boolean := true;       -- polaridade real da placa (esquemático): LED acende com nível baixo
+    signal led_pin, gpio_hi : std_logic_vector(3 downto 0);
+    signal led : std_logic_vector(3 downto 0);   -- valor lógico dos LEDs: 1 = aceso
     signal ps2_clk, ps2_data : std_logic := '1';
     signal audio : std_logic_vector(7 downto 0);
     signal vga_hs, vga_vs, vga_r, vga_g, vga_b : std_logic;
@@ -29,10 +31,13 @@ architecture simulation of tb_top is
 begin
     clk <= not clk after CLK_PERIOD / 2;
 
+    -- valor lógico dos LEDs (1 = aceso), independente da polaridade física
+    led <= not led_pin when LED_AL else led_pin;
+
     dut : entity work.after_clock_hw_top
-        generic map (CLKS_PER_BIT => 8, PS2_TIMEOUT => 1000, DEBOUNCE_CYCLES => 20)
+        generic map (CLKS_PER_BIT => 8, PS2_TIMEOUT => 1000, DEBOUNCE_CYCLES => 20, LED_ACTIVE_LOW => LED_AL)
         port map (clk => clk, reset_n => reset_n, uart_rx => uart_rx, uart_tx => uart_tx,
-                  key_n => key_n, dip => dip, led => led, gpio_hi => gpio_hi,
+                  key_n => key_n, dip => dip, led => led_pin, gpio_hi => gpio_hi,
                   ps2_clk => ps2_clk, ps2_data => ps2_data, audio => audio,
                   vga_hs => vga_hs, vga_vs => vga_vs, vga_r => vga_r, vga_g => vga_g, vga_b => vga_b,
                   run_sw => run_sw, instr_sw => instr_sw, step_btn_n => step_btn_n,
@@ -57,6 +62,8 @@ begin
         -- Tecla RESET (ativa em '0'): reinicia a CPU; as saídas voltam a zero.
         reset_n <= '0';
         wait for 10 * CLK_PERIOD;
+        assert led_pin = (3 downto 0 => '1') or not LED_AL
+            report "com LEDs ativos em nivel baixo, todos devem estar APAGADOS (pino em 1) no reset" severity failure;
         assert led = x"0" and gpio_hi = x"0" and led_halt = '0'
             report "a tecla RESET deveria reiniciar o sistema" severity failure;
         reset_n <= '1';
