@@ -101,7 +101,7 @@
 
 ## 4. Instruções, tamanhos e flags
 
-**Codificação:** os 2 bits altos do opcode dizem quantos bytes de operando seguem: `00` → 0, `01` → 1, `10` → 2 (little-endian), `11` → reservado (age como NOP). A tabela completa está em `notes/isa-v2.md` e na aba Arquitetura de `docs/index.html`.
+**Codificação:** os 2 bits altos do opcode dizem quantos bytes de operando seguem: `00` → 0, `01` → 1, `10` → 2 (little-endian), `11` → reservado (age como NOP). A tabela completa está em `notes/isa-v2.md` e na aba Arquitetura de `docs/index.md`.
 
 **Flags (Z, C, N, V)**
 - **Z:** resultado igual a 0. **N:** bit 7 do resultado. **C:** vai-um (no `SUB`/`CMP`, `C = 1` significa *sem empréstimo*, isto é, A ≥ B sem sinal). **V:** estouro em complemento de dois.
@@ -298,7 +298,7 @@ A listagem mostra, instrução por instrução, quais bytes o montador gerou. Co
 **Dicas de resposta**
 - (11) A CPU é uma FSM sincronizada ao clock; o sinal `ce` congela o estado e mantém as saídas inativas. O clock continua correndo.
 - (12) O programa de boot está na ROM da FPGA, que é configurada a partir da flash (modo AS) quando a placa liga.
-- (14) Veja `notes/isa-v2.md` (seção Verificação) e a aba “Glossário e testes” de `docs/index.html`.
+- (14) Veja `notes/isa-v2.md` (seção Verificação) e a aba “Glossário e testes” de `docs/index.md`.
 
 ---
 
@@ -342,7 +342,7 @@ A listagem mostra, instrução por instrução, quais bytes o montador gerou. Co
 |---|---|
 | A tabela completa de instruções e ciclos | `notes/isa-v2.md` |
 | Os diagramas | `notes/C1AOP - Desenho arquitetural - revisado.drawio` (1ª página = v2) |
-| A documentação interativa | `docs/index.html` (alternador v2/v1) |
+| A documentação interativa | `docs/index.md` (alternador v2/v1) |
 | Cada bloco em detalhe | `notes/componentes-hardware-fpga.md` |
 | A proposta | `notes/proposta-garagem.md` |
 | O que comprar | `notes/lista-de-compras.md` |
