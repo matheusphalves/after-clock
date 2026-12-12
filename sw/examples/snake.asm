@@ -1,7 +1,10 @@
 ; =====================================================================================
 ; SNAKE para o After Clock — carregado pelo monitor (L) e executado com G
 ;
-;   Campo de 16 x 16 células, desenhado no terminal com sequências ANSI. Teclas: W A S D, Q sai.
+;   Campo de 16 x 16 células, desenhado no terminal com sequências ANSI.
+;   Tela de atração: a cobra anda sozinha em direção aleatória (vira ao bater na parede)
+;   e mostra "APERTE SPACE". SPACE inicia o jogo. Durante o jogo: W A S D movem,
+;   R reinicia a partida a qualquer momento, Q volta ao SO. Na tela final, R reinicia e Q sai.
 ;   A cobra anda sozinha; a cada "tick" lê a última tecla, move a cabeça, apaga a cauda
 ;   (ou cresce, se comeu) e espera. Termina ao bater na parede, em si mesma ou ao fazer 25 pontos.
 ;
@@ -23,9 +26,16 @@ UART_DATA  EQU 0xF000
 UART_STAT  EQU 0xF001
 RX_VALID   EQU 0x01
 
+; ---- Teclas (ASCII)
+KEY_SPACE  EQU 0x20        ; inicia o jogo a partir da tela de atração
+KEY_R      EQU 'R'         ; reinicia uma nova partida (tratada em poll_key)
+
 ; ---- Ajustes do jogo
-DELAY_UNITS EQU 1           ; atraso de cada passo, em unidades de ~27 mil ciclos (1 = simulação).
-                            ; Na placa, 100 ms = 5 milhões de ciclos = cerca de 186 unidades.
+; DELAY_UNITS controla o tempo de cada passo. Cada unidade ~= 27 mil ciclos de clock.
+; Na placa (50 MHz): 186 ~= 100 ms/passo (ritmo classico e jogavel de Snake).
+; Limite: 1..255 (o contador e carregado com LDI A, imediato de 8 bits).
+; Ao simular no Questa, baixe para 1 (senao cada passo leva segundos de relogio real).
+DELAY_UNITS EQU 186
 WIN_SCORE   EQU 25
 
 ; ---- Variáveis
@@ -57,6 +67,10 @@ CELLCH     EQU 0x4818
 CELLV      EQU 0x4819
 CNT2       EQU 0x481A
 BROW       EQU 0x481B
+STARTF     EQU 0x481C       ; 1 = apertou SPACE na atração (começa o jogo)
+RSTF       EQU 0x481D       ; 1 = apertou R (reinicia a partida)
+SPSAV_LO   EQU 0x481E       ; SP do monitor salvo na entrada (para Q/RET)
+SPSAV_HI   EQU 0x481F
 
 MAP        EQU 0x4900
 SX         EQU 0x4A00
@@ -65,8 +79,201 @@ SY         EQU 0x4A20
 ; =====================================================================================
         ORG 0x4000
 
-start:  LDI A,0
+; =====================================================================================
+; Ponto de entrada. O monitor chega aqui via "CALL GOTRAMP" (um JMP), então a pilha
+; tem só o endereço de retorno para o monitor em 0x5FFE/0x5FFF, com SP = 0x5FFE.
+; Fixamos SP nesse valor em cada (re)início para que R possa saltar para "start" de
+; qualquer profundidade de sub-rotina sem vazar a pilha, e o RET final (Q) volte certo.
+; =====================================================================================
+boot:   LDI SP,0x5FFE           ; posição da pilha logo após o CALL do monitor
+        JMP attract
+
+; =====================================================================================
+; Tela de atração: uma cobra anda sozinha em direção pseudoaleatória, virando ao bater
+; na parede. Mostra "APERTE SPACE". SPACE inicia o jogo; Q volta ao SO.
+; Reusa o anel de segmentos (SX/SY), o mapa e as rotinas de desenho do jogo.
+; =====================================================================================
+attract:
+        LDI A,0
+        STA TAILI
+        STA STARTF
         STA QUITF
+        STA DIRY
+        LDI A,1
+        STA DIRX                ; começa indo para a direita
+        LDI A,0xFF
+        STA HEADI               ; o primeiro push_head vai para o índice 0
+        LDI A,0x3C
+        STA RND                 ; semente da demo (diferente da semente do jogo)
+        ; limpa o mapa (256 bytes)
+        LDI HL,MAP
+        LDI A,0
+        STA CNT2
+at_clr: LDI A,0
+        STA (HL)
+        INC HL
+        LDA CNT2
+        LDI B,1
+        SUB
+        STA CNT2
+        JNZ at_clr
+        ; tela
+        LDI HL,txt_clear
+        CALL SYS_PUTS
+        CALL draw_border
+        ; cobra inicial de 3 segmentos: (6,8) (7,8) cabeça (8,8)
+        LDI A,8
+        STA CY
+        LDI A,6
+        STA CX
+        CALL push_head
+        LDI A,'o'
+        CALL draw_cell
+        LDI A,7
+        STA CX
+        CALL push_head
+        LDI A,'o'
+        CALL draw_cell
+        LDI A,8
+        STA CX
+        STA HX
+        STA HY
+        CALL push_head
+        LDI A,'@'
+        CALL draw_cell
+        ; mensagem "APERTE SPACE"
+        LDI A,20
+        STA ROWV
+        LDI A,1
+        STA COLV
+        CALL goto
+        LDI HL,txt_press
+        CALL SYS_PUTS
+
+; ---- laço da atração: um passo "demo" por tick
+at_loop:
+        CALL delay              ; espera e lê o teclado (seta STARTF/QUITF/RSTF)
+        LDA QUITF
+        LDI B,0
+        CMP
+        JNZ at_sair             ; Q: volta ao SO
+        LDA STARTF
+        LDI B,0
+        CMP
+        JNZ start               ; SPACE: começa o jogo de verdade
+        ; nova cabeça = cabeça + direção atual
+        LDA HX
+        LDB DIRX
+        ADD
+        STA NX
+        LDA HY
+        LDB DIRY
+        ADD
+        STA NY
+        ; bateu na parede? (coordenada >= 16; o -1 vira 255, também >= 16)
+        LDA NX
+        LDI B,16
+        CMP
+        JC at_vira              ; NX >= 16: fora
+        LDA NY
+        LDI B,16
+        CMP
+        JC at_vira              ; NY >= 16: fora
+        JMP at_anda
+at_vira:
+        CALL at_new_dir         ; escolhe uma direção aleatória válida
+        JMP at_loop             ; recalcula no próximo tick, sem desenhar fora
+at_anda:
+        ; move o corpo pelo anel: apaga a cauda e empilha a nova cabeça
+        CALL remove_tail
+        LDA HX                  ; a cabeça antiga vira corpo
+        STA CX
+        LDA HY
+        STA CY
+        LDI A,'o'
+        CALL draw_cell
+        LDA NX                  ; nova cabeça
+        STA HX
+        STA CX
+        LDA NY
+        STA HY
+        STA CY
+        CALL push_head
+        LDI A,'@'
+        CALL draw_cell
+        JMP at_loop
+at_sair:
+        LDI HL,txt_sair
+        CALL SYS_PUTS
+        RET                     ; volta ao monitor
+
+; at_new_dir: sorteia uma direção (cima/baixo/esq/dir) que não leve de imediato para
+; fora da arena a partir da cabeça atual (HX,HY). Tenta até achar uma válida.
+at_new_dir:
+        CALL rand_step
+        LDA RND
+        LDI B,0x03
+        AND                     ; 0..3 -> uma das quatro direções
+        STA TMP1
+        LDI B,0
+        CMP
+        JZ and_up
+        LDA TMP1
+        LDI B,1
+        CMP
+        JZ and_down
+        LDA TMP1
+        LDI B,2
+        CMP
+        JZ and_left
+        ; 3 -> direita
+and_right:
+        LDA HX
+        LDI B,15
+        CMP
+        JZ at_new_dir           ; já na borda direita: tenta de novo
+        LDI A,1
+        STA DIRX
+        LDI A,0
+        STA DIRY
+        RET
+and_left:
+        LDA HX
+        LDI B,0
+        CMP
+        JZ at_new_dir           ; já na borda esquerda
+        LDI A,0xFF
+        STA DIRX
+        LDI A,0
+        STA DIRY
+        RET
+and_up:
+        LDA HY
+        LDI B,0
+        CMP
+        JZ at_new_dir           ; já no topo
+        LDI A,0
+        STA DIRX
+        LDI A,0xFF
+        STA DIRY
+        RET
+and_down:
+        LDA HY
+        LDI B,15
+        CMP
+        JZ at_new_dir           ; já embaixo
+        LDI A,0
+        STA DIRX
+        LDI A,1
+        STA DIRY
+        RET
+
+; =====================================================================================
+start:  LDI SP,0x5FFE           ; pilha limpa a cada partida (permite R de qualquer lugar)
+        LDI A,0
+        STA QUITF
+        STA RSTF
+        STA STARTF
         STA SCORE
         STA TAILI
         STA DIRY
@@ -123,6 +330,10 @@ loop:   CALL delay              ; espera (e lê as teclas)
         LDI B,0
         CMP
         JNZ sair
+        LDA RSTF
+        LDI B,0
+        CMP
+        JNZ start               ; R: reinicia a partida imediatamente
         CALL apply_dir
         ; nova cabeça = cabeça + direção
         LDA HX
@@ -206,7 +417,7 @@ fim_jogo:
         CALL SYS_PUTS
         LDA SCORE
         CALL put_dec
-        JMP sair
+        JMP end_wait
 venceu: LDI A,21
         STA ROWV
         LDI A,1
@@ -214,6 +425,29 @@ venceu: LDI A,21
         CALL goto
         LDI HL,txt_win
         CALL SYS_PUTS
+
+; end_wait: tela final. Mostra a dica e espera R (nova partida) ou Q (volta ao SO).
+end_wait:
+        LDI A,0
+        STA RSTF
+        STA QUITF
+        LDI A,22
+        STA ROWV
+        LDI A,1
+        STA COLV
+        CALL goto
+        LDI HL,txt_again
+        CALL SYS_PUTS
+ew_loop:
+        CALL poll_key
+        LDA RSTF
+        LDI B,0
+        CMP
+        JNZ start               ; R: nova partida
+        LDA QUITF
+        LDI B,0
+        CMP
+        JZ ew_loop              ; nada ainda: continua esperando
 sair:   LDI HL,txt_sair
         CALL SYS_PUTS
         RET                     ; volta ao monitor
@@ -369,6 +603,12 @@ pk_cmp: LDI B,'W'
         LDI B,'Q'
         CMP
         JZ pk_q
+        LDI B,KEY_R
+        CMP
+        JZ pk_r
+        LDI B,KEY_SPACE
+        CMP
+        JZ pk_space
         RET
 pk_w:   LDI A,0
         STA PENDX
@@ -392,6 +632,13 @@ pk_d:   LDI A,1
         RET
 pk_q:   LDI A,1
         STA QUITF
+        RET
+pk_r:   LDI A,1                 ; R: pede reinício de partida
+        STA RSTF
+        RET
+pk_space:
+        LDI A,1                 ; SPACE: pede início (só a atração observa STARTF)
+        STA STARTF
 pk_fim: RET
 
 ; delay: espera DELAY_UNITS * 256 voltas, consultando o teclado a cada volta.
@@ -569,4 +816,6 @@ txt_clear: DB 27, "[2J", 27, "[?25l", 0     ; limpa a tela e esconde o cursor
 txt_score: DB "Pontos: ", 0
 txt_fim:   DB "FIM DE JOGO! pontos: ", 0
 txt_win:   DB "VOCE VENCEU!", 0
+txt_press: DB "APERTE SPACE   (Q sai)", 0     ; tela de atração
+txt_again: DB "R reinicia   Q volta ao sistema", 0
 txt_sair:  DB 27, "[?25h", 27, "[23;1H", 0  ; mostra o cursor e vai para baixo da tela
