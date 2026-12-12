@@ -14,6 +14,8 @@ A ROM e a RAM têm leitura registrada com latência de um ciclo. A RAM não é i
 
 ## E/S
 
+A tabela inclui os registros dos blocos opcionais para manter a especificação do HDL completa. Na montagem física serão usados UART, GPIO e painel frontal; `PS2_*`, `AUDIO` e `VIDEO_CTRL` não terão conectores ou componentes externos.
+
 | Endereço | Registro | Uso |
 |---|---|---|
 | `0xF000` | `UART_DATA` | lê byte recebido ou envia byte quando escrita |
@@ -27,6 +29,6 @@ A ROM e a RAM têm leitura registrada com latência de um ciclo. A RAM não é i
 
 A leitura de `UART_DATA` limpa `RX_VALID` e o erro de enquadramento. A leitura de `PS2_DATA` limpa `PS2_VALID` e o erro do receptor. Cada acesso deve durar um ciclo.
 
-## VRAM e vídeo
+## VRAM e vídeo opcionais
 
-O vídeo usa `0x8000` como início da tela. O caractere na coluna `c` e linha `l` está em `0x8000 + l × 40 + c`. A tela tem 40×30 caracteres em VGA 640×480, com cada célula ampliando uma fonte 8×8 para 16×16 pixels.
+A VRAM e o gerador de vídeo existem no HDL para simulação e futuras variantes, mas não fazem parte da montagem física planejada. Quando o perfil de vídeo é habilitado, o vídeo usa `0x8000` como início da tela. O caractere na coluna `c` e linha `l` está em `0x8000 + l × 40 + c`. A tela tem 40×30 caracteres em VGA 640×480, com cada célula ampliando uma fonte 8×8 para 16×16 pixels.

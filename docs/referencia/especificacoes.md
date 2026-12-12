@@ -13,25 +13,27 @@
 | Flags | `Z`, `C`, `N`, `V` |
 | Interrupções | não implementadas |
 
-## Memória e vídeo
+## Memória e blocos opcionais do HDL
+
+A montagem física usa ROM, RAM, UART, GPIO e painel frontal. VRAM, vídeo VGA, PS/2 e áudio permanecem descritos abaixo porque estão implementados no HDL, mas não serão montados.
 
 | Recurso | Capacidade / formato |
 |---|---|
 | ROM | 4 KiB × 8 |
 | RAM | 8 KiB × 8 |
-| VRAM | 2 KiB × 8 |
-| Texto VGA | 40×30 caracteres em 640×480 |
-| Fonte | glifos 8×8 ampliados 2× |
+| VRAM | 2 KiB × 8; **opcional no HDL** |
+| Texto VGA | 40×30 caracteres em 640×480; **opcional no HDL** |
+| Fonte | glifos 8×8 ampliados 2×; **opcional no HDL** |
 
 ## E/S
 
 | Recurso | Implementação |
 |---|---|
-| UART | TX/RX, padrão do topo 50 MHz / 9600 baud |
-| GPIO | 8 bits de entrada e 8 bits de saída |
-| PS/2 | receptor de scancode set 2, dados brutos |
-| Áudio | saída de 8 bits para DAC R-2R |
-| Painel | MAR 16 bits, dados 8 bits, estado 4 bits e HALT |
+| UART | TX/RX, padrão do topo 50 MHz / 9600 baud; **montagem física** |
+| GPIO | 8 bits de entrada e 8 bits de saída; **montagem física** |
+| PS/2 | receptor de scancode set 2, dados brutos; **opcional no HDL** |
+| Áudio | saída de 8 bits para DAC R-2R; **opcional no HDL** |
+| Painel | MAR 16 bits, dados 8 bits, estado 4 bits e HALT; **montagem física** |
 
 ## Síntese registrada
 

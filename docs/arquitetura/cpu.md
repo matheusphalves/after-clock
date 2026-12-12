@@ -23,4 +23,4 @@ O opcode determina o número de bytes da instrução pelos dois bits mais altos:
 
 ## Limites atuais
 
-A implementação não possui interrupções, multiplicação, soma nativa de 16 bits ou FIFO para UART/PS/2. Programas que precisam desses recursos fazem polling e usam laços com `INC HL`/`DEC HL`.
+A implementação não possui interrupções, multiplicação, soma nativa de 16 bits ou FIFO para UART/PS/2. O receptor PS/2 existe no HDL como opção, mas não será instalado na montagem física. Programas que precisam desses recursos fazem polling e usam laços com `INC HL`/`DEC HL`.

@@ -19,5 +19,5 @@
 | **ROM** | Memória somente leitura usada para o programa inicial. |
 | **SP** | Ponteiro de pilha. |
 | **UART** | Interface serial assíncrona usada pelo terminal. |
-| **VGA** | Saída de vídeo; o projeto gera texto 640×480. |
-| **VRAM** | RAM de vídeo em `0x8000–0x87FF`. |
+| **VGA** | Saída de vídeo opcional no HDL; o bloco gera texto 640×480. |
+| **VRAM** | RAM de vídeo opcional em `0x8000–0x87FF`. |

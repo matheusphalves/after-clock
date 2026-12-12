@@ -1,5 +1,9 @@
 # Perguntas frequentes
 
+## A montagem física terá VGA, teclado PS/2 ou áudio?
+
+Não. A montagem física terá CPU, memória, UART, GPIO e painel frontal. VGA de texto, PS/2 e áudio continuam implementados no HDL e documentados como blocos opcionais para simulação ou futuras variantes.
+
 ## Qual CPU é a oficial?
 
 A v2. O topo `hw/after_clock_hw_top.vhd` instancia `hw/v2/cpu_system_v2.vhd`. A v1 continua compilável e testada como plano B.

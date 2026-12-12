@@ -2,7 +2,7 @@
 
 ## Projeto principal
 
-Abra `hw/after-clock-hw.qpf` no Quartus Prime Lite 25.1. O topo é `after_clock_hw_top` e inclui a CPU v2, periféricos e a ROM de autoteste `v2/memory/rom_image_pkg.vhd`.
+Abra `hw/after-clock-hw.qpf` no Quartus Prime Lite 25.1. O topo é `after_clock_hw_top` e inclui a CPU v2, UART, GPIO, painel e a ROM de autoteste `v2/memory/rom_image_pkg.vhd`. As portas de VGA, PS/2 e áudio permanecem no HDL, mas não fazem parte da montagem física planejada.
 
 ```bash
 cd hw
@@ -35,4 +35,4 @@ A gravação JTAG perde-se ao desligar a placa. A geração de `.pof` e o uso da
 
 ## Pinagem
 
-A maior parte da pinagem da placa está nos `.qsf`. O painel frontal e alguns sinais de expansão usam conectores compartilhados com periféricos da placa. Confira `notes/pinagem-placa.md` e o esquemático antes de fazer conexões.
+As atribuições de pinos existentes nos `.qsf` podem incluir portas opcionais herdadas do topo HDL. Elas não significam que VGA, PS/2 ou áudio serão montados. Antes da compilação final da montagem física, use apenas a pinagem de UART, GPIO e painel frontal e mantenha as portas opcionais sem conexão externa.

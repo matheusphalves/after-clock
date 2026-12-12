@@ -1,6 +1,6 @@
 # After Clock
 
-O **After Clock** é um computador de 8 bits construído do zero em VHDL para FPGA. O projeto combina uma CPU própria, memória mapeada, periféricos seriais, vídeo VGA de texto, teclado PS/2, áudio e um painel frontal para acompanhar o ciclo de máquina.
+O **After Clock** é um computador de 8 bits construído do zero em VHDL para FPGA. A montagem física combina uma CPU própria, memória mapeada, UART, GPIO e um painel frontal para acompanhar o ciclo de máquina. O HDL também implementa, como blocos opcionais, vídeo VGA de texto, teclado PS/2 e áudio; esses três blocos não fazem parte da montagem física planejada.
 
 A implementação documentada aqui é a **CPU v2**, em `hw/v2/`. Ela tem dados de 8 bits, endereços de 16 bits, pilha, ponteiro `HL` e instruções de 1 a 3 bytes. A CPU v1 continua no repositório como plano B.
 

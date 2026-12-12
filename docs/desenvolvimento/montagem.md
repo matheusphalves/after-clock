@@ -21,4 +21,4 @@ Use resistor em série com cada LED e confira a polaridade: os LEDs da placa pri
 1. Rode `hw/bringup/run_sim.sh` e o projeto de bring-up.
 2. Sintetize e programe o kit com o autoteste.
 3. Teste reset, clock, UART e LEDs.
-4. Só então monte o painel e conecte VGA, PS/2 e áudio.
+4. Só então monte o painel frontal e conecte a UART/GPIO conforme o esquema.

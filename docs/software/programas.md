@@ -26,8 +26,8 @@ python3 sw/tools/build_sistema.py --saida /tmp/after-clock-build
 
 A listagem do sistema fica em `/tmp/after-clock-build/sistema.lst`.
 
-## Snake e vídeo
+## Snake e o perfil opcional de vídeo
 
-A CPU escreve códigos de caracteres na VRAM em `0x8000–0x84AF`. O vídeo oferece ASCII e glifos próprios para elementos do jogo. A sincronização pode usar o bit `VBLANK` de `VIDEO_CTRL`, lido por polling.
+O arquivo `sw/examples/snake.asm` depende da VRAM e do gerador de vídeo implementados no HDL. Ele permanece no repositório como exemplo de uma variante opcional, mas não faz parte da demonstração física planejada, que usa UART, GPIO e painel frontal.
 
 A implementação atual deve ser validada pelos testbenches VHDL em `hw/v2/` e pelos scripts do sistema em `sw/sistema/`.

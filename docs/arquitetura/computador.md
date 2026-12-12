@@ -20,11 +20,12 @@ ROM/RAM/VRAM/E/S -> barramento de dados -> A, B, IR, PC, ULA
 - datapath da CPU;
 - unidade de controle e `step_control`;
 - decodificador de endereços;
-- ROM, RAM e VRAM;
-- UART, GPIO, PS/2, áudio e controle de vídeo;
-- painel frontal.
+- ROM e RAM usadas pela montagem física;
+- UART e GPIO;
+- painel frontal;
+- VRAM, vídeo, PS/2 e áudio como blocos opcionais do HDL, fora da montagem física planejada.
 
-`hw/after_clock_hw_top.vhd` acrescenta a adaptação elétrica da placa: sincronização do reset, reset de energização de 16 ciclos, polaridade dos LEDs, entradas de teclas/chaves e conversão de `vga_rgb` para os três pinos VGA.
+`hw/after_clock_hw_top.vhd` acrescenta a adaptação elétrica da placa: sincronização do reset, reset de energização de 16 ciclos, polaridade dos LEDs, entradas de teclas/chaves e conexão do painel frontal. O mesmo topo ainda possui portas para VGA, PS/2 e áudio porque esses blocos continuam implementados no HDL; essas portas não serão conectadas na montagem física planejada.
 
 ## Temporização
 
