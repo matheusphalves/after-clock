@@ -1,0 +1,85 @@
+site_name: After Clock
+site_description: Computador de 8 bits em VHDL, CPU v2, FPGA e software
+site_author: Projeto Garagem IFSP
+
+# A documentação publicada é a fonte Markdown em docs/.
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Usar tema escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Usar tema claro
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Início:
+      - Introdução: index.md
+      - Visão geral do projeto: getting-started/visao-geral.md
+      - Objetivos e recursos: getting-started/objetivos-recursos.md
+      - Instalação e requisitos: getting-started/instalacao.md
+  - Arquitetura:
+      - Arquitetura do computador: arquitetura/computador.md
+      - Barramento do sistema: arquitetura/barramento.md
+      - Organização da memória: arquitetura/memoria.md
+      - Arquitetura da CPU: arquitetura/cpu.md
+  - Componentes de hardware:
+      - Contador de programa (PC): hardware/pc.md
+      - Registrador de endereço de memória (MAR): hardware/mar.md
+      - Registradores: hardware/registradores.md
+      - Unidade lógico-aritmética (ULA): hardware/ula.md
+      - RAM: hardware/ram.md
+      - Unidade de controle: hardware/controle.md
+      - Clock: hardware/clock.md
+  - ISA:
+      - Formato das instruções: isa/formato.md
+      - Códigos de operação: isa/opcodes.md
+      - Modos de endereçamento: isa/enderecamento.md
+      - Ciclo de execução: isa/ciclo.md
+  - Software:
+      - Montador: software/montador.md
+      - Bootloader: software/bootloader.md
+      - Sistema operacional: software/sistema-operacional.md
+      - Programas e exemplos: software/programas.md
+  - Desenvolvimento:
+      - Roteiro: desenvolvimento/roteiro.md
+      - Montagem do hardware: desenvolvimento/montagem.md
+      - Logisim Evolution: desenvolvimento/logisim.md
+      - Implementação na FPGA: desenvolvimento/fpga.md
+      - Contribuição: desenvolvimento/contribuicao.md
+  - Referência:
+      - Glossário: referencia/glossario.md
+      - Especificações técnicas: referencia/especificacoes.md
+      - Perguntas frequentes: referencia/faq.md
+
+extra:
+  generator: false
+
+copyright: Projeto Garagem (IFSP)
