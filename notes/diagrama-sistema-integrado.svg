@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1020" viewBox="0 0 1500 1020" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="aA" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#10316b"/></marker>
+    <marker id="aD" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b3261e"/></marker>
+    <marker id="aC" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8a8a8a"/></marker>
+  </defs>
+  <style>
+    .title   { font-size: 25px; font-weight: 700; fill: #1a1a1a; }
+    .subtitle{ font-size: 14px; fill: #555; }
+    .reg16   { fill: #eaf1ff; stroke: #10316b; stroke-width: 2; }
+    .data8   { fill: #fdeceb; stroke: #b3261e; stroke-width: 2; }
+    .ctrlb   { fill: #f2f2f2; stroke: #555; stroke-width: 2; }
+    .mem     { fill: #eafaef; stroke: #0a7d2c; stroke-width: 2; }
+    .ser     { fill: #fff6e5; stroke: #b58100; stroke-width: 2; }
+    .bname   { font-size: 15px; font-weight: 700; fill: #10316b; }
+    .bname2  { font-size: 15px; font-weight: 700; fill: #b3261e; }
+    .bnameg  { font-size: 15px; font-weight: 700; fill: #0a7d2c; }
+    .bsub    { font-size: 11px; fill: #777; }
+    .addrw   { stroke: #10316b; stroke-width: 2.5; fill: none; }
+    .dataw   { stroke: #b3261e; stroke-width: 2.5; fill: none; }
+    .ctrlw   { stroke: #9a9a9a; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+    .wl      { font-size: 11px; fill: #333; }
+    .band    { font-size: 13px; font-weight: 700; fill: #999; }
+    .legend  { font-size: 13px; fill: #333; }
+    .note    { font-size: 12px; fill: #666; }
+  </style>
+
+  <rect x="0" y="0" width="1500" height="1020" fill="#fafafa"/>
+  <text x="40" y="40" class="title">After Clock v2 — sistema integrado (I/O serial)</text>
+  <text x="40" y="62" class="subtitle">Faixa de cima = caminho do ENDEREÇO (fluxo só para a direita). Faixa de baixo = DBUS com os blocos de dados. Coluna da direita = controle.</text>
+
+  <!-- Legend -->
+  <g transform="translate(1120,34)">
+    <line x1="0" y1="2" x2="34" y2="2" class="addrw" marker-end="url(#aA)"/><text x="42" y="6" class="legend">endereço [16]</text>
+    <line x1="0" y1="22" x2="34" y2="22" class="dataw" marker-end="url(#aD)"/><text x="42" y="26" class="legend">dado [8] (DBUS)</text>
+    <line x1="0" y1="42" x2="34" y2="42" class="ctrlw" marker-end="url(#aC)"/><text x="42" y="46" class="legend">controle (FSM)</text>
+  </g>
+
+  <!-- band separators -->
+  <text x="46" y="96" class="band">▼ CAMINHO DE ENDEREÇO (16 bits)</text>
+  <line x1="40" y1="104" x2="1140" y2="104" stroke="#ddd" stroke-width="1"/>
+
+  <!-- ===== ADDRESS BAND (y ~ 120..330) ===== -->
+  <!-- Pointer registers column -->
+  <rect class="reg16" x="60"  y="130" width="104" height="40"/><text x="112" y="155" text-anchor="middle" class="bname">PC</text>
+  <rect class="reg16" x="60"  y="180" width="104" height="40"/><text x="112" y="205" text-anchor="middle" class="bname">HL</text>
+  <rect class="reg16" x="60"  y="230" width="104" height="40"/><text x="112" y="255" text-anchor="middle" class="bname">SP</text>
+  <rect class="reg16" x="60"  y="280" width="104" height="40"/><text x="112" y="300" text-anchor="middle" class="bname">IR.imm16</text>
+  <text x="112" y="315" text-anchor="middle" class="bsub">(do IR)</text>
+
+  <!-- ADDR_MUX -->
+  <rect class="reg16" x="250" y="170" width="120" height="120"/>
+  <text x="310" y="226" text-anchor="middle" class="bname">ADDR_MUX</text>
+  <text x="310" y="244" text-anchor="middle" class="bsub">escolhe 1</text>
+
+  <!-- MAR -->
+  <rect class="reg16" x="450" y="195" width="110" height="70"/>
+  <text x="505" y="226" text-anchor="middle" class="bname">MAR</text>
+  <text x="505" y="244" text-anchor="middle" class="bsub">balcão único</text>
+
+  <!-- DECODER -->
+  <rect class="reg16" x="640" y="190" width="150" height="80"/>
+  <text x="715" y="220" text-anchor="middle" class="bname">DECODIFICADOR</text>
+  <text x="715" y="238" text-anchor="middle" class="bsub">bits altos → liga 1</text>
+  <text x="715" y="254" text-anchor="middle" class="bsub">rom_ce/ram_ce/io_sel</text>
+
+  <!-- Memories column -->
+  <rect class="mem" x="870" y="128" width="170" height="54"/>
+  <text x="955" y="152" text-anchor="middle" class="bnameg">ROM 4 KB</text>
+  <text x="955" y="170" text-anchor="middle" class="bsub">0x0000-0x0FFF · usa [11:0]</text>
+
+  <rect class="mem" x="870" y="202" width="170" height="54"/>
+  <text x="955" y="226" text-anchor="middle" class="bnameg">RAM 8 KB</text>
+  <text x="955" y="244" text-anchor="middle" class="bsub">0x4000-0x5FFF · usa [12:0]</text>
+
+  <rect class="mem" x="870" y="276" width="170" height="58"/>
+  <text x="955" y="300" text-anchor="middle" class="bnameg">E/S (UART, GPIO)</text>
+  <text x="955" y="318" text-anchor="middle" class="bsub">0xF000-0xF007 · mar[2:0]</text>
+
+  <!-- address wires: registers -> ADDR_MUX (merge cleanly) -->
+  <path class="addrw" d="M164,150 L210,150 L210,200 L248,200" marker-end="url(#aA)"/>
+  <path class="addrw" d="M164,200 L190,200 L190,220 L248,220" marker-end="url(#aA)"/>
+  <path class="addrw" d="M164,250 L190,250 L190,240 L248,240" marker-end="url(#aA)"/>
+  <path class="addrw" d="M164,300 L210,300 L210,260 L248,260" marker-end="url(#aA)"/>
+  <!-- ADDR_MUX -> MAR -> DECODER -->
+  <path class="addrw" d="M370,230 L448,230" marker-end="url(#aA)"/><text x="392" y="222" class="wl">mar_in</text>
+  <path class="addrw" d="M560,230 L638,230" marker-end="url(#aA)"/><text x="580" y="222" class="wl">mar_addr</text>
+  <!-- DECODER/MAR broadcast same mar_addr to 3 targets via a vertical bus at x=830 -->
+  <path class="addrw" d="M790,230 L830,230" marker-end="url(#aA)"/>
+  <line class="addrw" x1="830" y1="155" x2="830" y2="305"/>
+  <path class="addrw" d="M830,155 L868,155" marker-end="url(#aA)"/>
+  <path class="addrw" d="M830,229 L868,229" marker-end="url(#aA)"/>
+  <path class="addrw" d="M830,305 L868,305" marker-end="url(#aA)"/>
+  <text x="812" y="124" class="wl" text-anchor="middle">mesmo endereço</text>
+
+  <!-- vertical channel: memories data DOWN to DBUS (dedicated lane at x=1070) -->
+  <path class="dataw" d="M1040,155 L1070,155 L1070,560" marker-end="url(#aD)"/>
+  <path class="dataw" d="M1040,229 L1070,229" />
+  <path class="dataw" d="M1040,305 L1070,305" />
+  <text x="1078" y="430" class="wl">rom_data /</text>
+  <text x="1078" y="446" class="wl">ram_data /</text>
+  <text x="1078" y="462" class="wl">io_rdata</text>
+
+  <!-- ===== DATA BAND ===== -->
+  <text x="46" y="536" class="band">▼ CAMINHO DE DADO — DBUS (8 bits)</text>
+  <line x1="40" y1="544" x2="1140" y2="544" stroke="#ddd" stroke-width="1"/>
+
+  <!-- DBUS horizontal bar -->
+  <rect x="150" y="560" width="920" height="36" fill="#fdeceb" stroke="#b3261e" stroke-width="2.5"/>
+  <text x="610" y="583" text-anchor="middle" class="bname2">DBUS (8 bits)  — uma só fonte por ciclo, escolhida pelo BUS_MUX</text>
+
+  <!-- blocks hanging below the DBUS, evenly spaced -->
+  <!-- BUS_MUX (left, feeds the bus) -->
+  <rect class="data8" x="150" y="650" width="170" height="150"/>
+  <text x="235" y="676" text-anchor="middle" class="bname2">BUS_MUX</text>
+  <text x="235" y="694" text-anchor="middle" class="bsub">escolhe 1 de 9</text>
+  <text x="235" y="712" text-anchor="middle" class="bsub">pc_lo, pc_hi, A, ULA,</text>
+  <text x="235" y="728" text-anchor="middle" class="bsub">rom_data, ram_data,</text>
+  <text x="235" y="744" text-anchor="middle" class="bsub">io_rdata, imm_lo</text>
+  <text x="235" y="766" text-anchor="middle" class="bsub">(controle: bus_sel)</text>
+
+  <rect class="data8" x="390" y="650" width="110" height="70"/><text x="445" y="690" text-anchor="middle" class="bname2">A [8]</text>
+  <rect class="data8" x="390" y="740" width="110" height="60"/><text x="445" y="775" text-anchor="middle" class="bname2">B [8]</text>
+  <rect class="data8" x="560" y="690" width="130" height="80"/>
+  <text x="625" y="722" text-anchor="middle" class="bname2">ULA</text>
+  <text x="625" y="740" text-anchor="middle" class="bsub">result + flags</text>
+  <rect class="data8" x="750" y="650" width="150" height="90"/>
+  <text x="825" y="678" text-anchor="middle" class="bname2">IR</text>
+  <text x="825" y="696" text-anchor="middle" class="bsub">opcode · imm_lo</text>
+  <text x="825" y="714" text-anchor="middle" class="bsub">imm16 (-&gt; ADDR_MUX)</text>
+
+  <!-- vertical connections to the DBUS bar, each in its own column (no crossings) -->
+  <path class="dataw" d="M235,650 L235,598" marker-end="url(#aD)"/><text x="240" y="620" class="wl">dbus</text>
+  <path class="dataw" d="M445,650 L445,598" marker-end="url(#aD)"/>
+  <path class="dataw" d="M470,740 L470,598" marker-end="url(#aD)"/>
+  <path class="dataw" d="M625,690 L625,598" marker-end="url(#aD)"/>
+  <path class="dataw" d="M825,650 L825,598" marker-end="url(#aD)"/>
+
+  <!-- A,B feed ULA (local, short) -->
+  <path class="dataw" d="M500,680 L530,680 L530,712 L558,712" marker-end="url(#aD)"/>
+  <path class="dataw" d="M500,770 L530,770 L530,748 L558,748" marker-end="url(#aD)"/>
+
+  <!-- memories data lane joins DBUS from the right -->
+  <path class="dataw" d="M1070,560 L1070,578 L1072,578" />
+  <path class="dataw" d="M1070,578 L1070,578" />
+  <path class="dataw" d="M1070,560 L1070,598 L1068,598" marker-end="url(#aD)"/>
+
+  <!-- RAM write path: DBUS -> RAM.data_in, routed on far right lane x=1095 (separate from read lane) -->
+  <path class="dataw" d="M1055,596 L1095,596 L1095,229 L1042,229" marker-end="url(#aD)"/>
+  <text x="1100" y="360" class="wl">DBUS →</text>
+  <text x="1100" y="376" class="wl">RAM.data_in</text>
+  <text x="1100" y="392" class="wl">(STA/PUSH)</text>
+
+  <!-- imm16 from IR up to ADDR_MUX, routed on left-vertical lane x=40 to avoid crossings -->
+  <path class="addrw" d="M750,668 L40,668 L40,240 L58,240" marker-end="url(#aA)"/>
+  <text x="48" y="500" class="wl">IR.imm16 -&gt; ADDR_MUX</text>
+  <text x="48" y="516" class="wl">(destino de LDA/JMP/CALL)</text>
+
+  <!-- ===== CONTROL COLUMN (right) ===== -->
+  <text x="1180" y="96" class="band">CONTROLE</text>
+  <rect class="ctrlb" x="1180" y="130" width="280" height="250"/>
+  <text x="1320" y="162" text-anchor="middle" class="bname" fill="#333">UNIDADE DE CONTROLE</text>
+  <text x="1320" y="180" text-anchor="middle" class="bsub">control_unit_v2 (FSM, 12 estados)</text>
+  <line x1="1200" y1="196" x2="1440" y2="196" stroke="#ccc"/>
+  <text x="1200" y="218" class="bsub">entra:</text>
+  <text x="1210" y="236" class="bsub">ir_opcode, alu_flags,</text>
+  <text x="1210" y="252" class="bsub">rom_ce/ram_ce/io_sel</text>
+  <text x="1200" y="278" class="bsub">sai (liga a cada ciclo):</text>
+  <text x="1210" y="296" class="bsub">addr_sel -&gt; ADDR_MUX</text>
+  <text x="1210" y="312" class="bsub">bus_sel -&gt; BUS_MUX</text>
+  <text x="1210" y="328" class="bsub">load_* -&gt; PC/IR/A/B/HL/SP</text>
+  <text x="1210" y="344" class="bsub">mem_read/write -&gt; memórias</text>
+  <text x="1210" y="360" class="bsub">alu_op, flags_write -&gt; ULA</text>
+
+  <rect class="ctrlb" x="1180" y="410" width="280" height="70"/>
+  <text x="1320" y="438" text-anchor="middle" class="bname" fill="#333">step_control</text>
+  <text x="1320" y="458" text-anchor="middle" class="bsub">ce congela a CU (passo a passo)</text>
+
+  <!-- control bus: single trunk down the right edge, branches left (dashed) -->
+  <line class="ctrlw" x1="1320" y1="380" x2="1320" y2="410"/>
+  <path class="ctrlw" d="M1180,300 L1150,300 L1150,250 L310,250 L310,170" marker-end="url(#aC)"/>
+  <text x="400" y="244" class="wl">addr_sel</text>
+  <path class="ctrlw" d="M1180,340 L1130,340 L1130,470 L235,470 L235,648" marker-end="url(#aC)"/>
+  <text x="300" y="464" class="wl">bus_sel, load_*, mem_rd/wr, alu_op</text>
+  <path class="ctrlw" d="M870,300 L840,300 L840,340 L1178,340" marker-end="url(#aC)"/>
+  <text x="845" y="332" class="wl">*_ce -&gt; CU</text>
+
+  <!-- ===== SERIAL ===== -->
+  <rect class="ser" x="870" y="410" width="170" height="60"/>
+  <text x="955" y="436" text-anchor="middle" class="bname" fill="#8a6100">SERIAL (UART)</text>
+  <text x="955" y="454" text-anchor="middle" class="bsub">uart_tx / uart_rx &lt;-&gt; notebook</text>
+  <path class="dataw" d="M955,334 L955,408" marker-end="url(#aD)"/>
+  <text x="1046" y="392" class="wl">E/S &lt;-&gt; serial</text>
+
+  <text x="40" y="958" class="note">Regra de ouro: só o MAR fala com as memórias. PC/HL/SP/IMM16 -&gt; ADDR_MUX -&gt; MAR. O decodificador usa os bits ALTOS p/ ligar uma memória; a memória usa os bits BAIXOS p/ a posição.</text>
+  <text x="40" y="980" class="note">Montagem física = Fase 1: entrada/saída pela SERIAL (UART). VRAM/VGA são fase 2 opcional e não aparecem aqui. clk/reset omitidos para não poluir.</text>
+</svg>

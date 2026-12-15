@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="930" viewBox="0 0 1400 930" role="img" aria-labelledby="title desc">
+  <title id="title">Arquitetura v2 do After Clock</title>
+  <desc id="desc">Caminhos de endereçamento e dados e ciclo de busca e execução.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#456b8c"/></marker>
+    <style>
+      .panel{fill:#f7fafc;stroke:#9aaabd;stroke-width:2}.title{font:700 24px sans-serif;fill:#203040}
+      .box{fill:#e7f0f7;stroke:#456b8c;stroke-width:2;rx:8}.mem{fill:#eef4e8;stroke:#58734c;stroke-width:2;rx:8}
+      .ctrl{fill:#fff0d6;stroke:#9b7136;stroke-width:2;rx:8}.txt{font:16px sans-serif;fill:#203040;text-anchor:middle;dominant-baseline:middle}
+      .small{font:14px sans-serif;fill:#405466;text-anchor:middle;dominant-baseline:middle}.line{stroke:#456b8c;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#9b7136;stroke-width:2;fill:none;stroke-dasharray:7 5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <rect class="panel" x="20" y="20" width="1360" height="245"/>
+  <text class="title" x="45" y="58">Caminho de endereçamento: qual posição será acessada?</text>
+  <rect class="box" x="55" y="82" width="145" height="34"/><text class="txt" x="127" y="99">PC · 16 bits</text>
+  <rect class="box" x="55" y="124" width="145" height="34"/><text class="txt" x="127" y="141">HL · 16 bits</text>
+  <rect class="box" x="55" y="166" width="145" height="34"/><text class="txt" x="127" y="183">SP · 16 bits</text>
+  <rect class="box" x="55" y="208" width="145" height="34"/><text class="txt" x="127" y="225">Imediato · IR</text>
+  <rect class="ctrl" x="355" y="130" width="180" height="75"/><text class="txt" x="445" y="159">ADDR_MUX</text><text class="small" x="445" y="184">ADDR_SEL</text>
+  <rect class="box" x="615" y="130" width="135" height="75"/><text class="txt" x="682" y="159">MAR</text><text class="small" x="682" y="184">endereço 16 bits</text>
+  <rect class="ctrl" x="830" y="130" width="190" height="75"/><text class="txt" x="925" y="159">Decodificador</text><text class="small" x="925" y="184">seleciona um alvo</text>
+  <rect class="mem" x="1100" y="72" width="220" height="42"/><text class="txt" x="1210" y="93">ROM · 0x0000–0x0FFF</text>
+  <rect class="mem" x="1100" y="122" width="220" height="42"/><text class="txt" x="1210" y="143">RAM · 0x4000–0x5FFF</text>
+  <rect class="mem" x="1100" y="172" width="220" height="42"/><text class="txt" x="1210" y="193">VRAM · 0x8000–0x87FF</text>
+  <rect class="mem" x="1100" y="222" width="220" height="42"/><text class="txt" x="1210" y="243">E/S · 0xF000–0xF007</text>
+  <path class="line" d="M200 99 H285 V150 H355"/><path class="line" d="M200 141 H300 V165 H355"/><path class="line" d="M200 183 H315 V180 H355"/><path class="line" d="M200 225 H330 V195 H355"/>
+  <path class="line" d="M535 167 H615"/><path class="line" d="M750 167 H830"/><path class="line" d="M1020 167 H1060 V93 H1100"/><path class="line" d="M1060 143 H1100"/><path class="line" d="M1060 193 H1100"/><path class="line" d="M1060 243 H1100"/>
+
+  <rect class="panel" x="20" y="285" width="1360" height="245"/>
+  <text class="title" x="45" y="323">Caminho de dados: qual byte circula?</text>
+  <rect class="mem" x="55" y="365" width="140" height="40"/><text class="txt" x="125" y="385">ROM</text>
+  <rect class="mem" x="55" y="415" width="140" height="40"/><text class="txt" x="125" y="435">RAM</text>
+  <rect class="mem" x="55" y="465" width="140" height="40"/><text class="txt" x="125" y="485">VRAM / E/S</text>
+  <rect class="ctrl" x="270" y="400" width="180" height="70"/><text class="txt" x="360" y="428">BUS_MUX</text><text class="small" x="360" y="451">BUS_SEL</text>
+  <rect class="box" x="520" y="400" width="180" height="70"/><text class="txt" x="610" y="428">DBUS</text><text class="small" x="610" y="451">8 bits</text>
+  <rect class="box" x="800" y="340" width="130" height="38"/><text class="txt" x="865" y="359">A</text>
+  <rect class="box" x="800" y="400" width="130" height="38"/><text class="txt" x="865" y="419">B</text>
+  <rect class="box" x="800" y="460" width="130" height="38"/><text class="txt" x="865" y="479">IR</text>
+  <rect class="ctrl" x="1010" y="350" width="180" height="80"/><text class="txt" x="1100" y="378">ULA</text><text class="small" x="1100" y="404">A + B / flags</text>
+  <rect class="box" x="1010" y="460" width="180" height="38"/><text class="txt" x="1100" y="479">PC / cargas</text>
+  <rect class="ctrl" x="1215" y="400" width="125" height="38"/><text class="txt" x="1277" y="419">Painel</text>
+  <path class="line" d="M195 385 H270"/><path class="line" d="M195 435 H270"/><path class="line" d="M195 485 H270"/><path class="line" d="M450 435 H520"/>
+  <path class="line" d="M700 435 H750 V359 H800"/><path class="line" d="M750 419 H800"/><path class="line" d="M750 479 H800"/>
+  <path class="line" d="M930 359 H970 V378 H1010"/><path class="line" d="M930 419 H1010"/>
+  <path class="line" d="M1010 419 H960 V515 H610"/>
+  <path class="dash" d="M700 435 H1160 V419 H1215"/><path class="dash" d="M750 479 H960 V479 H1010"/>
+
+  <rect class="panel" x="20" y="550" width="1360" height="340"/>
+  <text class="title" x="45" y="588">Busca, decodificação e execução</text>
+  <rect class="box" x="70" y="680" width="145" height="58"/><text class="txt" x="142" y="709">PC</text><text class="small" x="142" y="728">próxima instrução</text>
+  <rect class="ctrl" x="290" y="680" width="170" height="58"/><text class="txt" x="375" y="709">ADDR_MUX → MAR</text><text class="small" x="375" y="728">ADDR_SEL</text>
+  <rect class="ctrl" x="535" y="680" width="155" height="58"/><text class="txt" x="612" y="709">Leitura</text><text class="small" x="612" y="728">S_RD / memória</text>
+  <rect class="box" x="765" y="680" width="155" height="58"/><text class="txt" x="842" y="709">BUS_MUX → IR</text><text class="small" x="842" y="728">S_LD</text>
+  <rect class="ctrl" x="995" y="680" width="175" height="58"/><text class="txt" x="1082" y="709">FSM / CU</text><text class="small" x="1082" y="728">S_DEC / S_EXEC</text>
+  <rect class="box" x="1245" y="680" width="95" height="58"/><text class="txt" x="1292" y="709">Ação</text><text class="small" x="1292" y="728">ULA / salto</text>
+  <path class="line" d="M215 709 H290"/><path class="line" d="M460 709 H535"/><path class="line" d="M690 709 H765"/><path class="line" d="M920 709 H995"/><path class="line" d="M1170 709 H1245"/>
+  <path class="dash" d="M1082 738 V820 H375 V738"/><text class="small" x="730" y="846">A unidade de controle escolhe endereços, fontes do DBUS e registradores de destino</text>
+</svg>

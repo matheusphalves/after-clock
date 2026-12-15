@@ -28,7 +28,7 @@ Com `after_clock_sistema.sof` carregado via JTAG, feche o `minicom` e execute:
 
 ```bash
 cd /home/math/dev/ifsp/after-clock
-sed 's/^DELAY_UNITS[[:space:]]\+EQU[[:space:]]\+1/DELAY_UNITS EQU 186/' \
+sed 's/^DELAY_UNITS[[:space:]]\+EQU[[:space:]]\+[0-9]\+/DELAY_UNITS EQU 186/' \
   sw/games/after_quest/after_quest.asm > /tmp/after_quest_fpga.asm
 python3 sw/tools/send_uart.py \
   /tmp/after_quest_fpga.asm \

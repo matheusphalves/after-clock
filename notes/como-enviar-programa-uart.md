@@ -60,7 +60,7 @@ O programa chama a BIOS pelos endereços fixos e termina com `RET`, devolvendo o
 O `DELAY_UNITS = 1` do arquivo original foi escolhido para a simulação. Na placa de 50 MHz, ele deixa o jogo rápido demais. Para o primeiro teste físico, crie uma cópia temporária com `DELAY_UNITS = 186`:
 
 ```bash
-sed 's/^DELAY_UNITS[[:space:]]\+EQU[[:space:]]\+1/DELAY_UNITS EQU 186/' \
+sed 's/^DELAY_UNITS[[:space:]]\+EQU[[:space:]]\+[0-9]\+/DELAY_UNITS EQU 186/' \
   sw/examples/snake.asm > /tmp/snake_fpga.asm
 ```
 

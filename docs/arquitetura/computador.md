@@ -1,17 +1,57 @@
 # Arquitetura do computador
 
-A CPU v2 e os periféricos compartilham um sistema síncrono de 50 MHz. O caminho de dados usa sinais internos e multiplexadores, não tristates dentro da FPGA.
+A CPU v2 e os periféricos compartilham um sistema síncrono de 50 MHz. O desenho abaixo separa os dois caminhos que você deve acompanhar ao estudar a máquina:
 
-```text
-PC/HL/SP/imediato -> multiplexador de endereço -> MAR -> decodificador
-                                      |                 |-> ROM
-                                      |                 |-> RAM
-                                      |                 |-> VRAM
-                                      |                 `-> E/S
-                                      `
-ROM/RAM/VRAM/E/S -> barramento de dados -> A, B, IR, PC, ULA
-                                           `-> painel frontal
-```
+- **caminho de endereço:** escolhe *qual posição* será acessada;
+- **caminho de dados:** transporta *o byte* que foi lido, calculado ou escrito.
+
+A organização segue a ideia das duas zonas do desenho arquitetural do Draw.io: **endereçamento** de um lado e
+**dados/controle** do outro. Dentro da FPGA não há barramento elétrico *three-state*: os sinais são combinados por
+multiplexadores e habilitações.
+
+## Caminho de endereçamento
+
+![Diagrama da arquitetura v2: endereçamento, dados e ciclo de busca](../assets/arquitetura-caminhos.svg)
+
+O `MAR` é o último registrador do caminho. Ele mantém o endereço estável para que o decodificador escolha ROM,
+RAM, VRAM ou E/S. O `MAR` não guarda o dado lido: ele guarda apenas o endereço.
+
+### O que pode alimentar o multiplexador
+
+- `PC`: busca a próxima instrução;
+- `HL`: acessos indiretos, como `LDA (HL)`;
+- `SP`: operações de pilha;
+- imediato de 16 bits do `IR`: saltos, chamadas e endereços absolutos.
+
+A unidade de controle escolhe uma dessas fontes por meio do `ADDR_SEL`. Depois, o `MAR` captura o resultado.
+
+## Caminho de dados
+
+
+
+O `DBUS` não é um fio que todos os blocos dirigem ao mesmo tempo. O `BUS_MUX` escolhe uma única fonte por ciclo.
+As cargas (`load_a`, `load_b`, `load_opcode`, `pc_load` etc.) dizem qual registrador captura o byte na borda do
+clock. O painel observa o valor do barramento; ele não participa da execução.
+
+A ULA recebe `A` e `B`, calcula operações como `ADD`, `SUB`, `AND` ou `SHL`, e coloca o resultado de volta entre as
+fontes possíveis do `DBUS`. As flags `Z`, `C`, `N` e `V` ficam no caminho de controle e influenciam os saltos
+condicionais.
+
+## Como os dois caminhos se encontram
+
+
+
+Esse ciclo explica o primeiro ciclo após o reset:
+
+1. `PC = 0x0000` entra no `ADDR_MUX`;
+2. o resultado é capturado pelo `MAR`;
+3. o decodificador seleciona a ROM;
+4. a ROM devolve o byte da instrução pelo `DBUS` no ciclo seguinte;
+5. o `IR` captura o opcode;
+6. a FSM decide se deve buscar mais bytes ou executar.
+
+A leitura é registrada. Por isso uma busca não é apenas “PC lê ROM”: ela passa por `MAR`, pedido de leitura, resposta
+memorizada e captura no `IR`. Esse detalhe aparece no rastreio como `S_MAR → S_RD → S_LD`.
 
 ## Topo
 

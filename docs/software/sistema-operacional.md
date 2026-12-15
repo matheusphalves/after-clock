@@ -6,6 +6,30 @@ O sistema operacional é um monitor em assembly que roda na RAM. O código-fonte
 
 O bootloader copia o monitor de `0x0700–0x0E08` na ROM para `0x5100` na RAM e transfere o controle. O monitor então mostra o prompt pela UART.
 
+## Conectar ao terminal serial
+
+Com o cabo USB–RS232 conectado, o Fedora identifica a porta como `/dev/ttyUSB0`. O sistema usa **9600 baud, 8N1**: oito bits, sem paridade e um bit de parada.
+
+Abra o terminal com:
+
+```bash
+minicom -D /dev/ttyUSB0 -b 9600 -8 -o
+```
+
+Para salvar uma captura da sessão:
+
+```bash
+minicom -D /dev/ttyUSB0 -b 9600 -8 -o \
+  -C /tmp/after_clock_uart.log
+```
+
+Depois que o `minicom` abrir, pressione e solte RESET. O bootloader deve mostrar o teste da RAM, a cópia do SO
+para `0x5100` e o prompt `> `.
+
+Para sair do `minicom`, pressione `Ctrl-A`, depois `X`, e confirme com `Y`.
+
+Não deixe `minicom` aberto ao mesmo tempo que `sw/tools/send_uart.py`, pois os dois programas tentariam usar a mesma porta. A programação da FPGA deve ser feita antes pelo `.sof` via JTAG; não use AS/flash para este teste.
+
 ## Comandos
 
 | Comando | Função |

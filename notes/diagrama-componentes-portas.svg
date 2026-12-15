@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1120" viewBox="0 0 1480 1120" font-family="DejaVu Sans, Arial, sans-serif">
+  <style>
+    .title   { font-size: 26px; font-weight: 700; fill: #1a1a1a; }
+    .subtitle{ font-size: 14px; fill: #555; }
+    .block   { fill: #ffffff; stroke: #333; stroke-width: 2; rx: 8; }
+    .bname   { font-size: 16px; font-weight: 700; fill: #10316b; }
+    .bfile   { font-size: 11px; fill: #888; font-style: italic; }
+    .inlbl   { font-size: 12px; fill: #0a7d2c; }
+    .outlbl  { font-size: 12px; fill: #b3261e; }
+    .section { font-size: 13px; font-weight: 700; fill: #444; }
+    .legend  { font-size: 13px; fill: #333; }
+    .pin-in  { fill: #0a7d2c; }
+    .pin-out { fill: #b3261e; }
+    .note    { font-size: 11px; fill: #666; }
+  </style>
+
+  <rect x="0" y="0" width="1480" height="1120" fill="#fafafa"/>
+  <text x="40" y="44" class="title">After Clock v2 — portas de cada componente</text>
+  <text x="40" y="66" class="subtitle">Entradas à esquerda (verde ◄) · Saídas à direita (► vermelho) · largura dos sinais entre [ ]. Fonte: arquivos em hw/v2/.</text>
+
+  <!-- Legend -->
+  <g transform="translate(1040,34)">
+    <circle cx="8" cy="8" r="6" class="pin-in"/><text x="22" y="12" class="legend">entrada</text>
+    <circle cx="110" cy="8" r="6" class="pin-out"/><text x="124" y="12" class="legend">saída</text>
+    <text x="0" y="34" class="note">[16] = 16 bits · [8] = 8 bits · [n] = n bits · [1] = 1 bit</text>
+  </g>
+
+  <!-- ============ ROW 1 ============ -->
+  <text x="40" y="104" class="section">DATAPATH — registradores de endereço (16 bits)</text>
+
+  <!-- PC -->
+  <g transform="translate(40,120)">
+    <rect class="block" x="0" y="0" width="300" height="170"/>
+    <text x="150" y="26" text-anchor="middle" class="bname">PC — program_counter16</text>
+    <text x="150" y="42" text-anchor="middle" class="bfile">cpu/program_counter16.vhd</text>
+    <!-- inputs -->
+    <circle cx="6" cy="64" r="4" class="pin-in"/><text x="14" y="68" class="inlbl">clk, reset</text>
+    <circle cx="6" cy="82" r="4" class="pin-in"/><text x="14" y="86" class="inlbl">inc [1]  (PC+1)</text>
+    <circle cx="6" cy="100" r="4" class="pin-in"/><text x="14" y="104" class="inlbl">load16 [1] + load16_value [16]</text>
+    <circle cx="6" cy="118" r="4" class="pin-in"/><text x="14" y="122" class="inlbl">load_lo / load_hi [1]</text>
+    <circle cx="6" cy="136" r="4" class="pin-in"/><text x="14" y="140" class="inlbl">load_byte [8]</text>
+    <!-- outputs -->
+    <circle cx="294" cy="100" r="4" class="pin-out"/><text x="286" y="104" text-anchor="end" class="outlbl">pc_value [16] ►</text>
+  </g>
+
+  <!-- HL -->
+  <g transform="translate(360,120)">
+    <rect class="block" x="0" y="0" width="260" height="170"/>
+    <text x="130" y="26" text-anchor="middle" class="bname">HL — register_hl</text>
+    <text x="130" y="42" text-anchor="middle" class="bfile">cpu/register_hl.vhd</text>
+    <circle cx="6" cy="68" r="4" class="pin-in"/><text x="14" y="72" class="inlbl">clk, reset</text>
+    <circle cx="6" cy="90" r="4" class="pin-in"/><text x="14" y="94" class="inlbl">load16 [1] + value16 [16]</text>
+    <circle cx="6" cy="112" r="4" class="pin-in"/><text x="14" y="116" class="inlbl">inc / dec [1]</text>
+    <circle cx="254" cy="100" r="4" class="pin-out"/><text x="246" y="104" text-anchor="end" class="outlbl">hl [16] ►</text>
+  </g>
+
+  <!-- SP -->
+  <g transform="translate(640,120)">
+    <rect class="block" x="0" y="0" width="260" height="170"/>
+    <text x="130" y="26" text-anchor="middle" class="bname">SP — stack_pointer</text>
+    <text x="130" y="42" text-anchor="middle" class="bfile">cpu/stack_pointer.vhd</text>
+    <circle cx="6" cy="68" r="4" class="pin-in"/><text x="14" y="72" class="inlbl">clk, reset (→ 0x6000)</text>
+    <circle cx="6" cy="90" r="4" class="pin-in"/><text x="14" y="94" class="inlbl">load16 [1] + value16 [16]</text>
+    <circle cx="6" cy="112" r="4" class="pin-in"/><text x="14" y="116" class="inlbl">inc / dec [1]</text>
+    <circle cx="254" cy="100" r="4" class="pin-out"/><text x="246" y="104" text-anchor="end" class="outlbl">sp [16] ►</text>
+  </g>
+
+  <!-- ADDR_MUX -->
+  <g transform="translate(920,120)">
+    <rect class="block" x="0" y="0" width="300" height="170"/>
+    <text x="150" y="26" text-anchor="middle" class="bname">ADDR_MUX — addr_mux</text>
+    <text x="150" y="42" text-anchor="middle" class="bfile">cpu/addr_mux.vhd (combinacional)</text>
+    <circle cx="6" cy="64" r="4" class="pin-in"/><text x="14" y="68" class="inlbl">addr_sel [2] (PC/HL/SP/IMM)</text>
+    <circle cx="6" cy="82" r="4" class="pin-in"/><text x="14" y="86" class="inlbl">pc [16]</text>
+    <circle cx="6" cy="100" r="4" class="pin-in"/><text x="14" y="104" class="inlbl">hl [16]</text>
+    <circle cx="6" cy="118" r="4" class="pin-in"/><text x="14" y="122" class="inlbl">sp [16]</text>
+    <circle cx="6" cy="136" r="4" class="pin-in"/><text x="14" y="140" class="inlbl">imm16 [16]</text>
+    <circle cx="294" cy="100" r="4" class="pin-out"/><text x="286" y="104" text-anchor="end" class="outlbl">addr_out [16] ►</text>
+  </g>
+
+  <!-- ============ ROW 2 ============ -->
+  <text x="40" y="330" class="section">DATAPATH — MAR, IR, registradores de dados (8 bits) e ULA</text>
+
+  <!-- MAR -->
+  <g transform="translate(40,346)">
+    <rect class="block" x="0" y="0" width="260" height="150"/>
+    <text x="130" y="26" text-anchor="middle" class="bname">MAR — mem_address_reg16</text>
+    <text x="130" y="42" text-anchor="middle" class="bfile">cpu/memory_address_register16.vhd</text>
+    <circle cx="6" cy="70" r="4" class="pin-in"/><text x="14" y="74" class="inlbl">clk, reset</text>
+    <circle cx="6" cy="92" r="4" class="pin-in"/><text x="14" y="96" class="inlbl">mar_load [1]</text>
+    <circle cx="6" cy="114" r="4" class="pin-in"/><text x="14" y="118" class="inlbl">mar_in [16]</text>
+    <circle cx="254" cy="92" r="4" class="pin-out"/><text x="246" y="96" text-anchor="end" class="outlbl">mar_addr [16] ►</text>
+  </g>
+
+  <!-- IR -->
+  <g transform="translate(320,346)">
+    <rect class="block" x="0" y="0" width="280" height="150"/>
+    <text x="140" y="26" text-anchor="middle" class="bname">IR — instruction_register3</text>
+    <text x="140" y="42" text-anchor="middle" class="bfile">cpu/instruction_register3.vhd</text>
+    <circle cx="6" cy="66" r="4" class="pin-in"/><text x="14" y="70" class="inlbl">clk, reset</text>
+    <circle cx="6" cy="86" r="4" class="pin-in"/><text x="14" y="90" class="inlbl">load_opcode/_imm_lo/_imm_hi [1]</text>
+    <circle cx="6" cy="106" r="4" class="pin-in"/><text x="14" y="110" class="inlbl">instruction_data [8] (do DBUS)</text>
+    <circle cx="274" cy="78" r="4" class="pin-out"/><text x="266" y="82" text-anchor="end" class="outlbl">opcode [8] ►</text>
+    <circle cx="274" cy="100" r="4" class="pin-out"/><text x="266" y="104" text-anchor="end" class="outlbl">imm_lo [8] ►</text>
+    <circle cx="274" cy="122" r="4" class="pin-out"/><text x="266" y="126" text-anchor="end" class="outlbl">imm16 [16] ►</text>
+  </g>
+
+  <!-- A / B -->
+  <g transform="translate(620,346)">
+    <rect class="block" x="0" y="0" width="230" height="150"/>
+    <text x="115" y="26" text-anchor="middle" class="bname">A, B — register_a/b</text>
+    <text x="115" y="42" text-anchor="middle" class="bfile">cpu/register_a.vhd, register_b.vhd</text>
+    <circle cx="6" cy="70" r="4" class="pin-in"/><text x="14" y="74" class="inlbl">clk, reset</text>
+    <circle cx="6" cy="92" r="4" class="pin-in"/><text x="14" y="96" class="inlbl">load_a / load_b [1]</text>
+    <circle cx="6" cy="114" r="4" class="pin-in"/><text x="14" y="118" class="inlbl">a_in / b_in [8] (do DBUS)</text>
+    <circle cx="224" cy="92" r="4" class="pin-out"/><text x="216" y="96" text-anchor="end" class="outlbl">a_value / b_value [8] ►</text>
+  </g>
+
+  <!-- ALU -->
+  <g transform="translate(870,346)">
+    <rect class="block" x="0" y="0" width="350" height="150"/>
+    <text x="175" y="26" text-anchor="middle" class="bname">ULA — alu_v2</text>
+    <text x="175" y="42" text-anchor="middle" class="bfile">cpu/alu_v2.vhd (result comb., flags registradas)</text>
+    <circle cx="6" cy="64" r="4" class="pin-in"/><text x="14" y="68" class="inlbl">a_value [8], b_value [8]</text>
+    <circle cx="6" cy="84" r="4" class="pin-in"/><text x="14" y="88" class="inlbl">alu_op [3]</text>
+    <circle cx="6" cy="104" r="4" class="pin-in"/><text x="14" y="108" class="inlbl">clk, clear</text>
+    <circle cx="6" cy="124" r="4" class="pin-in"/><text x="14" y="128" class="inlbl">flags_write [1]</text>
+    <circle cx="344" cy="78" r="4" class="pin-out"/><text x="336" y="82" text-anchor="end" class="outlbl">result [8] ►</text>
+    <circle cx="344" cy="110" r="4" class="pin-out"/><text x="336" y="114" text-anchor="end" class="outlbl">flag_zero/carry/negative/overflow [1] ►</text>
+  </g>
+
+  <!-- ============ ROW 3 ============ -->
+  <text x="40" y="536" class="section">BARRAMENTO E CONTROLE</text>
+
+  <!-- BUS_MUX -->
+  <g transform="translate(40,552)">
+    <rect class="block" x="0" y="0" width="300" height="196"/>
+    <text x="150" y="26" text-anchor="middle" class="bname">BUS_MUX — bus_mux_v2</text>
+    <text x="150" y="42" text-anchor="middle" class="bfile">cpu/bus_mux_v2.vhd (combinacional)</text>
+    <circle cx="6" cy="62" r="4" class="pin-in"/><text x="14" y="66" class="inlbl">bus_sel [4] (escolhe 1 das 9)</text>
+    <circle cx="6" cy="80" r="4" class="pin-in"/><text x="14" y="84" class="inlbl">pc_lo [8], pc_hi [8]</text>
+    <circle cx="6" cy="98" r="4" class="pin-in"/><text x="14" y="102" class="inlbl">a_value [8], alu_res [8]</text>
+    <circle cx="6" cy="116" r="4" class="pin-in"/><text x="14" y="120" class="inlbl">rom_data [8], ram_data [8]</text>
+    <circle cx="6" cy="134" r="4" class="pin-in"/><text x="14" y="138" class="inlbl">io_rdata [8]</text>
+    <circle cx="6" cy="152" r="4" class="pin-in"/><text x="14" y="156" class="inlbl">imm_lo [8]</text>
+    <circle cx="294" cy="108" r="4" class="pin-out"/><text x="286" y="112" text-anchor="end" class="outlbl">dbus [8] ►</text>
+  </g>
+
+  <!-- CONTROL UNIT -->
+  <g transform="translate(360,552)">
+    <rect class="block" x="0" y="0" width="420" height="196"/>
+    <text x="210" y="26" text-anchor="middle" class="bname">UNIDADE DE CONTROLE — control_unit_v2 (FSM)</text>
+    <text x="210" y="42" text-anchor="middle" class="bfile">cpu/control_unit_v2.vhd — 12 estados</text>
+    <circle cx="6" cy="62" r="4" class="pin-in"/><text x="14" y="66" class="inlbl">clk, reset, ce [1]</text>
+    <circle cx="6" cy="80" r="4" class="pin-in"/><text x="14" y="84" class="inlbl">ir_opcode [8]</text>
+    <circle cx="6" cy="98" r="4" class="pin-in"/><text x="14" y="102" class="inlbl">alu_flags [4]</text>
+    <circle cx="6" cy="116" r="4" class="pin-in"/><text x="14" y="120" class="inlbl">rom_ce/ram_ce/io_sel [1]</text>
+    <circle cx="414" cy="60" r="4" class="pin-out"/><text x="406" y="64" text-anchor="end" class="outlbl">pc_inc/load16/load_lo/load_hi ►</text>
+    <circle cx="414" cy="78" r="4" class="pin-out"/><text x="406" y="82" text-anchor="end" class="outlbl">mar_load, addr_sel [2] ►</text>
+    <circle cx="414" cy="96" r="4" class="pin-out"/><text x="406" y="100" text-anchor="end" class="outlbl">load_opcode/_imm_lo/_imm_hi ►</text>
+    <circle cx="414" cy="114" r="4" class="pin-out"/><text x="406" y="118" text-anchor="end" class="outlbl">load_a, load_b, alu_op [3], flags_write ►</text>
+    <circle cx="414" cy="132" r="4" class="pin-out"/><text x="406" y="136" text-anchor="end" class="outlbl">hl/sp: load16, inc, dec ►</text>
+    <circle cx="414" cy="150" r="4" class="pin-out"/><text x="406" y="154" text-anchor="end" class="outlbl">mem_read, mem_write, bus_sel [4] ►</text>
+    <circle cx="414" cy="168" r="4" class="pin-out"/><text x="406" y="172" text-anchor="end" class="outlbl">instr_boundary, halted, state_code [4] ►</text>
+  </g>
+
+  <!-- STEP CONTROL -->
+  <g transform="translate(800,552)">
+    <rect class="block" x="0" y="0" width="300" height="196"/>
+    <text x="150" y="26" text-anchor="middle" class="bname">PASSO A PASSO — step_control</text>
+    <text x="150" y="42" text-anchor="middle" class="bfile">cpu/step_control.vhd</text>
+    <circle cx="6" cy="66" r="4" class="pin-in"/><text x="14" y="70" class="inlbl">clk, reset</text>
+    <circle cx="6" cy="86" r="4" class="pin-in"/><text x="14" y="90" class="inlbl">run_sw, instr_mode [1]</text>
+    <circle cx="6" cy="106" r="4" class="pin-in"/><text x="14" y="110" class="inlbl">step_btn [1]</text>
+    <circle cx="6" cy="126" r="4" class="pin-in"/><text x="14" y="130" class="inlbl">instr_boundary [1] (da CU)</text>
+    <circle cx="294" cy="96" r="4" class="pin-out"/><text x="286" y="100" text-anchor="end" class="outlbl">ce [1] (congela a CU) ►</text>
+  </g>
+
+  <!-- ============ ROW 4 ============ -->
+  <text x="40" y="792" class="section">MEMÓRIAS E DECODIFICADOR (endereços de 16 bits, dados de 8 bits)</text>
+
+  <!-- DECODER -->
+  <g transform="translate(40,808)">
+    <rect class="block" x="0" y="0" width="300" height="180"/>
+    <text x="150" y="26" text-anchor="middle" class="bname">DECODIFICADOR — address_decoder_v2</text>
+    <text x="150" y="42" text-anchor="middle" class="bfile">memory/address_decoder_v2.vhd (comb.)</text>
+    <circle cx="6" cy="70" r="4" class="pin-in"/><text x="14" y="74" class="inlbl">mar_addr [16] (bits altos)</text>
+    <circle cx="6" cy="92" r="4" class="pin-in"/><text x="14" y="96" class="inlbl">mem_read [1]</text>
+    <circle cx="6" cy="114" r="4" class="pin-in"/><text x="14" y="118" class="inlbl">mem_write [1]</text>
+    <circle cx="294" cy="76" r="4" class="pin-out"/><text x="286" y="80" text-anchor="end" class="outlbl">rom_ce [1] ►</text>
+    <circle cx="294" cy="100" r="4" class="pin-out"/><text x="286" y="104" text-anchor="end" class="outlbl">ram_ce [1] ►</text>
+    <circle cx="294" cy="124" r="4" class="pin-out"/><text x="286" y="128" text-anchor="end" class="outlbl">io_sel [1] ►</text>
+  </g>
+
+  <!-- ROM -->
+  <g transform="translate(360,808)">
+    <rect class="block" x="0" y="0" width="250" height="180"/>
+    <text x="125" y="26" text-anchor="middle" class="bname">ROM 4 KB — rom_4kx8</text>
+    <text x="125" y="42" text-anchor="middle" class="bfile">memory/rom_4kx8.vhd (síncrona)</text>
+    <circle cx="6" cy="74" r="4" class="pin-in"/><text x="14" y="78" class="inlbl">clk</text>
+    <circle cx="6" cy="96" r="4" class="pin-in"/><text x="14" y="100" class="inlbl">rom_ce [1]</text>
+    <circle cx="6" cy="118" r="4" class="pin-in"/><text x="14" y="122" class="inlbl">mar_addr [16] (usa [11:0])</text>
+    <circle cx="244" cy="96" r="4" class="pin-out"/><text x="236" y="100" text-anchor="end" class="outlbl">rom_data [8] ►</text>
+    <text x="125" y="160" text-anchor="middle" class="note">dado sai 1 ciclo após o endereço</text>
+  </g>
+
+  <!-- RAM -->
+  <g transform="translate(630,808)">
+    <rect class="block" x="0" y="0" width="270" height="180"/>
+    <text x="135" y="26" text-anchor="middle" class="bname">RAM 8 KB — ram_8kx8</text>
+    <text x="135" y="42" text-anchor="middle" class="bfile">memory/ram_8kx8.vhd (síncrona)</text>
+    <circle cx="6" cy="68" r="4" class="pin-in"/><text x="14" y="72" class="inlbl">clk</text>
+    <circle cx="6" cy="88" r="4" class="pin-in"/><text x="14" y="92" class="inlbl">enable [1] (= ram_ce)</text>
+    <circle cx="6" cy="108" r="4" class="pin-in"/><text x="14" y="112" class="inlbl">write_enabled [1]</text>
+    <circle cx="6" cy="128" r="4" class="pin-in"/><text x="14" y="132" class="inlbl">mar_addr_in [16] (usa [12:0])</text>
+    <circle cx="6" cy="148" r="4" class="pin-in"/><text x="14" y="152" class="inlbl">data_in [8] (do DBUS)</text>
+    <circle cx="264" cy="98" r="4" class="pin-out"/><text x="256" y="102" text-anchor="end" class="outlbl">data_out [8] ►</text>
+  </g>
+
+  <!-- E/S (UART / GPIO) -->
+  <g transform="translate(920,808)">
+    <rect class="block" x="0" y="0" width="300" height="180"/>
+    <text x="150" y="26" text-anchor="middle" class="bname">E-S — io_peripherals_v2</text>
+    <text x="150" y="42" text-anchor="middle" class="bfile">io/io_peripherals_v2.vhd (UART + GPIO)</text>
+    <circle cx="6" cy="68" r="4" class="pin-in"/><text x="14" y="72" class="inlbl">clk, reset</text>
+    <circle cx="6" cy="88" r="4" class="pin-in"/><text x="14" y="92" class="inlbl">io_sel [1]</text>
+    <circle cx="6" cy="108" r="4" class="pin-in"/><text x="14" y="112" class="inlbl">mem_read / mem_write [1]</text>
+    <circle cx="6" cy="128" r="4" class="pin-in"/><text x="14" y="132" class="inlbl">io_addr = mar_addr[2:0] + dbus [8]</text>
+    <circle cx="294" cy="80" r="4" class="pin-out"/><text x="286" y="84" text-anchor="end" class="outlbl">io_rdata [8] ►</text>
+    <circle cx="294" cy="106" r="4" class="pin-out"/><text x="286" y="110" text-anchor="end" class="outlbl">uart_tx, gpio_out ►</text>
+    <text x="150" y="162" text-anchor="middle" class="note">a comunicação com o notebook é por aqui (UART)</text>
+  </g>
+
+  <text x="40" y="1040" class="note">Fase 1 (montagem física): I/O pela SERIAL (UART). A VRAM / vídeo VGA é bloco opcional de fase 2 e NÃO entra nesta montagem — por isso está fora dos diagramas.</text>
+  <text x="40" y="1060" class="note">Os registradores de 16 bits (PC, HL, SP, MAR) guardam ENDEREÇOS; A e B guardam DADOS de 8 bits. Essa é a assimetria central da arquitetura.</text>
+</svg>
