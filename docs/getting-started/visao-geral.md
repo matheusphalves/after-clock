@@ -1,10 +1,51 @@
 # Visão geral do projeto
 
+<div class="grid cards" markdown>
+
+-   :material-bullseye-arrow: __Objetivos e recursos__
+
+    ---
+
+    O que a máquina faz e quais blocos existem no HDL.
+
+    [:octicons-arrow-right-24: Objetivos e recursos](objetivos-recursos.md)
+
+-   :material-download: __Instalação e requisitos__
+
+    ---
+
+    Ferramentas, dependências e primeiros comandos.
+
+    [:octicons-arrow-right-24: Instalação e requisitos](instalacao.md)
+
+-   :material-chip: __Arquitetura__
+
+    ---
+
+    O caminho de dados até os periféricos.
+
+    [:octicons-arrow-right-24: Arquitetura do computador](../arquitetura/computador.md)
+
+</div>
+
 ## O que é
 
 O After Clock é um computador didático: cada bloco importante da máquina aparece no HDL e pode ser observado em simulação ou no painel frontal. A arquitetura foi inspirada no SAP-1, mas a versão atual já inclui endereçamento de 16 bits, sub-rotinas e pilha. A montagem física planejada usa UART, GPIO e painel frontal; vídeo VGA, teclado PS/2 e áudio permanecem implementados no HDL como opções que não serão montadas.
 
 O topo oficial da placa principal é `after_clock_hw_top`, em `hw/after_clock_hw_top.vhd`. Ele instancia `cpu_system_v2` e liga o sistema a um dispositivo Cyclone IV E `EP4CE6E22C8N`, com clock de 50 MHz.
+
+O computador roda na placa RZ-EasyFPGA A2.2 (OMDAZZ):
+
+![Placa FPGA RZ-EasyFPGA A2.2 com o chip Cyclone IV, conectores JTAG, AS, UART e os headers P1/P2](../assets/placa-fpga.jpeg)
+
+Os pontos que você vai usar o tempo todo:
+
+- **JTAG** grava o `.sof`, uma configuração temporária que some ao desligar.
+- **AS** grava o `.pof` na flash, uma configuração permanente que faz o computador iniciar sozinho ao ligar.
+- **UART** (conector DB9) é o terminal: faz o papel de teclado e tela pela serial.
+- **P1 e P2** são os headers onde a placa de expansão com o painel frontal se encaixa.
+- **RESET** reinicia a CPU, levando o `PC` de volta a `0x0000`.
+
 
 ## Estado atual
 

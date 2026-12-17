@@ -1205,40 +1205,6 @@
 					)
 				)
 			)
-		(symbol "Switch:SW_Push"
-			(pin_names (offset 1.016))
-			(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes)
-			(property "Reference" "SW" (at 0 3.81 0) (show_name yes) (effects (font (size 1.27 1.27))))
-			(property "Value" "SW_Push" (at 0 -3.81 0) (show_name yes) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 0 0 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Datasheet" "" (at 0 0 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
-			(symbol "SW_Push_0_1"
-				(circle (center 0 0) (radius 1.27) (stroke (width 0.254) (type default)) (fill (type none)))
-				(line (start -1.27 0) (end 1.27 0) (stroke (width 0.254) (type default)))
-			)
-			(symbol "SW_Push_1_1"
-				(pin passive line (at -2.54 0 0) (length 1.27) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-				(pin passive line (at 2.54 0 180) (length 1.27) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-			)
-		)
-		(symbol "Switch:SW_SPST"
-			(pin_names (offset 1.016))
-			(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes)
-			(property "Reference" "SW" (at 0 3.81 0) (show_name yes) (effects (font (size 1.27 1.27))))
-			(property "Value" "SW_SPST" (at 0 -3.81 0) (show_name yes) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "Button_Switch_THT:SW_SPST_THT" (at 0 0 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Datasheet" "" (at 0 0 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
-			(symbol "SW_SPST_0_1"
-				(line (start -1.27 0) (end 0.8 1.27) (stroke (width 0.254) (type default)))
-				(circle (center -1.27 0) (radius 0.3) (stroke (width 0.254) (type default)) (fill (type none)))
-				(circle (center 1.27 0) (radius 0.3) (stroke (width 0.254) (type default)) (fill (type none)))
-			)
-			(symbol "SW_SPST_1_1"
-				(pin passive line (at -2.54 0 0) (length 1.27) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-				(pin passive line (at 2.54 0 180) (length 1.27) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-			)
-		)
-
 			(embedded_fonts no)
 		)
 		(symbol "Connector_Generic:Conn_02x22_Odd_Even"
@@ -3073,6 +3039,57 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Switch:SW_Push"
+			(pin_names (offset 1.016))
+			(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes)
+			(property "Reference" "SW" (at 0 3.81 0) (show_name yes) (effects (font (size 1.27 1.27))))
+			(property "Value" "SW_Push" (at 0 -3.81 0) (show_name yes) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 0 0 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Datasheet" "" (at 0 0 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+			(symbol "SW_Push_0_1"
+				(circle (center 0 0) (radius 1.27) (stroke (width 0.254) (type default)) (fill (type none)))
+				(polyline (pts (xy -1.27 0) (xy 1.27 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+			)
+			(symbol "SW_Push_1_1"
+				(pin passive line (at -2.54 0 0) (length 1.27) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at 2.54 0 180) (length 1.27) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+			)
+		)
+		(symbol "Switch:SW_SPST"
+			(pin_names (offset 1.016))
+			(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes)
+			(property "Reference" "SW" (at 0 3.81 0) (show_name yes) (effects (font (size 1.27 1.27))))
+			(property "Value" "SW_SPST" (at 0 -3.81 0) (show_name yes) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "Button_Switch_THT:SW_SPST_THT" (at 0 0 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Datasheet" "" (at 0 0 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+			(symbol "SW_SPST_0_1"
+				(polyline (pts (xy -1.27 0) (xy 0.8 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
+				(circle (center -1.27 0) (radius 0.3) (stroke (width 0.254) (type default)) (fill (type none)))
+				(circle (center 1.27 0) (radius 0.3) (stroke (width 0.254) (type default)) (fill (type none)))
+			)
+			(symbol "SW_SPST_1_1"
+				(pin passive line (at -2.54 0 0) (length 1.27) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at 2.54 0 180) (length 1.27) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+			)
+		)
+
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names (offset 1.016))
+			(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes)
+			(property "Reference" "J" (at 2.54 5.08 0) (show_name no) (effects (font (size 1.27 1.27))))
+			(property "Value" "Conn_01x03" (at 2.54 -5.08 0) (show_name no) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "" (at 0 0 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Datasheet" "" (at 0 0 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+			(symbol "Conn_01x03_0_1"
+				(rectangle (start 1.27 3.81) (end 3.81 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))
+			)
+			(symbol "Conn_01x03_1_1"
+				(pin passive line (at -2.54 2.54 0) (length 3.81) (name "Pin_1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at -2.54 0 0) (length 3.81) (name "Pin_2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at -2.54 -2.54 0) (length 3.81) (name "Pin_3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+			)
+		)
+
 	)
 
 
@@ -3492,7 +3509,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "faa68a69-6e7a-409c-96c1-2acd6cff4e97")
+		(uuid "dbcf65ac-9b6f-4bb3-8b24-616b94e3754e")
 		(property "Reference" "R1"
 			(at 90.17 27.94 90)
 			(show_name no)
@@ -3547,10 +3564,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c26c846c-7850-4100-92ca-45d7ea79a8a9")
+			(uuid "5bed825a-071a-48a2-923c-fd17b26473d5")
 		)
 		(pin "2"
-			(uuid "17cf614e-82db-45cf-8a9d-e3280f5adc96")
+			(uuid "387c2831-88a4-4c91-8106-ed63bfd6020a")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -3572,7 +3589,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b094d37b-baa5-4f31-9260-e622780cf972")
+		(uuid "aa9de67a-8d11-4a0f-869d-8b471934a012")
 		(property "Reference" "D1"
 			(at 109.5375 26.67 0)
 			(show_name no)
@@ -3638,10 +3655,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "8d660f7f-aef9-443a-a95a-cf0b3a198b88")
+			(uuid "41ed6905-8595-4109-b37d-d2f9e3bb3f1c")
 		)
 		(pin "1"
-			(uuid "bbb61748-2acd-4172-8a7d-1fb592f61359")
+			(uuid "f33fefd7-f5eb-4a9b-a51e-b702ee3e3050")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -3663,7 +3680,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "ff91f3c2-3fce-4ea9-90db-bb1cbb8c5338")
+		(uuid "62a2d84a-df7d-4f4b-b85f-038c7047e1a7")
 		(property "Reference" "#PWR01"
 			(at 111.76 43.18 0)
 			(hide yes)
@@ -3719,7 +3736,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "af1a4f7a-42f0-47c3-931d-23f9a440b5b1")
+			(uuid "159a4ae3-3223-4fcd-b098-2870cf318e91")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -3738,7 +3755,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c794969e-7a8b-4345-957a-d57b86fc91ab")
+		(uuid "d8262330-5e55-4224-b2b4-63c32359bbae")
 	)
 	(wire
 		(pts
@@ -3748,7 +3765,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0717105e-3480-4b73-b20c-addfdf53a2a0")
+		(uuid "045e0b35-138f-4e6f-b90a-1064b6a6f018")
 	)
 	(label "PANEL_D7"
 		(at 86.36 34.29 90)
@@ -3758,7 +3775,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "717c5182-d792-480d-af0d-d9a8ea043802")
+		(uuid "43593e97-3e05-49c9-bb5b-27d19e8536d5")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -3771,7 +3788,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "9a38a7f5-2392-40d2-8aa8-3ffdb981c047")
+		(uuid "e15505eb-a7a3-4947-b670-c2b802f75d3e")
 		(property "Reference" "R2"
 			(at 90.17 43.18 90)
 			(show_name no)
@@ -3826,10 +3843,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "1bca2c28-3f8e-4e3e-83ad-70a879d0e1d8")
+			(uuid "29ecccc2-4b83-4c11-94a9-7d7a350764a5")
 		)
 		(pin "2"
-			(uuid "d87c689f-c83a-459b-be45-8c491ed8b4d7")
+			(uuid "363b29fc-2724-4bbb-838b-e14c37388482")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -3851,7 +3868,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "77d1787c-251a-4af7-a10c-5e706c037694")
+		(uuid "04156233-8a82-4ef6-9bab-a0bc0e24c3d3")
 		(property "Reference" "D2"
 			(at 109.5375 41.91 0)
 			(show_name no)
@@ -3917,10 +3934,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "c5516c5b-6d88-4a99-a4c3-444282102b2c")
+			(uuid "ccb732bf-d909-4361-914e-9ce554e7b067")
 		)
 		(pin "1"
-			(uuid "9d807dae-e7ca-44af-898e-295cf939e94d")
+			(uuid "1902b876-850c-47d3-aa26-c5a33d276743")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -3942,7 +3959,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a967d369-d393-474d-a1a8-6bdecffa015d")
+		(uuid "387d15e8-62bc-4aa0-956d-9895dbbce53f")
 		(property "Reference" "#PWR02"
 			(at 111.76 58.42 0)
 			(hide yes)
@@ -3998,7 +4015,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "833778b6-9270-4d66-b114-1dfad4f0e828")
+			(uuid "622a3b86-f9b0-4628-8691-9357dc63951a")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4017,7 +4034,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2fdc1dab-d0ec-4c39-ade8-65ce77799bfb")
+		(uuid "0fb78f54-35e3-43b4-800f-37a9a890e49b")
 	)
 	(wire
 		(pts
@@ -4027,7 +4044,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2e737479-2063-4801-a4a8-9b3d0073843b")
+		(uuid "75768ca5-1f9d-494c-874d-32163b792ce6")
 	)
 	(label "PANEL_D6"
 		(at 86.36 49.53 90)
@@ -4037,7 +4054,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ac7b735e-59f6-4a2e-904b-1044c65d4efb")
+		(uuid "01993976-8326-47d6-8322-c9176db9ec29")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -4050,7 +4067,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "0c4ea978-6ba4-42f8-83b4-4e9ce19288d0")
+		(uuid "269ef0ce-9fbe-492c-991b-9a89c63fa52b")
 		(property "Reference" "R3"
 			(at 90.17 58.42 90)
 			(show_name no)
@@ -4105,10 +4122,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ace5d0d1-5ee9-477b-ba7e-2fbecfc918cf")
+			(uuid "af8452d2-e9ea-4e95-a712-338670f2fd7c")
 		)
 		(pin "2"
-			(uuid "9d28769b-6766-432a-8deb-f9621d7bca99")
+			(uuid "2653e1b9-713b-4d80-80d4-139f02706c55")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4130,7 +4147,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f06fd219-cf64-41da-abb4-c060dc9b7aeb")
+		(uuid "facf412d-d0fb-4a33-9413-92cd53a9a042")
 		(property "Reference" "D3"
 			(at 109.5375 57.15 0)
 			(show_name no)
@@ -4196,10 +4213,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "b7ea963b-a819-4eaa-a374-40b31683609b")
+			(uuid "4a351e19-b54d-40dc-8c1d-18d740edf346")
 		)
 		(pin "1"
-			(uuid "3bf1fdfb-6cb9-4fbf-868a-4229990f735f")
+			(uuid "c2603098-4586-4ed3-8511-e9b0892739b8")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4221,7 +4238,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b34c4a60-8b98-46e8-9693-4e1e0a7eb89b")
+		(uuid "d8759480-e9b1-455f-8133-be5512ff35fb")
 		(property "Reference" "#PWR03"
 			(at 111.76 73.66 0)
 			(hide yes)
@@ -4277,7 +4294,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "37e400ca-fc28-4a84-a68c-bb2ce107e62c")
+			(uuid "f1749f77-abff-43a4-8bde-7aa0aaaddabb")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4296,7 +4313,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "befe6f1e-e460-47dd-af2e-68a43593a3c3")
+		(uuid "ddc73fd9-e308-4de0-a775-d3970a90eaff")
 	)
 	(wire
 		(pts
@@ -4306,7 +4323,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ce1d09a3-0889-4ef4-91dc-dba802274dc7")
+		(uuid "af59a243-5154-412e-a880-0a15df492bf1")
 	)
 	(label "PANEL_D5"
 		(at 86.36 64.77 90)
@@ -4316,7 +4333,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9d458f3e-0410-4dbe-a592-f2173ed79e83")
+		(uuid "d565c1ec-6637-43ee-ab0b-70710e712732")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -4329,7 +4346,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "fb37f9d0-949e-4ff4-83ed-eb8d19153d49")
+		(uuid "355fad63-87df-4af8-b9d1-c5261e7ecc13")
 		(property "Reference" "R4"
 			(at 90.17 73.66 90)
 			(show_name no)
@@ -4384,10 +4401,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "eb4c7ab8-2cf0-4082-a65e-568dac1b9827")
+			(uuid "1eab6dfc-7e64-45fa-809b-b71c582b6fb9")
 		)
 		(pin "2"
-			(uuid "503ec852-0ae7-41e2-a22d-4f96d1929751")
+			(uuid "e99a5f3c-27c9-4a3f-b5bb-f2c8a0999e07")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4409,7 +4426,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "49ee5e10-a8fa-46b2-9ecb-19e8947bfbea")
+		(uuid "3a27fc71-8767-4a22-8cb3-fb8edf2819bb")
 		(property "Reference" "D4"
 			(at 109.5375 72.39 0)
 			(show_name no)
@@ -4475,10 +4492,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "be7fdae8-9373-4ae5-8a5c-dc940ad92f71")
+			(uuid "52156d5e-7b76-45cc-98a7-173fb0a29ec1")
 		)
 		(pin "1"
-			(uuid "781da54e-0284-4c60-8664-88b9f9efc305")
+			(uuid "0bc13243-f492-4d17-a3a1-1ca6460215ba")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4500,7 +4517,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "fa591014-1031-43a8-9f4a-e6355fc22f0e")
+		(uuid "434eb011-dcfd-441a-aa68-ce7024ac5ca1")
 		(property "Reference" "#PWR04"
 			(at 111.76 88.9 0)
 			(hide yes)
@@ -4556,7 +4573,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "adfbcaa8-4cb3-46ca-bc8c-1a525cb12d39")
+			(uuid "0af8221b-f926-4474-8a45-526719c8e7ae")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4575,7 +4592,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "92e4f355-ade9-4c73-99ac-fd700bde5396")
+		(uuid "603c82e7-ca61-4281-b9b9-7197a5dd98da")
 	)
 	(wire
 		(pts
@@ -4585,7 +4602,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "53d1bf00-f2cb-4b45-a3f5-c0df6bb160e9")
+		(uuid "31b078b8-67ef-46ef-9742-9091df6cf620")
 	)
 	(label "PANEL_D4"
 		(at 86.36 80.01 90)
@@ -4595,7 +4612,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d7a4ed17-a191-44d0-97b9-15ca58d4a7fa")
+		(uuid "d6bb4da3-99f7-4692-a59b-195e94eabea0")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -4608,7 +4625,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b1e1ee6d-1639-4e3c-8685-3e6242e83dc6")
+		(uuid "201478ac-bee6-4900-a576-5f24632b111d")
 		(property "Reference" "R5"
 			(at 90.17 88.9 90)
 			(show_name no)
@@ -4663,10 +4680,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b749f616-6af9-4248-ac3c-7ae555f8900b")
+			(uuid "cdab683c-3418-4aa9-9b59-8db8cca3fd30")
 		)
 		(pin "2"
-			(uuid "8591caf7-2e4c-4493-93ce-2a99299941fa")
+			(uuid "1eb56456-febb-47ba-bc56-74f481539c21")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4688,7 +4705,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "c3bc0f7d-a77e-4294-8e8f-111b4da99e87")
+		(uuid "d4d6bd27-0b09-42f9-b380-98a77282e1f5")
 		(property "Reference" "D5"
 			(at 109.5375 87.63 0)
 			(show_name no)
@@ -4754,10 +4771,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "68e721d0-c517-4771-9a0e-0f77d83c7da5")
+			(uuid "54ea0a11-e421-4186-9b18-59e5c688b29c")
 		)
 		(pin "1"
-			(uuid "1abba754-293d-4826-9cbb-cea79cf417d8")
+			(uuid "0fd218e7-7259-443f-8faa-0ec82dc1274d")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4779,7 +4796,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "7ed3501c-6a61-40fb-b921-7a5e142adf93")
+		(uuid "ce56f92b-703c-433e-bbaa-f974a7cb0b07")
 		(property "Reference" "#PWR05"
 			(at 111.76 104.14 0)
 			(hide yes)
@@ -4835,7 +4852,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c7c24c2e-04d1-44af-a77a-faa8b5a81403")
+			(uuid "ced136ea-dcca-479c-9b1d-80206100f73e")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4854,7 +4871,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f9beaed5-938c-48bd-9d9c-938149febcbc")
+		(uuid "b085a07d-76a2-424b-a1cf-dd5ca1026ba2")
 	)
 	(wire
 		(pts
@@ -4864,7 +4881,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5914cb46-a411-4dfc-944b-5cd2b7c452f5")
+		(uuid "e3187213-6f22-4b95-942c-274b8f12dd6e")
 	)
 	(label "PANEL_D3"
 		(at 86.36 95.25 90)
@@ -4874,7 +4891,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "40f97246-eabf-4fb5-9f1f-b541a8536fc4")
+		(uuid "7d43e920-7af8-43a4-aef4-e6645f196cdf")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -4887,7 +4904,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "0198e474-4b41-4244-9b41-f5e9ec79545f")
+		(uuid "8ad2e073-ce01-44d4-8613-8c2b640500b1")
 		(property "Reference" "R6"
 			(at 90.17 104.14 90)
 			(show_name no)
@@ -4942,10 +4959,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "8295d72a-6ba2-467d-a93e-e51d42d9e38a")
+			(uuid "b5dbcee8-ca10-44c7-b036-b2ac0fad3497")
 		)
 		(pin "2"
-			(uuid "9e4c648b-64d8-44ff-b834-cbf1c2d41f96")
+			(uuid "61bebe4a-e9ed-42f6-98e3-b69ad0fce1ac")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -4967,7 +4984,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "c037177b-b78b-4f48-8695-5a4bf6d87397")
+		(uuid "5a41259e-377b-4ae1-8a57-bf3fc596f82e")
 		(property "Reference" "D6"
 			(at 109.5375 102.87 0)
 			(show_name no)
@@ -5033,10 +5050,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "adbe6a9a-021f-4758-8a53-8a9b728fb773")
+			(uuid "c8a3b137-44cc-41b2-8cfb-6e5bd7cd8007")
 		)
 		(pin "1"
-			(uuid "4d11f48d-467b-4e44-ad4b-f9245344984c")
+			(uuid "172732c4-b689-4d3b-b9d9-67927244131b")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5058,7 +5075,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "ec102793-6e9d-4832-94d0-35627d965519")
+		(uuid "fec1a26a-d4c0-49d7-a634-d7c9871e468f")
 		(property "Reference" "#PWR06"
 			(at 111.76 119.38 0)
 			(hide yes)
@@ -5114,7 +5131,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1f26aeb2-08f0-48a2-81ff-caee585acbec")
+			(uuid "1ef0d52f-0c0b-4555-8436-e54f23f0cf04")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5133,7 +5150,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4852a57f-9d61-49fd-9bc4-6ac383c266e4")
+		(uuid "d01ea62a-1e94-4fd0-8363-9da0e2c6eb05")
 	)
 	(wire
 		(pts
@@ -5143,7 +5160,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "860b3a1c-9ea2-40c5-a014-f68ea3c800e3")
+		(uuid "48d973c6-1816-4871-b023-8891bdadc147")
 	)
 	(label "PANEL_D2"
 		(at 86.36 110.49 90)
@@ -5153,7 +5170,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bef768b1-f306-48dc-870b-837b87ea6c89")
+		(uuid "0af6f0e8-51cb-4c79-8143-415ef6fc193b")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5166,7 +5183,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "004d8d8b-dc33-4212-800a-42f005bd530f")
+		(uuid "4037b553-aa04-4c22-a14b-3beb6247024a")
 		(property "Reference" "R7"
 			(at 90.17 119.38 90)
 			(show_name no)
@@ -5221,10 +5238,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "df9d85d3-5863-4b5b-8cd5-5837e49ebe68")
+			(uuid "e7db5b1b-5341-425d-90a1-591170a4cb87")
 		)
 		(pin "2"
-			(uuid "c1ebeb76-270f-46fb-9007-752aa575836b")
+			(uuid "f8526e4c-e285-415b-9c07-d3d21135a0cc")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5246,7 +5263,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "dcc4db77-ef7c-4408-a779-6212e104dfe3")
+		(uuid "86ae46bb-3c22-4494-b04c-1c1a74c771cc")
 		(property "Reference" "D7"
 			(at 109.5375 118.11 0)
 			(show_name no)
@@ -5312,10 +5329,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "d8117d5f-7809-4d91-b4d2-965b6f384a6e")
+			(uuid "50aec72a-eef7-4f88-ad14-6872bd60736d")
 		)
 		(pin "1"
-			(uuid "0151b914-76fa-43bc-8e78-a1a004c27736")
+			(uuid "6e27ebe2-130d-4039-b4f9-b2a62e75f10c")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5337,7 +5354,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "6c8a4d80-2043-4823-b82f-2ec31b5fc1d7")
+		(uuid "5bfe73f4-a790-4708-8986-88a7260c2c46")
 		(property "Reference" "#PWR07"
 			(at 111.76 134.62 0)
 			(hide yes)
@@ -5393,7 +5410,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ef442d19-f706-42f7-a3cf-e730572734e4")
+			(uuid "e7af8fef-a8b6-480a-9966-566f5792b12e")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5412,7 +5429,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4f64d4d2-af6d-40db-aa55-37db55a8a445")
+		(uuid "44c31266-58aa-41a6-9836-6f9fd00f62f6")
 	)
 	(wire
 		(pts
@@ -5422,7 +5439,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aa11306f-2e3b-4ff1-948f-b6f2330f5673")
+		(uuid "47336832-a273-4f8d-a12a-e442d07ec014")
 	)
 	(label "PANEL_D1"
 		(at 86.36 125.73 90)
@@ -5432,7 +5449,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "88ffaddf-1aed-4084-85eb-240bfa098ff8")
+		(uuid "2788c028-e3a8-4506-a5ee-13e10ca7abf6")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5445,7 +5462,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b06c3e31-0a88-4176-8f02-674de39e75db")
+		(uuid "c4a3fa89-4697-4b1e-bddc-87f4964dd16d")
 		(property "Reference" "R8"
 			(at 90.17 134.62 90)
 			(show_name no)
@@ -5500,10 +5517,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "174232f0-a49c-4f07-bb94-888c7a5f8a74")
+			(uuid "d9b22cad-4367-4805-9732-94697e840242")
 		)
 		(pin "2"
-			(uuid "4312be92-3b42-41f2-ab50-a0e15f6898ef")
+			(uuid "68cf1374-802e-4470-b984-138b1b68dba2")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5525,7 +5542,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "5d4b0f65-9793-433d-981f-3c3e192031fd")
+		(uuid "79918660-59a0-4c58-9eef-8dd40137acd2")
 		(property "Reference" "D8"
 			(at 109.5375 133.35 0)
 			(show_name no)
@@ -5591,10 +5608,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "cef01c54-2939-4e78-b85e-56eeb15c51af")
+			(uuid "5daabf7b-50fe-4215-90ed-64bbb40c210e")
 		)
 		(pin "1"
-			(uuid "8895f26d-91d9-4b11-b842-ff3b2104537e")
+			(uuid "1839a95b-53be-4d87-8ca9-a59b47ce3120")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5616,7 +5633,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "76bebc95-d684-4914-b9e5-d14e8c08707e")
+		(uuid "e8befa90-715a-4f8f-9801-3cb27b4f0a05")
 		(property "Reference" "#PWR08"
 			(at 111.76 149.86 0)
 			(hide yes)
@@ -5672,7 +5689,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4e558a6a-9459-411f-8877-2be37de669d2")
+			(uuid "db2f8b9e-ceef-44b0-8561-2b7c03b6534f")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5691,7 +5708,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "716f5907-c92b-4b88-b28c-887934b594b5")
+		(uuid "aee0d971-72d5-4a91-a66a-490bc5d4e4f6")
 	)
 	(wire
 		(pts
@@ -5701,7 +5718,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b9ee6bdc-c162-437f-9c1c-61c265dfc07e")
+		(uuid "fbb88884-d5ed-4187-aaf7-dde09f50ada2")
 	)
 	(label "PANEL_D0"
 		(at 86.36 140.97 90)
@@ -5711,7 +5728,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "41a8797d-891d-43d3-9d1c-0fe655804aed")
+		(uuid "0132fc9f-1cef-44df-9c3a-897e55cd5b29")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5724,7 +5741,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "247bf2ba-2129-4749-9383-6769693a4308")
+		(uuid "bd3f0021-ba15-466d-bdf2-2fdad1deb473")
 		(property "Reference" "R9"
 			(at 140.97 27.94 90)
 			(show_name no)
@@ -5779,10 +5796,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b3a28c47-32ca-4574-bcf1-1d06549890ff")
+			(uuid "2ca3aaad-7a4c-466b-8ccd-4f2965240af5")
 		)
 		(pin "2"
-			(uuid "36560692-667c-43b1-8893-f5c9c667cc1f")
+			(uuid "b3299eff-2e24-46ad-a05b-fbf6f8eda859")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5804,7 +5821,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "40bc7f9a-2e31-4b96-91f0-8d8d1a336547")
+		(uuid "6004644f-a1f8-4274-9136-5a677da3e022")
 		(property "Reference" "D9"
 			(at 160.3375 26.67 0)
 			(show_name no)
@@ -5870,10 +5887,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "83e4ad84-1942-4e9b-b379-8c26baab1e73")
+			(uuid "44cbc6ad-f74b-4892-bea3-89a7d058011b")
 		)
 		(pin "1"
-			(uuid "34ff5305-1c66-4dbc-8df0-33868e553172")
+			(uuid "2cbc53ff-e808-428e-a8d6-13bccc20b199")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5895,7 +5912,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "c0327156-d364-4181-8735-37057f98667d")
+		(uuid "941d0a48-5930-4e51-81f8-8b256863367e")
 		(property "Reference" "#PWR09"
 			(at 162.56 43.18 0)
 			(hide yes)
@@ -5951,7 +5968,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "2cea5b45-2d44-466a-89ef-d692aaeb1be4")
+			(uuid "270a448c-487a-4ec2-9dc4-c4a19e16f97a")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -5970,7 +5987,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c255a6cb-7f38-41b8-aa2a-0ac07030d657")
+		(uuid "3b6dcee6-5237-43a1-be43-14dceb4b8120")
 	)
 	(wire
 		(pts
@@ -5980,7 +5997,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "08f02813-5a7b-4628-9e33-4e3fda9d4605")
+		(uuid "1b098f37-03cb-45a9-b626-d9c11109ac8e")
 	)
 	(label "PANEL_STATE3"
 		(at 137.16 34.29 90)
@@ -5990,7 +6007,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "88cc76e8-369e-4327-a6ec-a492daa8e485")
+		(uuid "c255aa8d-a1d6-4827-ba35-3dd698d152bb")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6003,7 +6020,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "4f1099fb-fc64-4bab-a6f0-ded8743187a0")
+		(uuid "feedddd9-93e8-491b-ad19-323503768d8b")
 		(property "Reference" "R10"
 			(at 140.97 43.18 90)
 			(show_name no)
@@ -6058,10 +6075,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "251424f4-8659-489f-9a38-b66702fd9950")
+			(uuid "c3491efa-11b7-44d9-ad1f-f5d2e9131e5a")
 		)
 		(pin "2"
-			(uuid "52e38575-bfe2-44b7-954b-5e01f1956796")
+			(uuid "625ccb82-fe96-41a4-ba8b-e603d65ff84f")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -6083,7 +6100,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "4ff4dd48-5b1a-47c1-bcc0-50c115aed5e2")
+		(uuid "e6dadacb-e192-41a4-a3c5-4dcb05fd2ebf")
 		(property "Reference" "D10"
 			(at 160.3375 41.91 0)
 			(show_name no)
@@ -6149,10 +6166,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "3a42c068-a99d-423e-b797-cfcb37234655")
+			(uuid "c77721af-4856-4b07-b20f-02deee9c6874")
 		)
 		(pin "1"
-			(uuid "830a3938-6e9f-4b99-acad-0829b4d7405d")
+			(uuid "8698ce0a-e540-49e3-a945-d470c35b1a6c")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -6174,7 +6191,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b4dab326-f757-4c65-92cb-a373c2409017")
+		(uuid "08ca7390-4b7b-4e03-a617-dbca22e1bc1f")
 		(property "Reference" "#PWR10"
 			(at 162.56 58.42 0)
 			(hide yes)
@@ -6230,7 +6247,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e8aa1fa0-4ea5-40ac-937c-d3ccb743fcf0")
+			(uuid "cf4bc5f4-1e2e-4565-afc8-3b8a5e895ebc")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -6249,7 +6266,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d56d008a-18e2-43ad-bd5c-f4354fa70635")
+		(uuid "79997f4e-f4d2-4906-ad49-195dc15f9ae8")
 	)
 	(wire
 		(pts
@@ -6259,7 +6276,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7311e55-3333-45bc-8d37-057f770fcb61")
+		(uuid "c00c424d-0b9f-4284-b4bc-4354ac479602")
 	)
 	(label "PANEL_STATE2"
 		(at 137.16 49.53 90)
@@ -6269,7 +6286,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "edf277fd-c454-49fb-8f3f-b53c0334861b")
+		(uuid "4ced5854-ce23-44db-965d-d5a9ee8e9120")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6282,7 +6299,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "87629da2-ef01-4bf8-851c-64c012e1dc06")
+		(uuid "16a847f1-f874-4481-ab98-74eb60669e62")
 		(property "Reference" "R11"
 			(at 140.97 58.42 90)
 			(show_name no)
@@ -6337,10 +6354,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "44f2d096-2396-4bde-a7b4-9ab8b218990e")
+			(uuid "a39eea7a-d0a6-4c94-9c5b-26a616583a6f")
 		)
 		(pin "2"
-			(uuid "f86e671d-3002-41e1-b76e-8da95fdb13ea")
+			(uuid "b8e4d327-e772-4e13-9d18-0d8f267fb74a")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -6362,7 +6379,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "42b6e07d-fe98-4901-bf73-5f7170235554")
+		(uuid "26e0218f-52d2-4458-8280-8783cc53f643")
 		(property "Reference" "D11"
 			(at 160.3375 57.15 0)
 			(show_name no)
@@ -6428,10 +6445,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "d9795d0e-5d54-4c96-9855-7f08ebab9f45")
+			(uuid "fb3fa070-f915-425e-954d-d214c894b6a9")
 		)
 		(pin "1"
-			(uuid "425049c6-0e43-4216-8a21-a7308480fa02")
+			(uuid "cd96d41f-d5db-4c00-aed0-45cf192e5fda")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -6453,7 +6470,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "054c9164-e4e5-4557-8c63-01a57d6f5413")
+		(uuid "0face1e5-0014-4665-a8c1-9a84dc87a157")
 		(property "Reference" "#PWR11"
 			(at 162.56 73.66 0)
 			(hide yes)
@@ -6509,7 +6526,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f8df6bbf-c915-4565-a97e-5deda529a814")
+			(uuid "e5f1e5a7-89c2-4958-806d-2f7f37c1aabd")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -6528,7 +6545,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1562a96f-d72a-49a6-86b9-0818cff34d95")
+		(uuid "eff6316a-78e5-4444-8d8f-a44982938ba2")
 	)
 	(wire
 		(pts
@@ -6538,7 +6555,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ebee14c6-18e7-486c-87ba-143ace742bac")
+		(uuid "8de8d572-c057-48cd-bae1-ae697b88b00a")
 	)
 	(label "PANEL_STATE1"
 		(at 137.16 64.77 90)
@@ -6548,7 +6565,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "44e1d323-f7d4-4299-9620-aa8ee0935a7e")
+		(uuid "d256120c-e681-435d-b48e-779aa1dbd103")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6561,7 +6578,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "6a134992-3a41-4840-8aa0-caa159257011")
+		(uuid "a0c6c1ab-2e21-42e0-a4d9-71b08a5d64c7")
 		(property "Reference" "R12"
 			(at 140.97 73.66 90)
 			(show_name no)
@@ -6616,10 +6633,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4d8eb3cb-20f0-4694-aeaa-c9201a791724")
+			(uuid "13adb4de-6e9c-4afe-af11-ec37d8e90aad")
 		)
 		(pin "2"
-			(uuid "743ebecb-e5fc-440c-a4fb-68fa7093f77a")
+			(uuid "8365ce00-919f-410f-8bd1-8d0ce32d8132")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -6641,7 +6658,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "e92c9716-b4e0-4dde-b446-de291a956f12")
+		(uuid "2b979828-085e-4ba0-946f-a3695653d009")
 		(property "Reference" "D12"
 			(at 160.3375 72.39 0)
 			(show_name no)
@@ -6707,10 +6724,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "65a2709c-5e6a-447b-8210-ed9f34357c53")
+			(uuid "b80621eb-b622-431e-bcaf-24a7798215bf")
 		)
 		(pin "1"
-			(uuid "4e21b547-c69b-4d1d-a74f-5c5fab3c5d42")
+			(uuid "caab8562-945e-4c25-9eef-aade556e9b7c")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -6732,7 +6749,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f0192b2d-11b8-4ba7-95b7-db6645cc5956")
+		(uuid "5ba04650-cfc9-4e86-ac9d-e5eb28032698")
 		(property "Reference" "#PWR12"
 			(at 162.56 88.9 0)
 			(hide yes)
@@ -6788,7 +6805,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "6ce197c3-93bd-41b9-ba16-8b99c0d7a5ac")
+			(uuid "25f32847-0f80-450b-a420-0f5cd110a33d")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -6807,7 +6824,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c84e46f4-2304-4f28-80fc-7c05a8d45f35")
+		(uuid "3ade2305-de62-409c-812a-57d1b11a446c")
 	)
 	(wire
 		(pts
@@ -6817,7 +6834,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cecfde50-fce9-441d-8f78-8cd5f8ee07e1")
+		(uuid "1f69644a-d174-46fb-bd88-c9ab17162db3")
 	)
 	(label "PANEL_STATE0"
 		(at 137.16 80.01 90)
@@ -6827,7 +6844,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ba3a0ee3-135c-4008-952e-d24a04067006")
+		(uuid "40d3ab51-8849-4910-a671-3ffab63a83ab")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6840,7 +6857,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f6912734-5de8-4dcd-8397-99189430bb6d")
+		(uuid "b0439da1-45eb-4481-ad36-e6c7191aaaf8")
 		(property "Reference" "R13"
 			(at 140.97 88.9 90)
 			(show_name no)
@@ -6895,10 +6912,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "88b02ee0-6ef2-4f05-a71e-23123aae3788")
+			(uuid "cc2b5981-fcfb-4508-9a3c-2855723d676a")
 		)
 		(pin "2"
-			(uuid "c878033b-3439-491c-ae21-f7d288705942")
+			(uuid "f3ee935c-b13b-4d8d-bfac-8764ba0077a4")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -6920,7 +6937,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "cac922df-ace2-4ec5-b762-95d7a128ac03")
+		(uuid "63d49700-1190-44b2-82a5-a2addd00dc2e")
 		(property "Reference" "D13"
 			(at 160.3375 87.63 0)
 			(show_name no)
@@ -6986,10 +7003,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "f01ccac0-ad7f-466f-9e75-df2d6e445af1")
+			(uuid "a55a0b7e-aa27-4a21-a1b8-3491f30bb5db")
 		)
 		(pin "1"
-			(uuid "c343452e-f419-4425-8f21-29a7c0055da0")
+			(uuid "607b47b5-4639-4b3d-9f8b-a4ae1ac6c207")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -7011,7 +7028,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "863ec515-373b-4a6f-9abf-4457616ec2c7")
+		(uuid "0c7a54b1-9017-4650-8360-e285ad8752a6")
 		(property "Reference" "#PWR13"
 			(at 162.56 104.14 0)
 			(hide yes)
@@ -7067,7 +7084,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b1f67bb6-f03a-465a-a3ca-719a93b8ea11")
+			(uuid "2f55021d-4d26-4d95-8af3-324c36b47ef4")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -7086,7 +7103,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "de3716ab-d53a-4753-94fd-4bfa35487fd1")
+		(uuid "19a976e7-e40d-4fcc-adb8-ce101f22862e")
 	)
 	(wire
 		(pts
@@ -7096,7 +7113,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0518bb58-4f1a-4f8c-adef-c6086d919405")
+		(uuid "a1dabce0-dd1d-44bf-bd13-762d71a446f7")
 	)
 	(label "PANEL_HALT"
 		(at 137.16 95.25 90)
@@ -7106,20 +7123,128 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d9f97ac2-3a13-46a5-9e1e-1294ec019bf8")
+		(uuid "ec1459ba-5013-4c08-b743-3412d4d07b93")
 	)
-
-
-
-
-
-
-
-
-
-
-
-
+	(label "PANEL_D7"
+		(at 26.67 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e0060325-84d3-4e0f-ae4d-db15a87f6a7b")
+	)
+	(label "PANEL_D6"
+		(at 39.37 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6e74cf3f-cd20-4b1c-ab90-6e071fe257c7")
+	)
+	(label "PANEL_D5"
+		(at 26.67 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "afcedd7b-faab-4b03-862c-73404df8a96a")
+	)
+	(label "PANEL_D4"
+		(at 39.37 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba90f85d-42cb-46b0-bd1e-56c61a8aeeaf")
+	)
+	(label "PANEL_D3"
+		(at 26.67 46.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4e1231d8-a840-4bf0-92d1-dc111ada1087")
+	)
+	(label "PANEL_D2"
+		(at 39.37 46.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "16fa101c-3bbb-4332-ae05-22aee667773c")
+	)
+	(label "PANEL_D1"
+		(at 26.67 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "56332a46-d660-46dd-86ca-691e380fde1f")
+	)
+	(label "PANEL_D0"
+		(at 39.37 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "597ea334-6139-43a7-bff5-82a5854a623e")
+	)
+	(label "PANEL_STATE3"
+		(at 26.67 41.91 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c68439f0-0be2-4727-9f7d-fa4f7eb33577")
+	)
+	(label "PANEL_STATE2"
+		(at 39.37 41.91 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f41857d8-b5c3-4ea9-9d75-2773db070513")
+	)
+	(label "PANEL_STATE1"
+		(at 26.67 39.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "12d079de-4044-42df-8933-0eb5c394a92f")
+	)
+	(label "PANEL_HALT"
+		(at 39.37 77.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "308bae61-8713-4ced-b55e-660cf71e37ff")
+	)
 	(label "PANEL_STATE0"
 		(at 49.53 77.47 0)
 		(effects
@@ -7128,7 +7253,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e0b199d1-c1dd-4898-be07-df428c70340d")
+		(uuid "0772b4f9-0df0-47b9-8e35-6a18fb3bc129")
 	)
 	(label "PANEL_RUN_SW"
 		(at 62.23 77.47 0)
@@ -7138,7 +7263,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ec421581-0cc5-46bb-ab7d-5d2e5b637390")
+		(uuid "79dd28db-7829-4b7e-a99e-23da0fd6b9dd")
 	)
 	(label "PANEL_RESET_N"
 		(at 49.53 74.93 0)
@@ -7148,7 +7273,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "21ebd030-07a5-4405-a9a2-6fccaa11567c")
+		(uuid "d18b07ca-e430-4f0a-bba9-382e8c23fe1c")
 	)
 	(label "PANEL_STEP_N"
 		(at 62.23 74.93 0)
@@ -7158,20 +7283,20 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "08a6fa43-3eb3-414c-a499-1eea8c095f20")
+		(uuid "97847916-f125-4118-a663-56afd8fee6a9")
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
 		(at 145 155 0)
 		(unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
 		(fields_autoplaced yes)
-		(uuid "3400fe4b-1aff-422e-ac7f-75bcc0215ed5")
+		(uuid "1f34cb18-e370-40e0-bc3e-d8dbcc5ee888")
 		(property "Reference" "SW1" (at 145 150 0) (show_name yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "STEP" (at 145 160 0) (show_name yes) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 145 155 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 145 155 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "d4ba34f0-6dbb-48b4-916d-9c074e5ab178"))
-		(pin "2" (uuid "c679608c-eacc-42ea-97a4-fd8db91a5001"))
+		(pin "1" (uuid "205e782a-92c1-4392-86b2-d04fbd50ca38"))
+		(pin "2" (uuid "d0f75bb6-e982-4369-848f-3258c11dad7a"))
 		(instances (project "after_clock_panel" (path "/68102965-fefe-4f63-9839-719ba4fa0789" (reference "SW1") (unit 1))))
 	)
 	(label "PANEL_STEP_N"
@@ -7180,7 +7305,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "f194e6a3-3f4f-4f25-a345-d40376939d0b")
+		(uuid "db1ed079-cac4-44a0-a1f5-0a2aadbb85cb")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7193,7 +7318,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "256a0a70-e2bb-4a70-9511-774c21935325")
+		(uuid "685b388d-a18d-4ced-ad78-99e07fa312c8")
 		(property "Reference" "#PWR14"
 			(at 147.54 166.43 0)
 			(hide yes)
@@ -7249,7 +7374,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "95ab7f2c-ce6d-408a-b2de-81929f0014bc")
+			(uuid "d3640722-5886-4b81-ac08-e579153b983b")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -7263,20 +7388,20 @@
 	(wire
 		(pts (xy 147.54 155) (xy 147.54 160.08))
 		(stroke (width 0) (type default))
-		(uuid "b0c00799-2871-4a0f-923c-58c42d1377a0")
+		(uuid "1cfcbbad-7243-441e-9134-4dc7d556a8dc")
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 145 175 0)
+		(at 160 155 0)
 		(unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
 		(fields_autoplaced yes)
-		(uuid "0d6de931-8a32-45e9-a9a5-b186170e7205")
+		(uuid "56becbda-3a1c-4a8e-9d20-6cfa8badbb83")
 		(property "Reference" "SW2" (at 145 170 0) (show_name yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "RESET" (at 145 180 0) (show_name yes) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 145 175 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 145 175 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "ecbf5ecf-5df2-46a1-b407-e4190e7b09e8"))
-		(pin "2" (uuid "ee26a468-7dcb-4274-bf65-a78f615fbc21"))
+		(pin "1" (uuid "6eca56a0-52a9-4a7f-99b2-6285db5ccee0"))
+		(pin "2" (uuid "622f806b-9b95-4041-99c4-5fa7a2054935"))
 		(instances (project "after_clock_panel" (path "/68102965-fefe-4f63-9839-719ba4fa0789" (reference "SW2") (unit 1))))
 	)
 	(label "PANEL_RESET_N"
@@ -7285,7 +7410,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "d24d8fb3-ff7a-45f0-b748-7a5e1db85587")
+		(uuid "d1ed309a-9d21-430d-ae82-c33cf42397f6")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7298,7 +7423,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "fa76f0f4-0938-4e13-b6c1-c553ae51132a")
+		(uuid "e53cede9-4853-42fd-8d26-9a0bf489f9f1")
 		(property "Reference" "#PWR15"
 			(at 147.54 186.43 0)
 			(hide yes)
@@ -7354,7 +7479,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "6150ade8-3f9d-426f-8331-24dca6024298")
+			(uuid "3c3aaa01-7766-4f02-807c-612df529512c")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -7368,20 +7493,20 @@
 	(wire
 		(pts (xy 147.54 175) (xy 147.54 180.08))
 		(stroke (width 0) (type default))
-		(uuid "c9ec7bb1-f21b-42f2-9742-c637056f779a")
+		(uuid "a5e0b6b2-d4a5-4a2d-bae6-51c9b60cbeff")
 	)
 	(symbol
 		(lib_id "Switch:SW_SPST")
-		(at 145 195 0)
+		(at 175 155 0)
 		(unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
 		(fields_autoplaced yes)
-		(uuid "f3b88bf3-b967-4752-a6f1-f782a9d88c52")
+		(uuid "9623e17e-ab96-479e-a424-75c4a9354520")
 		(property "Reference" "SW3" (at 145 190 0) (show_name yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "RUN/STEP" (at 145 200 0) (show_name yes) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Button_Switch_THT:SW_SPST_THT" (at 145 195 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 145 195 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "8a79528a-487b-4827-8cc3-6fea72f87e6a"))
-		(pin "2" (uuid "eaf33e78-703c-4632-ba47-cb91ef0bfe44"))
+		(pin "1" (uuid "d36aafbe-b380-47a3-b335-2339181e862b"))
+		(pin "2" (uuid "7e22c183-cbe7-42f8-a1df-faa65dcf42d3"))
 		(instances (project "after_clock_panel" (path "/68102965-fefe-4f63-9839-719ba4fa0789" (reference "SW3") (unit 1))))
 	)
 	(label "PANEL_RUN_SW"
@@ -7390,7 +7515,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "4a4e7cc4-8350-4b6a-a880-1458ca389fad")
+		(uuid "9a49c98e-3300-4f57-aa1a-b0ba68ec8876")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7403,7 +7528,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "128cc17b-dbbb-41de-ae42-fa63523ca963")
+		(uuid "93833e67-7a9b-46e8-9184-d603a148abbb")
 		(property "Reference" "#PWR16"
 			(at 147.54 206.43 0)
 			(hide yes)
@@ -7459,7 +7584,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "84a89c25-4f3e-4f7e-ae73-34976f0176ad")
+			(uuid "209baa09-2183-46cb-9063-969ab85d64cf")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -7473,71 +7598,30 @@
 	(wire
 		(pts (xy 147.54 195) (xy 147.54 200.08))
 		(stroke (width 0) (type default))
-		(uuid "87ffc433-57e9-4384-9fa0-a49d29c548d1")
+		(uuid "d3a25387-927f-4c8e-b6a5-9c6e6af03765")
 	)
-	(label "PANEL_D7"
-		(at 26.67 52.07 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "c0a0de1f-c292-443b-910f-555d6ed07804")
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 145 185 0)
+		(unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+		(fields_autoplaced yes)
+		(uuid "e591d5a6-0906-4c43-bb66-603bda30feb4")
+		(property "Reference" "SW4" (at 75 75 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "A" (at 75 85 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 75 80 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 75 80 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "8a463ec1-42d9-4547-8786-6f80a9635f2a"))
+		(pin "2" (uuid "d78ee1ee-6f1a-4cf2-b17a-25da24c13f37"))
+		(instances (project "after_clock_panel" (path "/68102965-fefe-4f63-9839-719ba4fa0789" (reference "SW4") (unit 1))))
 	)
-	(label "PANEL_D6"
-		(at 39.37 52.07 0)
+	(label "KEY_A"
+		(at 72.46 80 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "b3a93749-05db-4322-b46e-95747824340d")
-	)
-	(label "PANEL_D5"
-		(at 26.67 49.53 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "3566d722-eb57-43c8-b645-a6eb026341bf")
-	)
-	(label "PANEL_D4"
-		(at 39.37 49.53 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "32676314-5489-47b5-ad25-50bde9440862")
-	)
-	(label "PANEL_D3"
-		(at 26.67 46.99 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "489699ac-3da6-440b-9aec-ca5e8ca1f55d")
-	)
-	(label "PANEL_D2"
-		(at 39.37 46.99 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "eb092504-f8c0-4131-a1bb-8cee2f6bb4aa")
-	)
-	(label "PANEL_D1"
-		(at 26.67 44.45 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "ef20fcfc-d659-4226-a5e5-a9f2463c814b")
-	)
-	(label "PANEL_D0"
-		(at 39.37 44.45 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "e3770ae4-c5b6-473f-9cb9-de8ef9533756")
-	)
-	(label "PANEL_STATE3"
-		(at 26.67 41.91 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "324d51b0-a0ce-4566-883b-738594c015b3")
-	)
-	(label "PANEL_STATE2"
-		(at 39.37 41.91 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "5a9c901f-6575-40c9-914d-0bb1b26072c1")
-	)
-	(label "PANEL_STATE1"
-		(at 26.67 39.37 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "e5f3b718-bd03-41af-8578-ac36938e1e68")
-	)
-	(label "PANEL_HALT"
-		(at 39.37 77.47 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "b369c9c3-df97-4065-8dbd-b998c27b26ff")
+		(uuid "9bc3c4ba-d427-4f81-95f9-5c403784d4a2")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 26.67 80.01 0)
+		(at 77.54 85.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7546,9 +7630,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "8483b9f1-a68e-45e5-80cb-61b9217010f8")
-		(property "Reference" "#PWR17"
-			(at 26.67 86.36 0)
+		(uuid "d6c7ebe9-b56f-42b9-a9b5-74a6bb8ebcdc")
+		(property "Reference" "#PWR14"
+			(at 77.54 91.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7559,7 +7643,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 26.67 85.09 0)
+			(at 77.54 90.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7569,7 +7653,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 26.67 80.01 0)
+			(at 77.54 85.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7580,7 +7664,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 26.67 80.01 0)
+			(at 77.54 85.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7591,7 +7675,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 26.67 80.01 0)
+			(at 77.54 85.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7602,7 +7686,298 @@
 			)
 		)
 		(pin "1"
-			(uuid "33fe6b53-404e-4674-a279-bf6c3f233be3")
+			(uuid "37d5bf2a-6baf-40b2-a49c-995e66ea0b19")
+		)
+		(instances
+			(project "after_clock_panel"
+				(path "/68102965-fefe-4f63-9839-719ba4fa0789"
+					(reference "#PWR14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 133 197 0)
+		(unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+		(fields_autoplaced yes)
+		(uuid "fb4c9f0e-e6f3-4249-92a7-988c5cf7c484")
+		(property "Reference" "SW5" (at 75 87 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "W" (at 75 97 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 75 92 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 75 92 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "5e265836-fcb6-4991-998a-a56630e4ea2e"))
+		(pin "2" (uuid "84a454b1-b219-4754-95c6-b73d03bb76af"))
+		(instances (project "after_clock_panel" (path "/68102965-fefe-4f63-9839-719ba4fa0789" (reference "SW5") (unit 1))))
+	)
+	(label "KEY_W"
+		(at 72.46 92 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "3ccbcb0e-7212-4eb4-abfa-f36e7f21fede")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 77.54 97.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "78cae69a-bfdd-46bf-9e5e-573511af013f")
+		(property "Reference" "#PWR15"
+			(at 77.54 103.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 77.54 102.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 77.54 97.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.54 97.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 77.54 97.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "40b03982-1b49-44d7-b348-49a662e822d8")
+		)
+		(instances
+			(project "after_clock_panel"
+				(path "/68102965-fefe-4f63-9839-719ba4fa0789"
+					(reference "#PWR15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 145 209 0)
+		(unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+		(fields_autoplaced yes)
+		(uuid "6482a429-f2e5-4b48-8a24-48fe4f04af0e")
+		(property "Reference" "SW6" (at 75 99 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "S" (at 75 109 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 75 104 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 75 104 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "822dfd3e-baf7-4b58-a89d-774370495783"))
+		(pin "2" (uuid "5bba894a-a272-4738-a357-617dc8a121c1"))
+		(instances (project "after_clock_panel" (path "/68102965-fefe-4f63-9839-719ba4fa0789" (reference "SW6") (unit 1))))
+	)
+	(label "KEY_S"
+		(at 72.46 104 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "63ca081b-5f65-48ae-99e8-67f483119b83")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 77.54 109.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "248c7bf6-7150-4537-8c3b-04496620d701")
+		(property "Reference" "#PWR16"
+			(at 77.54 115.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 77.54 114.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 77.54 109.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.54 109.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 77.54 109.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d9fda6b4-d4a8-4bbe-a3c3-e8059b0008e0")
+		)
+		(instances
+			(project "after_clock_panel"
+				(path "/68102965-fefe-4f63-9839-719ba4fa0789"
+					(reference "#PWR16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 157 197 0)
+		(unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+		(fields_autoplaced yes)
+		(uuid "5491b241-a9cb-46b4-bb0c-86a4d7e0daf0")
+		(property "Reference" "SW7" (at 150 75 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "K" (at 150 85 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 150 80 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 150 80 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "83fd2cd8-1b13-47b7-9799-4c048be7f045"))
+		(pin "2" (uuid "5dfbe01b-1efc-4b17-ae77-0f27a0b80ca3"))
+		(instances (project "after_clock_panel" (path "/68102965-fefe-4f63-9839-719ba4fa0789" (reference "SW7") (unit 1))))
+	)
+	(label "KEY_K"
+		(at 147.46 80 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "64b07724-5e23-4e29-94c5-30439f7845de")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 152.54 85.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ef524d7f-84aa-4cb1-addc-9cf3890b6a12")
+		(property "Reference" "#PWR17"
+			(at 152.54 91.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.54 90.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.54 85.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.54 85.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 152.54 85.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d030ba41-9150-48d9-9b3c-516eae0b2289")
 		)
 		(instances
 			(project "after_clock_panel"
@@ -7614,8 +7989,27 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 180 197 0)
+		(unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+		(fields_autoplaced yes)
+		(uuid "1be25899-1256-449c-8199-600de0c5c535")
+		(property "Reference" "SW8" (at 150 87 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "L" (at 150 97 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 150 92 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 150 92 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "c16e91b6-e607-46c5-b108-5878fff4aa33"))
+		(pin "2" (uuid "7a2a467e-6aa1-4bef-a21b-dce901bd4894"))
+		(instances (project "after_clock_panel" (path "/68102965-fefe-4f63-9839-719ba4fa0789" (reference "SW8") (unit 1))))
+	)
+	(label "KEY_L"
+		(at 147.46 92 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "29cead72-3526-4ce1-af01-7ad4a78664ca")
+	)
+	(symbol
 		(lib_id "power:GND")
-		(at 39.37 80.01 0)
+		(at 152.54 97.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7624,9 +8018,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "ed0a4bfa-9e28-4636-a4cb-8e212277defd")
+		(uuid "da541918-9d26-4adc-b50b-1901179daab1")
 		(property "Reference" "#PWR18"
-			(at 39.37 86.36 0)
+			(at 152.54 103.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7637,7 +8031,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 39.37 85.09 0)
+			(at 152.54 102.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7647,7 +8041,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 39.37 80.01 0)
+			(at 152.54 97.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7658,7 +8052,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 39.37 80.01 0)
+			(at 152.54 97.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7669,7 +8063,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 39.37 80.01 0)
+			(at 152.54 97.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7680,12 +8074,212 @@
 			)
 		)
 		(pin "1"
-			(uuid "62e516ee-f38e-4585-8778-3198844bed13")
+			(uuid "b9f160ae-3c34-4695-9a35-b1ab4a7517ab")
 		)
 		(instances
 			(project "after_clock_panel"
 				(path "/68102965-fefe-4f63-9839-719ba4fa0789"
 					(reference "#PWR18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 195 120 0)
+		(unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+		(fields_autoplaced yes)
+		(uuid "51a522ca-d4ac-4dfd-a8f2-be31f596c428")
+		(property "Reference" "J3" (at 193 99 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "SPEAKER_BEEP_3V3_GND" (at 198 105 90) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" (at 190 105 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 190 105 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "de1c3a4f-1cd0-4dab-836c-c25d11fd1844"))
+		(pin "2" (uuid "58cd725b-8167-4dab-bf0a-ed803bbe82be"))
+		(pin "3" (uuid "652b414f-bde4-4c69-8f6a-451ea3d440f9"))
+		(instances (project "after_clock_panel" (path "/68102965-fefe-4f63-9839-719ba4fa0789" (reference "J3") (unit 1))))
+	)
+	(label "SPK_BEEP"
+		(at 187.46 107.54 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "914fa1c2-12d5-46ab-b666-b47f7644ef94")
+	)
+	(label "SPK_3V3"
+		(at 187.46 105 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "bd029c77-1cf4-4b5a-9dd2-3686f5d0026b")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 187.46 102.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "19a2f266-8b88-46d3-818e-1984ee7f1dac")
+		(property "Reference" "#PWR19"
+			(at 187.46 108.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 187.46 107.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.46 102.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.46 102.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 187.46 102.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ff70de3f-907a-423a-ae56-04332ce4b6d4")
+		)
+		(instances
+			(project "after_clock_panel"
+				(path "/68102965-fefe-4f63-9839-719ba4fa0789"
+					(reference "#PWR19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 169 185 0)
+		(unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+		(fields_autoplaced yes)
+		(uuid "af1147b0-6949-488f-a196-053ab322bc59")
+		(property "Reference" "SW9" (at 125 99 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "STEP" (at 125 109 0) (show_name yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 125 104 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 125 104 0) (show_name no) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "c2c6dd63-2ba9-4dc5-97ee-1a94089c564c"))
+		(pin "2" (uuid "c7f8b2de-acfe-4a83-905d-738349ef87cc"))
+		(instances (project "after_clock_panel" (path "/68102965-fefe-4f63-9839-719ba4fa0789" (reference "SW9") (unit 1))))
+	)
+	(label "KEY_D"
+		(at 122.46 104 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "c07718cb-f354-473d-8e98-d646f1aaf7d9")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 127.54 109.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5fcdc00b-f123-44e4-95da-749215e5966c")
+		(property "Reference" "#PWR20"
+			(at 127.54 115.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 127.54 114.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127.54 109.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127.54 109.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 127.54 109.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "af8c7d8a-efc2-49d6-a548-2243350a3644")
+		)
+		(instances
+			(project "after_clock_panel"
+				(path "/68102965-fefe-4f63-9839-719ba4fa0789"
+					(reference "#PWR20")
 					(unit 1)
 				)
 			)

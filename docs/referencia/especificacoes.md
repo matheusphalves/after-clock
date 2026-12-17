@@ -1,5 +1,25 @@
 # Especificações técnicas
 
+<div class="grid cards" markdown>
+
+-   :material-book-alphabet: __Glossário__
+
+    ---
+
+    Termos usados no projeto, de A a Z.
+
+    [:octicons-arrow-right-24: Glossário](glossario.md)
+
+-   :material-help-circle: __Perguntas frequentes__
+
+    ---
+
+    Dúvidas comuns sobre a máquina e o fluxo.
+
+    [:octicons-arrow-right-24: Perguntas frequentes](faq.md)
+
+</div>
+
 ## CPU v2
 
 | Item | Valor |

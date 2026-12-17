@@ -74,7 +74,7 @@
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "0316e272-a3fc-4960-bc16-722ec4040279")
-		(at 140 40)
+		(at 140 32)
 		(property "Reference" "D11"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -173,10 +173,102 @@
 			)
 		)
 	)
+	(footprint "L"
+		(layer "F.Cu")
+		(uuid "0d165703-9d30-418a-8d12-8e9f72f10211")
+		(at 150 80)
+		(property "Reference" "SW8"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "35e521d4-f3e6-48e3-9b32-b3d00b32ea57")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "L"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cf05896f-7ef1-497f-ab5c-a491cf07d562")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e41f2aa7-df8a-4f00-b0d0-88dab6edb99e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fef324f3-f423-4fc0-96eb-7aadeff2e6ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3 -3)
+			(end 3 3)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "5833b564-8e1e-4dd7-a1a6-b903ac0f69f3")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "KEY_L")
+			(uuid "540b483e-cc46-4df7-a6e8-bb820006aa16")
+		)
+		(pad "2" thru_hole circle
+			(at 2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "2b2976db-19a8-4484-b959-f8e6f5ff74c9")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "109ccd35-cf21-407a-a7ef-29c841b0a149")
-		(at 87.3 67)
+		(at 87.3 50)
 		(property "Reference" "R6"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -268,7 +360,7 @@
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "1664cbc7-86fe-495e-9b41-036a15f3d445")
-		(at 100 67)
+		(at 100 50)
 		(property "Reference" "D6"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -370,7 +462,7 @@
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "1dca172e-8a03-48d1-b5d5-bb8ab216d275")
-		(at 140 58)
+		(at 140 44)
 		(property "Reference" "D13"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -472,7 +564,7 @@
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "1e9b6f4f-4f32-44cf-8317-c7c2c14b41ec")
-		(at 100 31)
+		(at 100 26)
 		(property "Reference" "D2"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -574,7 +666,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "334a73eb-5d23-4f89-9cca-9d34617215a2")
-		(at 87.3 85)
+		(at 87.3 62)
 		(property "Reference" "R8"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -666,7 +758,7 @@
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "4667593b-080e-4ada-8b7d-f0dee75e6cf9")
-		(at 140 31)
+		(at 140 26)
 		(property "Reference" "D10"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -768,7 +860,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "4be3413a-1ae3-4709-bfbb-86c7403f30f1")
-		(at 127.3 40)
+		(at 127.3 32)
 		(property "Reference" "R11"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -860,7 +952,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "4ed694a3-5460-460f-9933-c98206032503")
-		(at 127.3 22)
+		(at 127.3 20)
 		(property "Reference" "R9"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -952,7 +1044,7 @@
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "52446e8a-6292-471d-8914-45109883e4ef")
-		(at 100 40)
+		(at 100 32)
 		(property "Reference" "D3"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1054,7 +1146,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "55f600c0-21f3-4cfe-a0e5-da40609d6d5c")
-		(at 127.3 58)
+		(at 127.3 44)
 		(property "Reference" "R13"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1146,7 +1238,7 @@
 	(footprint "STEP"
 		(layer "F.Cu")
 		(uuid "5685a979-ec08-4451-8243-8f3fc36b8d57")
-		(at 125 82)
+		(at 112 12)
 		(property "Reference" "SW1"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1238,7 +1330,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "607c1aa2-9bb5-4488-b55d-6061f89f28b5")
-		(at 87.3 49)
+		(at 87.3 38)
 		(property "Reference" "R4"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1330,7 +1422,7 @@
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "68659c25-cef8-40b5-9af7-12755ea32c87")
-		(at 100 58)
+		(at 100 44)
 		(property "Reference" "D5"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1429,10 +1521,102 @@
 			)
 		)
 	)
+	(footprint "S"
+		(layer "F.Cu")
+		(uuid "68bf3e84-4d07-459f-a51c-e88773047d27")
+		(at 85 90)
+		(property "Reference" "SW6"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "b87be2e1-2001-4724-8898-f7f262e5942c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "S"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "523e62de-f1f9-478b-8871-8f212174ed31")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c08f0bb1-bfba-46b8-88f7-227d52d5db3b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c1e1caf-de50-4c0b-87a2-90f4e20492f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3 -3)
+			(end 3 3)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "8f92e18b-bcda-420f-bbbd-c1a995e6f8c0")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "KEY_S")
+			(uuid "cf7b533c-b228-477b-b8ba-2863bc77c768")
+		)
+		(pad "2" thru_hole circle
+			(at 2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "cd47ffed-f0e6-4f11-ae36-6e52d743dcd7")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "6958c67e-1fac-49bd-9b9b-1a850eb1bc39")
-		(at 127.3 31)
+		(at 127.3 26)
 		(property "Reference" "R10"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1524,7 +1708,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "6cace287-ee40-4377-8ec6-e0bc01ce18c2")
-		(at 87.3 40)
+		(at 87.3 32)
 		(property "Reference" "R3"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1616,7 +1800,7 @@
 	(footprint "RUN/STEP"
 		(layer "F.Cu")
 		(uuid "6d68eea9-57f0-45b3-be68-72fef585917c")
-		(at 153 92)
+		(at 148 12)
 		(property "Reference" "SW3"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1697,7 +1881,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "76bd158e-24bd-44b4-bf25-b36a038fef36")
-		(at 127.3 49)
+		(at 127.3 38)
 		(property "Reference" "R12"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1789,7 +1973,7 @@
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "76d8266c-a548-46da-ab26-5fa9ff2d33a3")
-		(at 100 76)
+		(at 100 56)
 		(property "Reference" "D7"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1891,7 +2075,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "7ff0f2a4-3fdd-49ab-9764-9df96931b9d4")
-		(at 87.3 76)
+		(at 87.3 56)
 		(property "Reference" "R7"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -1980,10 +2164,102 @@
 			)
 		)
 	)
+	(footprint "W"
+		(layer "F.Cu")
+		(uuid "84ac54c1-094a-4205-aeb7-6cacee9e7e34")
+		(at 85 70)
+		(property "Reference" "SW5"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "b3ee796c-44b4-4ab2-92e3-e89acf460aa8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "W"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "04526e17-c9dc-42fe-ab8b-016c659a9a27")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ddb5886-3ac1-4e01-ae91-189429039c94")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ff13210-49d4-405a-80ca-8d1715150e6e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3 -3)
+			(end 3 3)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "b3665f55-419e-45a8-9c65-f3f4d91f3348")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "KEY_W")
+			(uuid "b329ca8b-36f4-48c2-9850-f4e33f2b39b0")
+		)
+		(pad "2" thru_hole circle
+			(at 2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "bd5748d2-4938-4e9c-95e0-9b51c3939ccc")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "87f5786f-69e7-4288-bf80-8d9182758429")
-		(at 140 22)
+		(at 140 20)
 		(property "Reference" "D9"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -2085,7 +2361,7 @@
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "91fa103a-ce39-4a17-bd28-79253f039911")
-		(at 100 22)
+		(at 100 20)
 		(property "Reference" "D1"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -2187,7 +2463,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "92aa48ca-d76e-4710-b7d8-2f04a588679f")
-		(at 87.3 31)
+		(at 87.3 26)
 		(property "Reference" "R2"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -2279,7 +2555,7 @@
 	(footprint "RESET"
 		(layer "F.Cu")
 		(uuid "9513ec13-d674-4898-9f24-7b7e90eec66d")
-		(at 142 82)
+		(at 130 12)
 		(property "Reference" "SW2"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -2747,6 +3023,98 @@
 			)
 		)
 	)
+	(footprint "A"
+		(layer "F.Cu")
+		(uuid "9d5d60fc-9091-43c2-adf7-b841e72c33eb")
+		(at 75 80)
+		(property "Reference" "SW4"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "e7e0c6fb-160b-4cb7-81c5-408dbf45bdf1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "A"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d5a1a91-a6f8-4abb-b266-98f04ff3e525")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "831f6028-647a-4636-b587-bc33ee4ef313")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5b103c4-ad0c-4147-b2d8-bc166dff312f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3 -3)
+			(end 3 3)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "cea37e45-32b2-46dc-96ac-ec3309d66fc6")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "KEY_A")
+			(uuid "f05f4dea-88cf-44ac-80c4-957424619c02")
+		)
+		(pad "2" thru_hole circle
+			(at 2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "0309de52-b146-475d-b7b6-4676b09a7fab")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "PinSocket_2x22_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "aa4e1947-a9e4-4ac5-9266-e14d5124bffb")
@@ -3166,10 +3534,102 @@
 			)
 		)
 	)
+	(footprint "Button_Switch_THT:SW_PUSH_6mm"
+		(layer "F.Cu")
+		(uuid "ab5f781a-d99d-4d9f-a5d7-424dc0e67b79")
+		(at 95 80)
+		(property "Reference" "SW9"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "31ef1b30-c3da-4eec-b373-ca8e7049f85c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "D"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ec13fa3-9dce-4eee-a84c-fcc61fd09545")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "41193f18-7f30-45a5-9672-f1f9c0e6a01c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2ddb55d1-ae24-4fd9-8b62-82ec3b07f702")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3 -3)
+			(end 3 3)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "245da25e-380e-45ed-9db6-6ef5763c8fce")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "KEY_D")
+			(uuid "078315e4-34a6-43e9-88a0-11cc769a0314")
+		)
+		(pad "2" thru_hole circle
+			(at 2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "91c44653-7047-4791-a49f-174587124af8")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "b579d61c-0dee-4855-a94b-8116f9d20fa9")
-		(at 140 49)
+		(at 140 38)
 		(property "Reference" "D12"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -3268,10 +3728,111 @@
 			)
 		)
 	)
+	(footprint "PinHeader_1x03_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "c5e0718d-ae07-4b5e-afaf-16382507cc5d")
+		(at 110 90)
+		(property "Reference" "J3"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "f4681d36-758c-4b67-9ec0-2b1c3e1e60dd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SPEAKER_BEEP_3V3_GND"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b2cda4d-d59a-4e1f-a94d-c729f06a5b03")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0108cf7e-f699-45dc-8761-9fb078b02f86")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cbbb5611-f0fe-4677-bc94-fc9ddc912b6c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.5 -2)
+			(end 2.5 7)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "21d70e3e-309c-4a38-8138-83c37139452e")
+		)
+		(pad "1" thru_hole rect
+			(at 0 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SPK_BEEP")
+			(uuid "1f886aab-5eea-48bb-9d8e-5deb6e97a0cc")
+		)
+		(pad "2" thru_hole circle
+			(at 0 2.54)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SPK_3V3")
+			(uuid "59df5571-9372-4b73-a1e4-c05b12563ea2")
+		)
+		(pad "3" thru_hole circle
+			(at 0 5.08)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "0d3f0968-486c-4abb-b41f-2182c6a69434")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "c8c76499-d944-41f3-8954-0f6127a36f85")
-		(at 100 85)
+		(at 100 62)
 		(property "Reference" "D8"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -3373,7 +3934,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "ce0c57aa-c158-4ae1-a98b-f8b7e2e14caf")
-		(at 87.3 58)
+		(at 87.3 44)
 		(property "Reference" "R5"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -3465,7 +4026,7 @@
 	(footprint "LED_D5.0mm"
 		(layer "F.Cu")
 		(uuid "d259ae41-cbbc-4f81-ba49-987c70218495")
-		(at 100 49)
+		(at 100 38)
 		(property "Reference" "D4"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -3567,7 +4128,7 @@
 	(footprint "R_Axial_DIN0207"
 		(layer "F.Cu")
 		(uuid "e2f80678-21a3-4401-ad7a-f7f856bc8845")
-		(at 87.3 22)
+		(at 87.3 20)
 		(property "Reference" "R1"
 			(at 0 -4 0)
 			(layer "F.SilkS")
@@ -3656,6 +4217,98 @@
 			)
 		)
 	)
+	(footprint "K"
+		(layer "F.Cu")
+		(uuid "f9e89087-1b7e-453c-8d81-9cf97287b824")
+		(at 135 80)
+		(property "Reference" "SW7"
+			(at 0 -4 0)
+			(layer "F.SilkS")
+			(uuid "453aa246-988a-472d-babf-a568b355cbae")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "K"
+			(at 0 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b64caf5-43f4-4671-9bc2-e31fcbc8af0c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb94b8f6-c840-48c7-9a1f-f3ea92ad32b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ae98638-c52d-446a-bc85-e7bc8edae8bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -3 -3)
+			(end 3 3)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "8cb259bd-a443-45d6-acb7-de2c23c33803")
+		)
+		(pad "1" thru_hole rect
+			(at -2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "KEY_K")
+			(uuid "37e4d87d-7b56-40c8-b3bc-ef110088935d")
+		)
+		(pad "2" thru_hole circle
+			(at 2.54 0)
+			(size 2.2 2.2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "46053fed-5092-482d-a084-6ed374246e11")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(gr_line
 		(start 50 5)
 		(end 160 5)
@@ -3697,7 +4350,7 @@
 		(uuid "b2bf70c4-fe25-40c5-906a-b36842927a14")
 	)
 	(gr_text "STEP   RESET   RUN/STEP"
-		(at 132 78 0)
+		(at 130 7)
 		(layer "F.SilkS")
 		(uuid "ff20b3ed-0013-4199-a873-2227b33a5d0b")
 		(effects
@@ -3707,10 +4360,87 @@
 			)
 		)
 	)
+	(gr_text "SPEAKER"
+		(at 110 84)
+		(layer "F.SilkS")
+		(uuid "2a3f30b2-6bc9-4a7a-a38f-622b647ce8c2")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "A"
+		(at 75 75)
+		(layer "F.SilkS")
+		(uuid "43092e9f-8823-45b5-89b5-b5f32e56abd0")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.25)
+			)
+		)
+	)
 	(gr_text "PAINEL FRONTAL  -  3V3"
 		(at 85 97 0)
 		(layer "F.SilkS")
 		(uuid "b4532dfc-86bd-490d-8165-9ad1e1aee89d")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "W"
+		(at 85 65)
+		(layer "F.SilkS")
+		(uuid "24b2b6d8-e064-45dc-95c1-5ee8859890d1")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "S"
+		(at 85 95)
+		(layer "F.SilkS")
+		(uuid "c1b23b2c-f684-4175-9eb6-83e8a178e6bc")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "D"
+		(at 95 75)
+		(layer "F.SilkS")
+		(uuid "7ac460b7-58f5-42dd-b9b9-cb8e6eddf9c9")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "K"
+		(at 135 75)
+		(layer "F.SilkS")
+		(uuid "2a2fdf05-c22c-48f0-9305-d2c0c162666a")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "L"
+		(at 150 75)
+		(layer "F.SilkS")
+		(uuid "11d8aa79-47b3-4277-a58c-1470dbbb7871")
 		(effects
 			(font
 				(size 1.2 1.2)

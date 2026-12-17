@@ -1,13 +1,44 @@
 # Arquitetura do computador
 
-A CPU v2 e os periféricos compartilham um sistema síncrono de 50 MHz. O desenho abaixo separa os dois caminhos que você deve acompanhar ao estudar a máquina:
+<div class="grid cards" markdown>
 
-- **caminho de endereço:** escolhe *qual posição* será acessada;
-- **caminho de dados:** transporta *o byte* que foi lido, calculado ou escrito.
+-   :material-sitemap: __Barramento__
 
-A organização segue a ideia das duas zonas do desenho arquitetural do Draw.io: **endereçamento** de um lado e
-**dados/controle** do outro. Dentro da FPGA não há barramento elétrico *three-state*: os sinais são combinados por
-multiplexadores e habilitações.
+    ---
+
+    Fontes do DBUS, seleção por ciclo e o painel.
+
+    [:octicons-arrow-right-24: Barramento do sistema](barramento.md)
+
+-   :material-memory: __Memória__
+
+    ---
+
+    Mapa de ROM, RAM, VRAM e E/S, e a decodificação de endereços.
+
+    [:octicons-arrow-right-24: Organização da memória](memoria.md)
+
+-   :material-cpu-64-bit: __CPU__
+
+    ---
+
+    Registradores visíveis, a FSM de controle e os limites atuais.
+
+    [:octicons-arrow-right-24: Arquitetura da CPU](cpu.md)
+
+</div>
+
+Antes dos detalhes, a ideia central em uma frase: a CPU repete, para sempre, o mesmo ciclo de **buscar** uma
+instrução na memória, **decodificar** o que ela pede e **executar**. Tudo o mais existe para servir esse ciclo.
+
+Dois caminhos percorrem a máquina e vale a pena separá-los na cabeça:
+
+- o **caminho de endereço** responde "qual posição da memória vou acessar?";
+- o **caminho de dados** responde "qual byte está indo ou voltando?".
+
+A CPU v2 e os periféricos compartilham um sistema síncrono de 50 MHz. O desenho abaixo mostra os dois caminhos
+juntos. Dentro da FPGA não há barramento elétrico *three-state*: em vez de vários blocos disputarem um fio, um
+multiplexador escolhe, a cada ciclo, quem fala.
 
 ## Caminho de endereçamento
 

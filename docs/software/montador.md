@@ -1,5 +1,33 @@
 # Montador
 
+<div class="grid cards" markdown>
+
+-   :material-chip: __Bootloader__
+
+    ---
+
+    O que roda ao ligar e como o SO é carregado.
+
+    [:octicons-arrow-right-24: Bootloader](bootloader.md)
+
+-   :material-console: __Sistema operacional__
+
+    ---
+
+    O monitor, seus comandos e a conexão serial.
+
+    [:octicons-arrow-right-24: Sistema operacional](sistema-operacional.md)
+
+-   :material-gamepad-variant: __Programas e exemplos__
+
+    ---
+
+    Enviar `.asm` pela UART e rodar Snake e After Quest.
+
+    [:octicons-arrow-right-24: Programas e exemplos](programas.md)
+
+</div>
+
 O montador está em `sw/tools/asm.py`. Ele implementa a ISA v2 sem dependências externas e pode gerar Intel HEX, listagem e um pacote VHDL para a ROM.
 
 ## Sintaxe suportada

@@ -4,16 +4,66 @@ O **After Clock** é um computador de 8 bits construído do zero em VHDL para FP
 
 A implementação documentada aqui é a **CPU v2**, em `hw/v2/`. Ela tem dados de 8 bits, endereços de 16 bits, pilha, ponteiro `HL` e instruções de 1 a 3 bytes. A CPU v1 continua no repositório como plano B.
 
+[Visão geral :material-arrow-right:](getting-started/visao-geral.md){ .md-button .md-button--primary }
+[Arquitetura :material-arrow-right:](arquitetura/computador.md){ .md-button }
+[Como enviar um programa :material-arrow-right:](software/programas.md){ .md-button }
+
+## Acesso rápido
+
+<div class="grid cards" markdown>
+
+-   :material-chip: __Arquitetura__
+
+    ---
+
+    O caminho de dados, o caminho de endereço e o ciclo de busca e execução.
+
+    [:octicons-arrow-right-24: Arquitetura do computador](arquitetura/computador.md)
+
+-   :material-code-tags: __ISA e opcodes__
+
+    ---
+
+    Formato das instruções, códigos de operação e modos de endereçamento.
+
+    [:octicons-arrow-right-24: Formato das instruções](isa/formato.md)
+
+-   :material-console: __Software do sistema__
+
+    ---
+
+    BIOS, bootloader e o monitor que recebe e executa programas.
+
+    [:octicons-arrow-right-24: Sistema operacional](software/sistema-operacional.md)
+
+-   :material-gamepad-variant: __Programas e jogos__
+
+    ---
+
+    Montar, enviar pela UART e executar Snake, After Quest e os seus `.asm`.
+
+    [:octicons-arrow-right-24: Programas e exemplos](software/programas.md)
+
+-   :material-developer-board: __Montagem e FPGA__
+
+    ---
+
+    Placa, painel frontal, gravação por JTAG e AS e o terminal serial.
+
+    [:octicons-arrow-right-24: Montagem do hardware](desenvolvimento/montagem.md)
+
+-   :material-book-open-variant: __Referência__
+
+    ---
+
+    Especificações técnicas, glossário e perguntas frequentes.
+
+    [:octicons-arrow-right-24: Especificações](referencia/especificacoes.md)
+
+</div>
+
 !!! warning "Duas imagens de ROM"
     O projeto principal (`hw/after-clock-hw.qpf`) usa `hw/v2/memory/rom_image_pkg.vhd`, que contém o autoteste. O sistema com BIOS, bootloader, monitor e aplicativos é gerado em `hw/kit/rom_sistema_pkg.vhd` e usa a revisão `after_clock_sistema`.
-
-## Comece por aqui
-
-- [Visão geral do projeto](getting-started/visao-geral.md): estado atual e organização do repositório.
-- [Instalação e requisitos](getting-started/instalacao.md): ferramentas e primeiros comandos.
-- [Arquitetura do computador](arquitetura/computador.md): visão do caminho de dados até os periféricos.
-- [ISA v2](isa/formato.md): como as instruções são codificadas.
-- [Montador](software/montador.md): como escrever e montar um programa.
 
 ## Verificação rápida
 

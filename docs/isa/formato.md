@@ -1,5 +1,33 @@
 # Formato das instruções
 
+<div class="grid cards" markdown>
+
+-   :material-format-list-numbered: __Opcodes__
+
+    ---
+
+    Tabela completa de códigos de operação da CPU v2.
+
+    [:octicons-arrow-right-24: Códigos de operação](opcodes.md)
+
+-   :material-map-marker: __Endereçamento__
+
+    ---
+
+    Imediato, direto e indireto por `HL`.
+
+    [:octicons-arrow-right-24: Modos de endereçamento](enderecamento.md)
+
+-   :material-sync: __Ciclo de execução__
+
+    ---
+
+    Os estados da busca e da execução, ciclo a ciclo.
+
+    [:octicons-arrow-right-24: Ciclo de execução](ciclo.md)
+
+</div>
+
 A ISA v2 usa instruções de 1, 2 ou 3 bytes. O opcode ocupa sempre o primeiro byte. Os dois bits mais altos determinam quantos bytes de operando devem ser buscados.
 
 | `opcode[7:6]` | Operando | Tamanho total |

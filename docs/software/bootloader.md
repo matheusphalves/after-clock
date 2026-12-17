@@ -1,6 +1,12 @@
 # Bootloader
 
-O bootloader é `sw/sistema/boot.asm` e fica na ROM a partir de `0x0200`. O vetor de reset da BIOS em `0x0000` salta para ele.
+O bootloader é o primeiro programa que roda quando a máquina liga. A ideia é a mesma de um computador real: um
+código pequeno e confiável que prepara a máquina e carrega o sistema de verdade. Ele é `sw/sistema/boot.asm` e fica
+na ROM a partir de `0x0200`. O vetor de reset da BIOS em `0x0000` salta para ele.
+
+Por que ele existe em vez de rodar o SO direto da ROM: o enunciado pede um bootloader que **carregue** o sistema, e
+copiar o SO para a RAM permite que ele rode de um lugar gravável. Antes de confiar no que vai executar, o
+bootloader ainda testa a RAM e confere uma soma, como faria um bootloader sério.
 
 ## Sequência
 
