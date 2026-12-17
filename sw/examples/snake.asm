@@ -25,6 +25,15 @@ SYS_PUTS   EQU 0x0016
 UART_DATA  EQU 0xF000
 UART_STAT  EQU 0xF001
 RX_VALID   EQU 0x01
+; GPIO_IN (0xF002): botões do painel. Bits [3:0] = teclas físicas (W,A,S,D).
+; Bits [5:4] ficam reservados para R e Q quando houver pinos (ver Opção 2).
+GPIO_IN    EQU 0xF002
+BTN_W      EQU 0x01        ; GPIO_IN[0] -> cima
+BTN_A      EQU 0x02        ; GPIO_IN[1] -> esquerda
+BTN_S      EQU 0x04        ; GPIO_IN[2] -> baixo
+BTN_D      EQU 0x08        ; GPIO_IN[3] -> direita
+; BTN_R    EQU 0x10        ; GPIO_IN[4] -> reinicia (sem pino na placa atual)
+; BTN_Q    EQU 0x20        ; GPIO_IN[5] -> sai     (sem pino na placa atual)
 
 ; ---- Teclas (ASCII)
 KEY_SPACE  EQU 0x20        ; inicia o jogo a partir da tela de atração
@@ -35,8 +44,8 @@ KEY_R      EQU 'R'         ; reinicia uma nova partida (tratada em poll_key)
 ; Na placa (50 MHz): 186 ~= 100 ms/passo (ritmo classico e jogavel de Snake).
 ; Limite: 1..255 (o contador e carregado com LDI A, imediato de 8 bits).
 ; Ao simular no Questa, baixe para 1 (senao cada passo leva segundos de relogio real).
-DELAY_UNITS EQU 186
-WIN_SCORE   EQU 25
+DELAY_UNITS EQU 150
+WIN_SCORE   EQU 30
 
 ; ---- Variáveis
 DIRX       EQU 0x4800       ; direção atual: 0x01 (+1), 0xFF (-1) ou 0x00
@@ -71,6 +80,7 @@ STARTF     EQU 0x481C       ; 1 = apertou SPACE na atração (começa o jogo)
 RSTF       EQU 0x481D       ; 1 = apertou R (reinicia a partida)
 SPSAV_LO   EQU 0x481E       ; SP do monitor salvo na entrada (para Q/RET)
 SPSAV_HI   EQU 0x481F
+GPREV      EQU 0x4820       ; estado anterior dos botões (detecção de borda p/ R e Q)
 
 MAP        EQU 0x4900
 SX         EQU 0x4A00
@@ -148,6 +158,8 @@ at_clr: LDI A,0
         STA COLV
         CALL goto
         LDI HL,txt_press
+        CALL SYS_PUTS
+        LDI HL,txt_commands
         CALL SYS_PUTS
 
 ; ---- laço da atração: um passo "demo" por tick
@@ -440,6 +452,7 @@ end_wait:
         CALL SYS_PUTS
 ew_loop:
         CALL poll_key
+        CALL poll_gpio
         LDA RSTF
         LDI B,0
         CMP
@@ -641,12 +654,70 @@ pk_space:
         STA STARTF
 pk_fim: RET
 
+; poll_gpio: lê os botões físicos em GPIO_IN (0xF002) e pede direção.
+; Os 4 botões de direção são lidos por NÍVEL: enquanto pressionados, reafirmam a
+; direção (mesmo efeito de manter uma tecla). Reusa os handlers pk_w/pk_a/pk_s/pk_d.
+; R e Q ficam para a Opção 2 (precisam de pino); a lógica de borda já está pronta abaixo.
+poll_gpio:
+        LDA GPIO_IN
+        STA TMP1                ; guarda a leitura dos botões
+        LDI B,BTN_W
+        AND
+        JZ pg_a
+        CALL pk_w
+pg_a:   LDA TMP1
+        LDI B,BTN_A
+        AND
+        JZ pg_s
+        CALL pk_a
+pg_s:   LDA TMP1
+        LDI B,BTN_S
+        AND
+        JZ pg_d
+        CALL pk_s
+pg_d:   LDA TMP1
+        LDI B,BTN_D
+        AND
+        JZ pg_rq
+        CALL pk_d
+pg_rq:
+        ; ---- Opção 2 (R e Q por borda): descomente quando BTN_R/BTN_Q tiverem pino.
+        ; Borda = bit está 1 agora e estava 0 antes. novo = atual AND (NOT anterior).
+        ;   LDA TMP1
+        ;   STA TMP2            ; TMP2 = leitura atual
+        ;   LDA GPREV
+        ;   NOT                 ; A = NOT anterior
+        ;   LDI B,0             ; (B não usado aqui; mantém padrão)
+        ;   STA GPREV           ; cuidado: reescrever GPREV só no fim (ver abaixo)
+        ; Implementação correta da borda:
+        ;   LDA GPREV
+        ;   NOT                 ; ~anterior
+        ;   MOV B,A             ; B = ~anterior
+        ;   LDA TMP1            ; A = atual
+        ;   AND                 ; A = atual & ~anterior = bordas de subida
+        ;   STA TMP2            ; TMP2 = bordas novas
+        ;   LDI B,BTN_R
+        ;   AND
+        ;   JZ pg_q
+        ;   CALL pk_r
+        ; pg_q:
+        ;   LDA TMP2
+        ;   LDI B,BTN_Q
+        ;   AND
+        ;   JZ pg_save
+        ;   CALL pk_q
+        ; pg_save:
+        ;   LDA TMP1
+        ;   STA GPREV           ; memoriza o estado para a próxima borda
+        RET
+
 ; delay: espera DELAY_UNITS * 256 voltas, consultando o teclado a cada volta.
 delay:  LDI A,DELAY_UNITS
         STA DLY
 dl_ext: LDI A,0
         STA DLI
 dl_int: CALL poll_key
+        CALL poll_gpio
         LDA DLI
         LDI B,1
         SUB
@@ -813,9 +884,10 @@ draw_score:
 ; Dados (ficam na RAM junto com o programa, por isso "tramp" pode ser modificado)
 tramp:     DB 0x83, 0x00, 0x00, 0x09        ; LDI HL,nnnn ; RET
 txt_clear: DB 27, "[2J", 27, "[?25l", 0     ; limpa a tela e esconde o cursor
-txt_score: DB "Pontos: ", 0
+txt_score: DB "Pontos calculados: ", 0
 txt_fim:   DB "FIM DE JOGO! pontos: ", 0
 txt_win:   DB "VOCE VENCEU!", 0
-txt_press: DB "APERTE SPACE   (Q sai)", 0     ; tela de atração
+txt_press: DB "APERTE SPACE PARA INICIAR   (Q sai)", 0     ; tela de atração
+txt_commands: DB " AWSD/d-pad na placa para movimentar", 0 
 txt_again: DB "R reinicia   Q volta ao sistema", 0
 txt_sair:  DB 27, "[?25h", 27, "[23;1H", 0  ; mostra o cursor e vai para baixo da tela
